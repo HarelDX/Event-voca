@@ -1,0 +1,858 @@
+<title>Event Voca · חלק 20</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: an operations-room "planning board" – a tab bar over one working surface; screens shown inside device frames
+   at the size they'll really be used (handheld, tablet, kitchen wall screen). Single dark look on purpose: the product is a
+   dark, high-contrast operational UI and the plan is reviewed in its own visual world. */
+:root{
+  --bg:#0d0f13; --panel:#151820; --panel-2:#1c2029; --line:#2a303c; --text:#eceef3; --muted:#949db0;
+  --accent:#e8b04a; --accent-ink:#1b1405;
+  --ok:#3ccf8e; --warn:#f0a640; --danger:#f06464; --info:#5aa9ff; --violet:#a98bff;
+  --f-ui:'Rubik','Heebo',system-ui,'Segoe UI',Arial,sans-serif;
+  --f-num:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.app>*{flex:none}
+body{background:var(--bg);color:var(--text);font:15px/1.55 var(--f-ui);margin:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.titlebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:14px 8px}
+.titlebar h1{font-size:20px;margin:0;font-weight:700;text-wrap:balance}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:500}
+.p-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.p-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.p-danger{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
+.p-info{background:color-mix(in srgb,var(--info) 16%,transparent);color:var(--info)}
+.p-muted{background:var(--panel-2);color:var(--muted)}
+.p-violet{background:color-mix(in srgb,var(--violet) 18%,transparent);color:var(--violet)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+nav.tabs a{flex:none;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:10px;font-weight:500}
+nav.tabs a[aria-current="page"]{background:var(--panel-2);color:var(--text);box-shadow:inset 0 -2px 0 var(--accent)}
+main{padding-block:24px 64px}
+section[data-view]{display:flex;flex-direction:column;gap:20px}
+h2{font-size:22px;margin:0;text-wrap:balance}
+h3{font-size:16px;margin:0}
+p{margin:0;max-width:68ch}
+.lead{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.scrollx{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px}
+tfoot td{font-weight:600}
+code{font-family:var(--f-num);font-size:.9em;background:var(--panel-2);padding:1px 6px;border-radius:6px}
+ul.clean{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px}
+
+/* ---------- prototype ---------- */
+.proto{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start}
+.flows{display:flex;flex-direction:column;gap:6px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 120px)}
+.flows button{all:unset;cursor:pointer;display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;border:1px solid transparent}
+.flows button:hover{background:var(--panel)}
+.flows button[aria-pressed="true"]{background:var(--panel);border-color:var(--line)}
+.flows button:focus-visible{outline:2px solid var(--accent)}
+.flows .taps{font-family:var(--f-num);font-size:12px;color:var(--accent)}
+.stage{display:flex;flex-direction:column;gap:14px;min-width:0}
+.stage-head{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.devices{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start}
+.frame{background:#07080b;border:1px solid #2f3542;border-radius:30px;padding:10px;box-shadow:0 20px 50px -20px #000}
+.frame .scr{background:#0f1115;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.f-phone .scr{width:340px;height:660px}
+.f-tablet .scr{width:min(720px,80vw);height:520px}
+.f-wall{border-radius:14px;padding:8px}.f-wall .scr{border-radius:8px;width:min(980px,100%);aspect-ratio:16/9;min-height:460px}
+.f-wall-wrap{overflow-x:auto;max-width:100%}
+.devlabel{font-size:12px;color:var(--muted);margin:6px 4px 0;text-align:center}
+.note{border-inline-start:3px solid var(--accent);padding:10px 14px;background:var(--panel);border-radius:0 12px 12px 0}
+.note b{color:var(--accent)}
+
+/* in-app UI */
+.sb{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:12px;background:#171a21;border-bottom:1px solid var(--line)}
+.sb .sp{margin-inline-start:auto;display:flex;gap:6px;align-items:center}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.app{flex:1;min-height:0;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:10px}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;min-height:48px;padding:0 16px;font-weight:600;text-align:center}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn-p{background:var(--accent);color:var(--accent-ink)}
+.btn-s{background:#1f232c;border:1px solid var(--line);color:var(--text)}
+.btn-ok{background:var(--ok);color:#062014}
+.btn-big{min-height:64px;font-size:18px;border-radius:16px}
+.tile{all:unset;cursor:pointer;box-sizing:border-box;background:#1a1e27;border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px;min-height:72px}
+.tile:focus-visible{outline:3px solid var(--accent)}
+.tile.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#1a1e27)}
+.tile .t{font-weight:600}.tile .s{font-size:12px;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center}
+.between{justify-content:space-between}
+.qty{min-width:28px;height:28px;border-radius:999px;background:var(--accent);color:var(--accent-ink);display:inline-flex;align-items:center;justify-content:center;font-family:var(--f-num);font-weight:600;font-size:13px}
+.toast{position:absolute;inset-inline:12px;bottom:12px;background:#242a35;border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:14px;box-shadow:0 10px 30px -10px #000}
+.toast .btn{min-height:36px;padding:0 12px}
+.banner{border-radius:12px;padding:10px 12px;font-size:14px;display:flex;gap:10px;align-items:center}
+.b-warn{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+.b-danger{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+.b-info{background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info)}
+.b-ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;direction:ltr}
+.pinpad .btn{min-height:64px;font-size:24px;font-family:var(--f-num)}
+.dots{display:flex;gap:12px;justify-content:center;direction:ltr}
+.dots span{width:16px;height:16px;border-radius:50%;background:#1f232c;border:1px solid var(--line)}
+.dots span.on{background:var(--accent);border-color:var(--accent)}
+
+/* KDS */
+.kds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:10px;flex:1;min-height:0;align-content:start}
+.tk{all:unset;cursor:pointer;box-sizing:border-box;background:#171b23;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.tk:focus-visible{outline:3px solid var(--accent)}
+.tk .h{display:flex;justify-content:space-between;padding:8px 10px;font-weight:600;font-size:14px}
+.tk .b{padding:8px 10px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.tk .b .n{font-size:12px;color:var(--warn)}
+.tk.late .h{background:color-mix(in srgb,var(--danger) 25%,#171b23)}
+.tk.mid .h{background:color-mix(in srgb,var(--warn) 22%,#171b23)}
+.tk.fresh .h{background:#1f2530}
+.tk.upd{border-color:var(--info)}
+.tk.done{opacity:.35}
+.course{background:#171b23;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.bar{height:10px;border-radius:999px;background:#232836;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);border-radius:999px}
+
+/* checker */
+.chk{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;padding:10px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:8px;min-height:0;overflow:auto}
+.ord{background:#171b23;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ord.ready{border-color:var(--ok)}
+.st{display:flex;gap:6px;flex-wrap:wrap}
+.st span{font-size:12px;border-radius:8px;padding:3px 8px;background:#232836;color:var(--muted)}
+.st span.y{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.allergy{font-size:12px;color:#ffb4b4;background:color-mix(in srgb,var(--danger) 20%,transparent);border-radius:8px;padding:2px 8px}
+
+/* auto-fire */
+.af{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px;flex:1;min-height:0;overflow:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;background:#1a1e27}
+.chip:focus-visible{outline:2px solid var(--accent)}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.seats{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:flex-end}
+.seat{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#1a1e27}
+.seat.on{background:var(--ok);border-color:var(--ok)}
+.slip{background:#f4f1e8;color:#16130c;border-radius:4px;padding:10px 12px;font-family:var(--f-num);font-size:12.5px;line-height:1.5;box-shadow:0 6px 16px -8px #000;display:flex;flex-direction:column;gap:2px;border-top:3px dashed #c9c3b3}
+.slip b{font-size:14px}
+.slip .hl{background:#16130c;color:#f4f1e8;padding:0 4px;align-self:flex-start}
+.switch{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.switch i{width:38px;height:22px;border-radius:999px;background:#2a303c;position:relative;display:inline-block}
+.switch i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#949db0;transition:inset-inline-start .15s}
+.switch[aria-checked="true"] i{background:var(--warn)}
+.switch[aria-checked="true"] i::after{inset-inline-start:19px;background:#1b1405}
+/* diagrams */
+svg text{fill:var(--text);font-family:var(--f-ui)}
+svg .m{fill:var(--muted)}
+.svgwrap{overflow-x:auto}
+.svgwrap svg{min-width:760px;width:100%;height:auto}
+
+@media (max-width:860px){
+  .proto{grid-template-columns:1fr}
+  .flows{position:static;flex-direction:row;overflow-x:auto}
+  .flows button{flex:none;border-color:var(--line)}
+  .f-phone .scr{width:min(340px,calc(100vw - 56px))}
+}
+@media (prefers-reduced-motion:no-preference){.tk,.tile,.btn{transition:transform .08s,opacity .2s,background .2s}.tk:active,.tile:active,.btn:active{transform:scale(.98)}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="titlebar">
+      <h1>Event Voca · חלק 20: עצמאות חומרה ועמדות חכמות</h1>
+      <span class="pill p-warn">תכנון ומוקאפ · ממתין לאישור לפני ביצוע</span>
+    </div>
+    <nav class="tabs" aria-label="חלקי התכנון">
+      <a href="#screens">מוקאפ מסכים</a>
+      <a href="#checker">מערכת צ'קר</a>
+      <a href="#ux">מינימום כפתורים</a>
+      <a href="#data">דאטה ב-Supabase</a>
+      <a href="#servers">שרתים ב-Hetzner</a>
+      <a href="#buy">מה לרכוש</a>
+      <a href="#stages">שלבי ביצוע</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======================= SCREENS ======================= -->
+<section data-view="screens">
+  <div class="stage-head">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <h2>מוקאפ לחיץ של כל העמדות</h2>
+      <p class="lead">בחרו תהליך מימין ולחצו בתוך המסך כמו על המכשיר האמיתי. ליד כל תהליך מופיע מספר הלחיצות שהוא דורש מהעובד.</p>
+    </div>
+  </div>
+  <div class="proto">
+    <div class="flows" id="flows" role="toolbar" aria-label="תהליכים"></div>
+    <div class="stage">
+      <div class="stage-head"><h3 id="flowTitle"></h3><span class="pill p-muted" id="flowTaps"></span></div>
+      <p class="lead small" id="flowDesc"></p>
+      <div class="devices" id="devices"></div>
+      <div class="note small" id="flowNote"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CHECKER ======================= -->
+<section data-view="checker" hidden>
+  <h2>מערכת צ'קר למטבח</h2>
+  <p class="lead">הצ'קר עומד בפס ההוצאה. הוא רואה מה כל תחנה הכינה, מוודא שהצלחת נכונה ושלמה, ומשחרר אותה למלצר. באירועים הוא גם קובע מתי כל מנה (ראשונה, עיקרית, קינוח) יוצאת בכל אולם, וסופר כמה צלחות יצאו.</p>
+  <div class="grid g2">
+    <div class="card"><h3>הזמנות (מסעדה, בר, שולחן VIP)</h3>
+      <ul class="clean small" style="margin-top:10px">
+        <li>כל פריט עובר בין המצבים: <b>חדש ← בהכנה ← מוכן בתחנה ← נבדק בצ'קר ← הוגש</b>.</li>
+        <li>על כל הזמנה הצ'קר רואה אילו תחנות סיימו. כשכולן מסומנות בירוק, ההזמנה קופצת לראש הרשימה.</li>
+        <li><b>לחיצה אחת "הוצא"</b> מסמנת את כל הפריטים כנבדקו ושולחת קריאת איסוף למכשיר של המלצר ("אולם 3 · שולחן 12 · מוכן"). אם צריך, מודפס גם צ'יט הוצאה.</li>
+        <li>אלרגיות והערות מסומנות באדום על ההזמנה, ולא רק בתחנה.</li>
+        <li>"החזר לתחנה" מחזיר פריט שנפסל, עם סיבה מהירה (קר, חסר, שגוי), והתחנה מקבלת אותו מחדש עם סימון.</li>
+      </ul></div>
+    <div class="card"><h3>אירועים (16 אולמות במקביל)</h3>
+      <ul class="clean small" style="margin-top:10px">
+        <li>לכל אירוע יש שורה עם המנות שלו: <b>מוחזקת ← שוחררה ← בהגשה (x/y צלחות) ← הסתיימה</b>.</li>
+        <li><b>לחיצה אחת "שחרר מנה עיקרית – אולם 5"</b>. כל תחנה מקבלת מיד את הכמויות, גודל המנה והוראות ההכנה של אותה מנה לאותו אירוע, והמלצרים של האולם מקבלים התראה.</li>
+        <li>ספירת יציאה: כפתור גדול "+10 צלחות" (או לפי מגש). ההתקדמות מוצגת לכל אולם, והמנהל רואה אותה בזמן אמת.</li>
+        <li><b>שליחה אוטומטית לפי הגעה:</b> כל מחלקה מגדירה סף (למשל 60% מהשולחן). בון בכמות שהגיעה מודפס לבד, ובון השלמה יוצא כשכל השולחן הגיע. סימון "עיכוב" (ידני, או אוטומטי כשהאירוע מאחר) מחזיק את השליחה. ראו "שליחה אוטומטית לפי הגעה" בלשונית המסכים.</li>
+        <li>מניעת התנגשות: אם שני אולמות משחררים את אותה מנה באותו זמן, מוצגת אזהרת עומס לתחנה, ומוצע סדר.</li>
+        <li>כל לחיצה מקבלת מפתח ייחודי, כך שלחיצה כפולה או ניתוק לא משחררים מנה פעמיים.</li>
+      </ul></div>
+  </div>
+  <div class="card svgwrap" aria-label="זרימת צ'קר">
+    <svg viewBox="0 0 980 230" role="img" aria-label="זרימת פריט מהמלצר עד ההגשה">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#949db0"/></marker></defs>
+      <g font-size="14">
+        <rect x="830" y="70" width="130" height="70" rx="12" fill="#1c2029" stroke="#2a303c"/><text x="895" y="100" text-anchor="middle">מלצר / קופה</text><text x="895" y="122" text-anchor="middle" class="m" font-size="12">שולח הזמנה</text>
+        <rect x="610" y="20" width="160" height="56" rx="12" fill="#1c2029" stroke="#2a303c"/><text x="690" y="45" text-anchor="middle">מטבח חם</text><text x="690" y="64" text-anchor="middle" class="m" font-size="12">לחיצה = מוכן</text>
+        <rect x="610" y="88" width="160" height="56" rx="12" fill="#1c2029" stroke="#2a303c"/><text x="690" y="113" text-anchor="middle">מטבח קר</text><text x="690" y="132" text-anchor="middle" class="m" font-size="12">לחיצה = מוכן</text>
+        <rect x="610" y="156" width="160" height="56" rx="12" fill="#1c2029" stroke="#2a303c"/><text x="690" y="181" text-anchor="middle">קינוחים / בר</text><text x="690" y="200" text-anchor="middle" class="m" font-size="12">לחיצה = מוכן</text>
+        <rect x="350" y="70" width="190" height="80" rx="14" fill="#2a2210" stroke="#e8b04a"/><text x="445" y="102" text-anchor="middle" font-weight="600">צ'קר</text><text x="445" y="126" text-anchor="middle" class="m" font-size="12">בודק · "הוצא" / "שחרר מנה"</text>
+        <rect x="120" y="40" width="170" height="56" rx="12" fill="#1c2029" stroke="#2a303c"/><text x="205" y="65" text-anchor="middle">קריאת איסוף</text><text x="205" y="84" text-anchor="middle" class="m" font-size="12">למכשיר המלצר</text>
+        <rect x="120" y="124" width="170" height="56" rx="12" fill="#1c2029" stroke="#2a303c"/><text x="205" y="149" text-anchor="middle">צ'יט הוצאה</text><text x="205" y="168" text-anchor="middle" class="m" font-size="12">מדפסת צ'קר (אם הוגדר)</text>
+        <rect x="10" y="80" width="80" height="56" rx="12" fill="#12301f" stroke="#3ccf8e"/><text x="50" y="113" text-anchor="middle">הוגש</text>
+      </g>
+      <g stroke="#949db0" stroke-width="1.6" fill="none" marker-end="url(#ar)">
+        <path d="M830,95 L772,48"/><path d="M830,105 L772,116"/><path d="M830,115 L772,184"/>
+        <path d="M610,48 L542,95"/><path d="M610,116 L542,110"/><path d="M610,184 L542,128"/>
+        <path d="M350,100 L292,70"/><path d="M350,120 L292,152"/><path d="M120,68 L92,100"/>
+      </g>
+    </svg>
+  </div>
+  <p class="lead small">במוקאפ: בחרו "צ'קר" בלשונית המסכים כדי ללחוץ על הלוח עצמו.</p>
+</section>
+
+<!-- ======================= UX ======================= -->
+<section data-view="ux" hidden>
+  <h2>עקרונות "מינימום כפתורים"</h2>
+  <p class="lead">המטרה: העובד לא מנווט, לא מגדיר ולא מאשר. המכשיר יודע איפה הוא ומה תפקידו, והמסך מציג רק את הפעולה הבאה.</p>
+  <div class="grid g3">
+    <div class="card"><h3>המכשיר קובע את ההקשר</h3><p class="small muted" style="margin-top:6px">עמדה רשומה נפתחת ישר במשימה שלה: אולם, תחנה, מדפסת ומסוף כבר מוגדרים. אין תפריט ראשי לעובד.</p></div>
+    <div class="card"><h3>קוד אישי בלבד</h3><p class="small muted" style="margin-top:6px">4 ספרות ואתה בפנים. הקוד ייחודי בסניף, ולכן לא צריך לבחור שם מרשימה. נעילה אוטומטית אחרי חוסר פעילות.</p></div>
+    <div class="card"><h3>לחיצה = פעולה</h3><p class="small muted" style="margin-top:6px">לחיצה על כרטיס במטבח מסמנת "מוכן". בלי חלון אישור, ובמקומו "בטל" למשך 5 שניות.</p></div>
+    <div class="card"><h3>ברירות מחדל חכמות</h3><p class="small muted" style="margin-top:6px">בקופה הסכום הוא יתרת החשבון, והמסוף הוא המסוף של העמדה. אצל המלצר מוצג תפריט האירוע של האולם שלו.</p></div>
+    <div class="card"><h3>הדפסה בלי כפתור</h3><p class="small muted" style="margin-top:6px">בונים, קבלות ורשימות יוצאים לבד, לפי כללים שהמנהל הגדיר פעם אחת. "הדפס שוב" זמין רק בתפריט משני.</p></div>
+    <div class="card"><h3>סריקה במקום הקלדה</h3><p class="small muted" style="margin-top:6px">סריקת QR של הזמנה מבצעת צ'ק-אין מיד. סריקת QR של מכשיר מצמדת אותו. הקלדה רק כגיבוי.</p></div>
+    <div class="card"><h3>תקלה = הצעה בלחיצה אחת</h3><p class="small muted" style="margin-top:6px">מדפסת נפלה? מוצג הכפתור "העבר למדפסת הבר". מסוף לא עונה? מוצג "בדוק סטטוס", ולא "חייב שוב".</p></div>
+    <div class="card"><h3>אופליין שקוף</h3><p class="small muted" style="margin-top:6px">העובד ממשיך כרגיל. רק מונה קטן "3 ממתינות לסנכרון" מופיע, וחוזר לאפס כשהחיבור חוזר.</p></div>
+    <div class="card"><h3>מנהל: 3 לחיצות למכשיר</h3><p class="small muted" style="margin-top:6px">"הוסף מכשיר" ← בחירת תפקיד (שאר השדות ממולאים לבד) ← QR. המכשיר החדש סורק ועובד.</p></div>
+  </div>
+  <div class="card"><h3>מספר לחיצות לכל משימה (יעד)</h3>
+    <div class="scrollx" style="margin-top:10px"><table>
+      <thead><tr><th>משימה</th><th>מי</th><th class="num">לחיצות</th><th>איך</th></tr></thead>
+      <tbody>
+        <tr><td>הפעלת מכשיר חדש</td><td>מנהל + מכשיר</td><td class="num">3 + סריקה</td><td>הוסף ← תפקיד ← QR. סריקה במכשיר</td></tr>
+        <tr><td>כניסת עובד</td><td>כולם</td><td class="num">4 ספרות</td><td>בלי בחירת שם</td></tr>
+        <tr><td>הזמנת סבב לשולחן</td><td>מלצר</td><td class="num">פריטים + 1</td><td>לחיצה לכל פריט, ואז "שלח"</td></tr>
+        <tr><td>סימון מנה מוכנה</td><td>תחנה</td><td class="num">1</td><td>לחיצה על הכרטיס</td></tr>
+        <tr><td>הוצאת הזמנה</td><td>צ'קר</td><td class="num">1</td><td>"הוצא". המלצר מקבל קריאה</td></tr>
+        <tr><td>שחרור מנה באירוע</td><td>צ'קר</td><td class="num">1</td><td>"שחרר עיקרית – אולם 5"</td></tr>
+        <tr><td>שליחת מנה לפי הגעת אורחים</td><td>אף אחד</td><td class="num">0</td><td>אוטומטי לפי הגדרת המחלקה (למשל 6 מתוך 10), ובון השלמה כשכולם הגיעו</td></tr>
+        <tr><td>צ'ק-אין אורח</td><td>מארחת</td><td class="num">0–1</td><td>סריקת הזמנה = צ'ק-אין, או לחיצה על השם</td></tr>
+        <tr><td>חיוב יתרת אירוע</td><td>קופאי</td><td class="num">1</td><td>"חייב ₪…". הסכום עובר למסוף לבד</td></tr>
+        <tr><td>משימת ניקיון</td><td>ניקיון</td><td class="num">1</td><td>לחיצה על המשימה</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ======================= DATA ======================= -->
+<section data-view="data" hidden>
+  <h2>תכנון הדאטה ב-Supabase</h2>
+  <p class="lead">Postgres מנוהל באזור פרנקפורט (eu-central-1), הכי קרוב לישראל ולשרתי Hetzner בגרמניה. ההגדרה המלאה נמצאת בריפו, בקובץ <code>docs/supabase-schema.sql</code>.</p>
+  <div class="grid g2">
+    <div class="card"><h3>איך מכשירים מדברים עם הדאטה</h3>
+      <ul class="clean small" style="margin-top:10px">
+        <li><b>קריאה:</b> שרת ה-API מנפיק לכל מכשיר אסימון קצר-מועד (JWT) עם הארגון, הסניף והמכשיר. המכשיר קורא ישירות מ-Supabase, ומדיניות RLS מגבילה אותו לסניף שלו בלבד.</li>
+        <li><b>זמן אמת:</b> Supabase Realtime על טבלאות המטבח, הצ'קר, הצ'ק-אין, התשלומים, ההדפסות והמכשירים.</li>
+        <li><b>כתיבה:</b> רק דרך ה-API, עם בדיקת הרשאה ומפתח ייחודי לכל פעולה. אין למכשיר מפתח שירות.</li>
+        <li><b>אחרי ניתוק:</b> לכל טבלה יש עמודת <code>sync_seq</code> עולה, והמכשיר מושך רק מה שהשתנה מאז.</li>
+      </ul></div>
+    <div class="card"><h3>הגנות כפילות ברמת מסד הנתונים</h3>
+      <ul class="clean small" style="margin-top:10px">
+        <li>צ'ק-אין: מפתח ראשי (אורח, אירוע), ולכן אין שני צ'ק-אין, גם משני מכשירים באותה שנייה.</li>
+        <li>תשלום: אינדקס ייחודי שמאפשר רק תשלום אחד בתהליך לכל חשבון.</li>
+        <li>הדפסה: <code>dedupe_key</code> ייחודי, ולכן אין הדפסה כפולה בטעות.</li>
+        <li>הזמנה: המזהה נוצר במכשיר, וכרטיס מטבח ייחודי לכל תחנה והזמנה בגרסה.</li>
+        <li>שחרור מנה: ייחודי לכל אירוע ומנה.</li>
+        <li>כל פעולה: טבלת <code>idempotency_keys</code>.</li>
+      </ul></div>
+  </div>
+  <div class="card"><h3>הטבלאות לפי תחום</h3>
+    <div class="scrollx" style="margin-top:10px"><table>
+      <thead><tr><th>תחום</th><th>טבלאות</th><th>הערה</th></tr></thead>
+      <tbody>
+        <tr><td>ארגון</td><td><code>organizations</code> <code>branches</code> <code>departments</code> <code>rooms</code></td><td>16 אולמות. רב-עסקי מהיום הראשון (org_id בכל שורה)</td></tr>
+        <tr><td>אנשים</td><td><code>employees</code> <code>roles</code> <code>employee_roles</code> <code>employee_sessions</code></td><td>מנהלים מתחברים עם Supabase Auth, צוות עם קוד אישי מוצפן</td></tr>
+        <tr><td>מכשירים</td><td><code>devices</code> <code>device_pairing_codes</code> <code>printers</code> <code>payment_terminals</code></td><td>סטטוס, חיבור אחרון, סוללה, גרסה, מצב ייעודי</td></tr>
+        <tr><td>אירועים</td><td><code>events</code> <code>menu_items</code> <code>event_menu_lines</code> <code>guests</code> <code>guest_checkins</code></td><td>גודל מנה, כמות והוראות הכנה לכל אירוע</td></tr>
+        <tr><td>מטבח וצ'קר</td><td><code>kitchen_stations</code> <code>orders</code> <code>order_items</code> <code>kds_tickets</code> <code>course_fires</code> <code>pickup_calls</code></td><td>מצב לכל פריט: חדש, מוכן, נבדק, הוגש</td></tr>
+        <tr><td>שליחה לפי הגעה</td><td><code>auto_fire_rules</code> <code>table_arrivals</code> <code>auto_fires</code></td><td>סף לכל מחלקה, ספירת הגעה לשולחן, עיכוב. כל בון ייחודי לשולחן, מנה ושלב</td></tr>
+        <tr><td>הדפסה</td><td><code>print_rules</code> <code>print_jobs</code></td><td>כללים "מה → לאן", מדפסת חלופית, העתק</td></tr>
+        <tr><td>כסף</td><td><code>accounts</code> <code>account_lines</code> <code>payment_intents</code> <code>payment_events</code> <code>receipts</code> <code>receipt_sequences</code> <code>reconciliation_batches</code></td><td>מספור רציף, ביטול רק בזיכוי, מספר הקצאה</td></tr>
+        <tr><td>תפעול</td><td><code>cleaning_tasks</code></td><td>לפי אולם ואירוע</td></tr>
+        <tr><td>פלטפורמה</td><td><code>idempotency_keys</code> <code>audit_log</code> <code>settings</code></td><td>יומן שאי אפשר לערוך. מע"מ ותקרת מזומן נשמרים כהגדרות</td></tr>
+      </tbody></table></div>
+  </div>
+</section>
+
+<!-- ======================= SERVERS ======================= -->
+<section data-view="servers" hidden>
+  <h2>שרתים ב-Hetzner</h2>
+  <p class="lead">Supabase מחזיק את הדאטה. Hetzner מריץ את מה שצריך לרוץ כל הזמן: ה-API, תורי ההדפסה, בדיקת סטטוס של מסופים, והגיבויים. השרתים יושבים בגרמניה (נירנברג או פלקנשטיין), כ-5 מילישניות מ-Supabase בפרנקפורט.</p>
+  <div class="card svgwrap">
+    <svg viewBox="0 0 1000 360" role="img" aria-label="ארכיטקטורת שרתים">
+      <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#949db0"/></marker></defs>
+      <g font-size="14">
+        <rect x="760" y="20" width="220" height="320" rx="16" fill="#151820" stroke="#2a303c"/>
+        <text x="870" y="48" text-anchor="middle" font-weight="600">באתר האירועים</text>
+        <rect x="780" y="64" width="180" height="44" rx="10" fill="#1c2029" stroke="#2a303c"/><text x="870" y="91" text-anchor="middle">טאבלטים · מסופים · KDS</text>
+        <rect x="780" y="122" width="180" height="44" rx="10" fill="#1c2029" stroke="#2a303c"/><text x="870" y="149" text-anchor="middle">גשר מקומי ×2</text>
+        <rect x="780" y="180" width="180" height="44" rx="10" fill="#1c2029" stroke="#2a303c"/><text x="870" y="207" text-anchor="middle">מדפסות · מגירה</text>
+        <rect x="780" y="238" width="180" height="44" rx="10" fill="#1c2029" stroke="#2a303c"/><text x="870" y="265" text-anchor="middle">מסופי אשראי</text>
+        <text x="870" y="318" text-anchor="middle" class="m" font-size="12">נתב עם גיבוי סלולרי + UPS</text>
+
+        <rect x="545" y="130" width="150" height="60" rx="12" fill="#1c2029" stroke="#2a303c"/><text x="620" y="156" text-anchor="middle">Cloudflare</text><text x="620" y="176" text-anchor="middle" class="m" font-size="12">DNS · HTTPS · הגנה</text>
+
+        <rect x="270" y="20" width="240" height="210" rx="16" fill="#151820" stroke="#e8b04a"/>
+        <text x="390" y="48" text-anchor="middle" font-weight="600">Hetzner · שרת ייצור</text>
+        <text x="390" y="74" text-anchor="middle" class="m" font-size="12">Docker Compose · Caddy</text>
+        <rect x="290" y="88" width="200" height="34" rx="8" fill="#1c2029"/><text x="390" y="110" text-anchor="middle" font-size="13">API: צימוד · פעולות · אסימונים</text>
+        <rect x="290" y="128" width="200" height="34" rx="8" fill="#1c2029"/><text x="390" y="150" text-anchor="middle" font-size="13">עובדים: הדפסה · מסופים</text>
+        <rect x="290" y="168" width="200" height="34" rx="8" fill="#1c2029"/><text x="390" y="190" text-anchor="middle" font-size="13">אפליקציית ה-PWA</text>
+
+        <rect x="270" y="252" width="240" height="88" rx="16" fill="#151820" stroke="#2a303c"/>
+        <text x="390" y="280" text-anchor="middle" font-weight="600">Hetzner · בדיקות וניטור</text>
+        <text x="390" y="304" text-anchor="middle" class="m" font-size="12">סביבת בדיקות · ניטור זמינות</text>
+        <text x="390" y="324" text-anchor="middle" class="m" font-size="12">+ Storage Box לגיבויים</text>
+
+        <rect x="20" y="70" width="200" height="200" rx="16" fill="#151820" stroke="#3ccf8e"/>
+        <text x="120" y="98" text-anchor="middle" font-weight="600">Supabase · פרנקפורט</text>
+        <text x="120" y="130" text-anchor="middle" font-size="13">Postgres + RLS</text>
+        <text x="120" y="156" text-anchor="middle" font-size="13">Realtime</text>
+        <text x="120" y="182" text-anchor="middle" font-size="13">Auth למנהלים</text>
+        <text x="120" y="208" text-anchor="middle" font-size="13">Storage לקבלות</text>
+        <text x="120" y="244" text-anchor="middle" class="m" font-size="12">גיבוי יומי (7 ימים)</text>
+      </g>
+      <g stroke="#949db0" stroke-width="1.6" fill="none" marker-end="url(#ar2)">
+        <path d="M780,86 L697,150"/><path d="M780,144 L697,165"/>
+        <path d="M545,160 L512,140"/>
+        <path d="M270,120 L222,150"/>
+        <path d="M780,86 C600,40 300,10 222,110" stroke-dasharray="5 5"/>
+        <path d="M390,252 L390,232"/>
+      </g>
+      <text x="470" y="20" class="m" font-size="12">קריאה וזמן אמת ישירות (RLS)</text>
+    </svg>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h3>למה גם Hetzner ולא רק Supabase</h3>
+      <ul class="clean small" style="margin-top:10px">
+        <li>מדפסות ענן (CloudPRNT) ומסופי אשראי צריכים נקודת קצה שעונה כל הזמן, ועובדים ברקע שבודקים תשלום "לא ידוע".</li>
+        <li>צימוד מכשירים, הנפקת אסימונים ובדיקת הרשאות ופעולות כפולות נעשים בשרת שבשליטתנו.</li>
+        <li>עלות קבועה ונמוכה. אין חיוב לפי קריאה.</li>
+        <li>גיבוי עצמאי: dump לילי מוצפן ל-Storage Box, מחוץ ל-Supabase.</li>
+      </ul></div>
+    <div class="card"><h3>אמינות ורציפות</h3>
+      <ul class="clean small" style="margin-top:10px">
+        <li>אם האינטרנט באתר נופל: המכשירים ממשיכים לעבוד, והגשר המקומי ממשיך להדפיס ברשת הפנימית.</li>
+        <li>אם שרת Hetzner נופל: גיבוי שרת יומי (Hetzner Backups) ושחזור לשרת חדש תוך כ-15 דקות. בשלב 2: שרת שני ומאזן עומסים.</li>
+        <li>אם Supabase לא זמין: הקריאות מגיעות מהעותק המקומי במכשיר, והכתיבות ממתינות בתור.</li>
+        <li>עדכוני תוכנה: פריסה מ-GitHub לשרת. המכשירים מתעדכנים לבד, בזמן שקט.</li>
+      </ul></div>
+  </div>
+</section>
+
+<!-- ======================= BUY ======================= -->
+<section data-view="buy" hidden>
+  <h2>מה לרכוש, ומתי</h2>
+  <p class="lead">שום דבר לא נרכש בלי אישור שלך. המחירים בדולרים או ביורו לא כוללים מע"מ, ומבוססים על מחירונים מפורסמים מנובמבר 2026. Hetzner העלתה מחירים פעמיים השנה, אז צריך לאמת בדף התשלום. מחירי החומרה הם הערכה לשוק הישראלי, לבדיקה מול הצעת מחיר של ספק.</p>
+  <div class="card"><h3>מנויים חודשיים (תוכנה ושרתים)</h3>
+    <div class="scrollx" style="margin-top:10px"><table>
+      <thead><tr><th>מה</th><th>חבילה מומלצת</th><th class="num">מחיר לחודש</th><th>מתי</th><th>למה</th></tr></thead>
+      <tbody>
+        <tr><td>Supabase – ייצור</td><td><b>Pro</b> + מחשוב <b>Small</b>, אזור Frankfurt</td><td class="num">‎$25 + ~$5</td><td>לפני שלב 1</td><td>‏$10 קרדיט מחשוב כלולים. Small מספיק לאולם עם 16 אירועים במקביל. משדרגים ל-Medium (~$60) רק לפי מדידה</td></tr>
+        <tr><td>Supabase – בדיקות</td><td>פרויקט שני באותו ארגון, מחשוב <b>Micro</b></td><td class="num">~$10</td><td>לפני שלב 1</td><td>בודקים שינויים בלי לגעת בנתוני אמת</td></tr>
+        <tr><td>Supabase – שחזור לנקודת זמן</td><td>PITR ל-7 ימים</td><td class="num">~$100</td><td>לא עכשיו. כשעוברים לסליקה אמיתית</td><td>שחזור לכל דקה. עד אז: גיבוי יומי + dump לילי שלנו</td></tr>
+        <tr><td>Hetzner – שרת ייצור</td><td><b>CX43</b> (‏8 vCPU, ‏16GB), נירנברג</td><td class="num">€15.99</td><td>לפני שלב 1</td><td>API, עובדי הדפסה ותשלום, אפליקציה</td></tr>
+        <tr><td>Hetzner – גיבוי שרת</td><td>Backups (+20%)</td><td class="num">~€3.20</td><td>עם השרת</td><td>7 גיבויים יומיים</td></tr>
+        <tr><td>Hetzner – בדיקות וניטור</td><td><b>CX23</b></td><td class="num">€5.49</td><td>לפני שלב 1</td><td>סביבת בדיקות + ניטור זמינות (Uptime Kuma)</td></tr>
+        <tr><td>Hetzner – גיבויים</td><td><b>Storage Box BX11</b> (‏1TB)</td><td class="num">~€4–5</td><td>לפני עלייה לאוויר</td><td>dump לילי מוצפן, מחוץ ל-Supabase</td></tr>
+        <tr><td>Hetzner – כתובות IPv4</td><td>Primary IPv4 לכל שרת</td><td class="num">~€0.5–1 לכל שרת</td><td>עם השרתים</td><td>חלק מהמחירונים לא כוללים אותה</td></tr>
+        <tr><td>Cloudflare</td><td>Free</td><td class="num">0</td><td>לפני שלב 1</td><td>DNS, HTTPS, הגנה מהתקפות</td></tr>
+        <tr><td>דומיין</td><td>‎.co.il או ‎.com</td><td class="num">~₪5–8</td><td>לפני שלב 1</td><td>כתובת קבועה לאפליקציה ולצימוד ה-QR</td></tr>
+        <tr><td>GitHub</td><td>החשבון הקיים</td><td class="num">0</td><td>—</td><td>קוד ופריסה</td></tr>
+      </tbody>
+      <tfoot><tr><td>סה"כ בהתחלה</td><td></td><td class="num">≈ $40 + €30</td><td colspan="2" class="muted">כ-₪260–280 לחודש לפני מע"מ, בלי PITR</td></tr></tfoot>
+    </table></div>
+  </div>
+  <div class="card"><h3>חומרה לאתר עם 16 אולמות (רכישה חד-פעמית, הערכה)</h3>
+    <p class="small muted" style="margin-top:6px">הכמויות הן הצעה לפתיחה. הדגמים הם דוגמאות שעומדות בתקן החומרה, ואפשר לקנות כל דגם שווה ערך.</p>
+    <div class="scrollx" style="margin-top:10px"><table>
+      <thead><tr><th>פריט</th><th>דוגמה / דרישה</th><th class="num">כמות</th><th class="num">ליחידה (₪)</th><th>הערה</th></tr></thead>
+      <tbody>
+        <tr><td>מסכי מטבח (תחנות)</td><td>מסך מגע 22" + מיני-PC‏ N100 עם Chrome, חיבור קווי</td><td class="num">5</td><td class="num">1,800–2,800</td><td>חם, קר, קינוחים, הכנות, בר</td></tr>
+        <tr><td>מסך צ'קר</td><td>מסך 27" מגע + מיני-PC</td><td class="num">1</td><td class="num">2,500–3,500</td><td>בפס ההוצאה</td></tr>
+        <tr><td>מסופי מלצר</td><td>אנדרואיד 11+ עם Google Play, מסך 6" ומעלה, עמיד</td><td class="num">לפי צוות</td><td class="num">900–2,500</td><td>אפשר גם סמארטפון רגיל</td></tr>
+        <tr><td>טאבלט מארחת</td><td>iPad (iPadOS 16.4+) או Galaxy Tab</td><td class="num">2–4</td><td class="num">1,300–2,200</td><td>+ סורק HID אופציונלי</td></tr>
+        <tr><td>עמדת קופה</td><td>מחשב מגע 15.6" (Windows או Android)</td><td class="num">1–2</td><td class="num">2,500–4,500</td><td>+ מסך לקוח: טאבלט 10"</td></tr>
+        <tr><td>מדפסת קבלות</td><td>Epson TM-m30III או Star TSP143IV (CloudPRNT)</td><td class="num">1–2</td><td class="num">1,200–1,800</td><td>עם מגירה</td></tr>
+        <tr><td>מדפסת מטבח</td><td>Epson TM-U220 (סיכות, עמידה לחום) או תרמית ברשת</td><td class="num">2–3</td><td class="num">1,200–1,700</td><td>חיבור Ethernet</td></tr>
+        <tr><td>מגירת כסף</td><td>RJ11 למדפסת, 24V</td><td class="num">1–2</td><td class="num">350–600</td><td></td></tr>
+        <tr><td>סורק ברקוד ו-QR</td><td>USB או Bluetooth במצב מקלדת</td><td class="num">2–4</td><td class="num">250–600</td><td></td></tr>
+        <tr><td>גשר מקומי</td><td>מיני-PC‏ N100 או Raspberry Pi 5</td><td class="num">2</td><td class="num">500–1,300</td><td>שניים, לגיבוי</td></tr>
+        <tr><td>רשת</td><td>נתב עסקי עם גיבוי 4G/5G, נקודות Wi-Fi ‏6, UPS</td><td class="num">1 סט</td><td class="num">2,500–6,000</td><td>הכי חשוב לרציפות</td></tr>
+        <tr><td>מסוף אשראי</td><td>מהספק שתבחר. EMV, Contactless, מחובר לשב"א</td><td class="num">לפי עמדות</td><td class="num">לפי ספק</td><td>לבחור ספק עם API למסוף</td></tr>
+      </tbody></table></div>
+  </div>
+  <div class="card"><h3>מה אני צריך ממך כדי להתחיל</h3>
+    <ul class="clean small" style="margin-top:10px">
+      <li>חשבון Supabase עם ארגון חדש בחבילת Pro. אני אצור את הפרויקטים דרך החיבור הקיים, רק אחרי אישור.</li>
+      <li>חשבון Hetzner Cloud ופרויקט. שני השרתים נפתחים רק אחרי אישור שלך.</li>
+      <li>שם דומיין.</li>
+      <li>ספק סליקה: שם הספק ושאלה אחת אליו, "יש לכם API למסוף פיזי?". עד שתהיה תשובה, נעבוד עם מסוף עצמאי + התאמות.</li>
+      <li>אישור של המוקאפ הזה, או הערות עליו.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= STAGES ======================= -->
+<section data-view="stages" hidden>
+  <h2>שלבי ביצוע (רק אחרי אישור)</h2>
+  <p class="lead">כל שלב הוא שיחה נפרדת עם ענף משלו. בסוף כל שלב: בדיקות אוטומטיות, בדיקה בדפדפן על כל גדלי המסך, ותיקונים. בסוף כל השלבים: בדיקת אינטגרציה מלאה.</p>
+  <div class="scrollx card"><table>
+    <thead><tr><th class="num">שלב</th><th>מה</th><th>תלוי ב</th><th>סטטוס</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0</td><td>אב-טיפוס יסודות (צימוד, ביטול, סנכרון). נבנה לפני הבקשה לתכנן קודם, ומשמש הוכחת היתכנות</td><td>—</td><td><span class="pill p-ok">קיים</span></td></tr>
+      <tr><td class="num">0.5</td><td>תכנון + מוקאפ (הדף הזה)</td><td>—</td><td><span class="pill p-warn">ממתין לאישור</span></td></tr>
+      <tr><td class="num">1</td><td>מעבר ל-Supabase + שרת Hetzner, פריסה ראשונה, כניסה בקוד אישי בלבד</td><td>אישור + רכישות</td><td><span class="pill p-muted">ממתין</span></td></tr>
+      <tr><td class="num">2</td><td>ניהול מכשירים מרכזי (3 לחיצות למכשיר)</td><td>1</td><td><span class="pill p-muted">ממתין</span></td></tr>
+      <tr><td class="num">3</td><td>מסכי מטבח ובר + <b>צ'קר</b> + אירועים במקביל</td><td>1</td><td><span class="pill p-muted">ממתין</span></td></tr>
+      <tr><td class="num">4</td><td>ניתוב הדפסות + גשר מקומי</td><td>1</td><td><span class="pill p-muted">ממתין</span></td></tr>
+      <tr><td class="num">5</td><td>מלצר, מארחת, ניקיון, תצוגת לקוח</td><td>3</td><td><span class="pill p-muted">ממתין</span></td></tr>
+      <tr><td class="num">6</td><td>תשלומים, מסופים והתאמות (מתאם ספק אמיתי אחרי בחירת ספק)</td><td>1, 4</td><td><span class="pill p-muted">ממתין</span></td></tr>
+      <tr><td class="num">7</td><td>אינטגרציה, בדיקות עומס (16 אירועים במקביל), תרגול ניתוקים, עלייה לאוויר</td><td>הכל</td><td><span class="pill p-muted">ממתין</span></td></tr>
+    </tbody></table></div>
+</section>
+</main>
+
+<script>
+(() => {
+  // ---------- view routing (hash) ----------
+  const views = ['screens','checker','ux','data','servers','buy','stages'];
+  function show() {
+    const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'screens';
+    document.querySelectorAll('section[data-view]').forEach(s => s.hidden = s.dataset.view !== v);
+    document.querySelectorAll('nav.tabs a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('hashchange', show); show();
+
+  // ---------- prototype state ----------
+  const S = {
+    flow: 'device',
+    // device onboarding
+    dv: { step: 'list', purpose: null },
+    pin: '',
+    // waiter
+    w: { cart: {}, sent: false, offline: false, pickup: true },
+    // kds
+    k: { done: {}, toast: null, mode: 'orders' },
+    // checker
+    c: { out: {}, fired: { r5c2: false }, plates: 140, toast: null },
+    // auto-fire
+    af: { dept:'cold', rules:{ cold:{on:true,what:'מנה ראשונה',pct:60,rem:'full'}, bread:{on:true,what:'לחם ומטבלים',pct:10,rem:'none'}, bar:{on:true,what:'שתייה קלה לשולחן',pct:50,rem:'full'}, hot:{on:false,what:'מנה עיקרית',pct:100,rem:'full'} },
+          seats:10, arrived:0, delay:false, autoDelay:true, fired:0, held:false, slips:[] },
+    // hostess
+    h: { q: '', inside: { g2: '19:42 · עמדה 2' }, toast: null, count: 212 },
+    // pos
+    p: { state: 'idle' },
+    // cleaning
+    cl: { done: {} },
+    // print
+    pr: { failed: true, moved: false },
+    // faults
+    f: { which: 'offline' },
+  };
+
+  const FLOWS = [
+    { id:'device', name:'הוספת מכשיר', taps:'3 לחיצות', who:'מנהל · טלפון',
+      desc:'המנהל מוסיף עמדה חדשה מהטלפון. בחירת תפקיד ממלאת לבד את המחלקה, המדפסת והמצב הייעודי, וקוד QR מופיע מיד.',
+      note:'<b>חיסכון:</b> במקום טופס עם 11 שדות, בוחרים רק תפקיד ואולם. כל השאר ניתן לשינוי אחר כך, ב"פרטים".' },
+    { id:'pin', name:'כניסת עובד', taps:'4 ספרות', who:'כל עמדה',
+      desc:'העמדה כבר יודעת מה היא. העובד מקיש רק את הקוד האישי שלו, בלי לבחור שם מרשימה.',
+      note:'<b>נסו:</b> 3333 (שף). כל קוד אחר מציג שגיאה.' },
+    { id:'waiter', name:'מלצר', taps:'פריטים + 1', who:'מסוף יד',
+      desc:'האולם והאירוע של המלצר כבר נבחרו. מקישים שולחן, לוחצים על מנות, ואז "שלח". קריאת איסוף מהצ\'קר מופיעה למעלה.',
+      note:'<b>נסו:</b> להפעיל "ללא רשת" ולשלוח. ההזמנה נשמרת וממתינה לסנכרון, בלי שגיאה.' },
+    { id:'kds', name:'מסך מטבח חם', taps:'1 לכרטיס', who:'מסך קיר 22"',
+      desc:'הכרטיסים צבועים לפי זמן ההמתנה. לחיצה על כרטיס = מוכן. במקום חלון אישור מופיע "בטל" ל-5 שניות. הלשונית "אירועים" מציגה כמויות לפי מנה ששוחררה.',
+      note:'<b>כרטיס כחול</b> = עדכון להזמנה קיימת. מוצג רק השינוי, לא כל ההזמנה מחדש.' },
+    { id:'checker', name:'צ\'קר', taps:'1 להוצאה', who:'מסך 27" בפס ההוצאה',
+      desc:'משמאל: הזמנות ומה כל תחנה הכינה. מימין: אירועים לפי אולם, שחרור מנות וספירת צלחות.',
+      note:'<b>נסו:</b> "הוצא" על הזמנה מוכנה, "שחרר" על מנה מוחזקת, ו-"+10 צלחות".' },
+    { id:'autofire', name:'שליחה אוטומטית לפי הגעה', taps:'0', who:'הגדרה לכל מחלקה',
+      desc:'כל מחלקה מגדירה כמה מאורחי השולחן צריכים להגיע כדי שהמנה שלה תישלח לבד. דוגמה: 6 מתוך 10 הגיעו, ובון של 6 מנות ראשונות מודפס אוטומטית. כשכל ה-10 מגיעים, מודפס לבד בון נוסף ל-4 הנותרות. אם השולחן או האירוע מסומנים "עיכוב", הבון מוחזק ויוצא ברגע שהעיכוב מוסר.',
+      note:'<b>נסו:</b> לחצו "+1 אורח הגיע" עד 6. יודפס בון. המשיכו עד 10, ויודפס בון השלמה. אחר כך לחצו "התחל מחדש", הפעילו "עיכוב", והוסיפו אורחים: הבונים מוחזקים עד שמבטלים את העיכוב. ההגעה מגיעה מהצ\'ק-אין של המארחת, או מלחיצה של המלצר "התיישבו".' },
+    { id:'bar', name:'בר', taps:'1 לכרטיס', who:'טאבלט בבר',
+      desc:'אותו מנגנון כמו במטבח, רק עם משקאות. הניתוב לבר אוטומטי לפי קטגוריה.',
+      note:'הבר יכול לקבל גם מדפסת משלו. הכלל "משקאות → מדפסת בר" מוגדר פעם אחת.' },
+    { id:'hostess', name:'קבלת אורחים', taps:'0–1', who:'טאבלט',
+      desc:'החיפוש פתוח מההתחלה. סריקת QR מההזמנה = צ\'ק-אין, בלי לחיצה. אורח שכבר נכנס מסומן, ולא נוצרת כפילות גם משתי עמדות.',
+      note:'<b>נסו:</b> לחצו על "משפחת לוי" (כבר נכנסו בעמדה 2) ועל "דנה כהן".' },
+    { id:'pos', name:'קופה + תצוגת לקוח', taps:'1', who:'מחשב קופה + טאבלט לקוח',
+      desc:'יתרת חשבון האירוע מוצגת כסכום ברירת מחדל. "חייב" שולח את הסכום למסוף של העמדה, ותצוגת הלקוח מתעדכנת באותו רגע.',
+      note:'<b>נסו:</b> חיוב, ואחר כך "סימולציית ניתוק". המצב הופך ל"לא ידוע" ומוצע "בדוק סטטוס", לא "חייב שוב".' },
+    { id:'cleaning', name:'ניקיון והכנה', taps:'1 למשימה', who:'טלפון',
+      desc:'המשימות ממוינות לפי האולם הבא שמתחיל. לחיצה = בוצע.',
+      note:'הרשימה נבנית אוטומטית מלוח האירועים, וכוללת הכנת אולם לפי מספר האורחים.' },
+    { id:'print', name:'ניתוב הדפסות', taps:'1 לתקלה', who:'מנהל',
+      desc:'הכללים כתובים כמשפטים, "מה → לאן". כשמדפסת נופלת מוצעת מדפסת חלופית בלחיצה אחת, והעבודות עוברות אליה בלי לשכפל.',
+      note:'הדפסה חוזרת מסומנת "העתק" ונרשמת ביומן. אותו מסמך באותה גרסה לא יודפס פעמיים בטעות.' },
+    { id:'faults', name:'מצבי תקלה', taps:'0', who:'כל עמדה',
+      desc:'מה העובד רואה כשיש תקלה: אין אינטרנט, סוללה חלשה, מכשיר שבוטל.',
+      note:'העיקרון: להמשיך לעבוד, להראות מצב בקטן, ולהציע פעולה אחת כשצריך.' },
+  ];
+
+  const $ = (s, r=document) => r.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  function sb(name, role, extra='') {
+    const off = S.w.offline && S.flow === 'waiter';
+    return `<div class="sb"><b>${name}</b><span class="muted">${role}</span><span class="sp">${extra}
+      <span class="pill ${off?'p-danger':'p-ok'}"><span class="dot" style="background:${off?'var(--danger)':'var(--ok)'}"></span>${off?'ללא רשת':'מחובר'}</span></span></div>`;
+  }
+  const phone = (inner, label) => `<div><div class="frame f-phone"><div class="scr">${inner}</div></div><div class="devlabel">${label}</div></div>`;
+  const tablet = (inner, label) => `<div><div class="frame f-tablet"><div class="scr">${inner}</div></div><div class="devlabel">${label}</div></div>`;
+  const wall = (inner, label) => `<div class="f-wall-wrap"><div class="frame f-wall"><div class="scr">${inner}</div></div><div class="devlabel">${label}</div></div>`;
+
+  // ---------- screens ----------
+  const PURPOSES = [
+    ['kitchen','מסך מטבח','מחלקה: מטבח · ייעודי'],['checker','צ\'קר','פס הוצאה · ייעודי'],['waiter','מלצר','מסוף יד'],
+    ['bar','בר','מדפסת בר'],['hostess','קבלת אורחים','סורק QR'],['pos','קופה','מסוף + מגירה'],
+    ['cleaning','ניקיון','משימות לפי אולם'],['customer','תצוגת לקוח','מחובר לקופה'],['manager','מנהל','ללא נעילה'],
+  ];
+  function scrDevice() {
+    const d = S.dv;
+    if (d.step === 'list') return phone(`${sb('אולמי הגן','ניהול')}
+      <div class="app">
+        <div class="row between"><h3>מכשירים</h3><span class="pill p-warn">1 דורש טיפול</span></div>
+        <div class="banner b-warn">🔋 מסוף מלצר 4: סוללה 12%</div>
+        ${[['מטבח חם','מסך מטבח · אולמות 1–16','ok','מקוון'],['צ\'קר','פס הוצאה','ok','מקוון'],['קופה 1','קופה + מסוף 1','ok','מקוון'],
+           ['מלצר 4','מסוף יד · אולם 5','warn','סוללה 12%'],['מארחת כניסה ב','טאבלט','muted','לא מקוון 14 דק׳']].map(([n,s,t,st]) =>
+          `<div class="tile"><div class="row between"><span class="t">${n}</span><span class="pill p-${t==='muted'?'muted':t}">${st}</span></div><span class="s">${s}</span></div>`).join('')}
+      </div>
+      <div style="padding:12px"><button class="btn btn-p btn-big" style="width:100%" data-act="dv-add">+ הוסף מכשיר</button></div>`, 'טלפון המנהל');
+    if (d.step === 'purpose') return phone(`${sb('אולמי הגן','ניהול')}
+      <div class="app"><h3>מה המכשיר הזה יעשה?</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${PURPOSES.map(([id,t,s]) => `<button class="tile ${d.purpose===id?'sel':''}" data-act="dv-p" data-v="${id}"><span class="t">${t}</span><span class="s">${s}</span></button>`).join('')}
+        </div>
+        ${d.purpose ? `<div class="tile"><span class="s">שם (אפשר לשנות)</span><span class="t">${PURPOSES.find(p=>p[0]===d.purpose)[1]} 2</span><span class="s">אולם: כל האולמות · ייעודי: כן</span></div>` : ''}
+      </div>
+      <div style="padding:12px"><button class="btn btn-p btn-big" style="width:100%" data-act="dv-qr" ${d.purpose?'':'aria-disabled="true" style="width:100%;opacity:.4"'}>צור קוד צימוד</button></div>`, 'טלפון המנהל');
+    // qr
+    return `${phone(`${sb('אולמי הגן','ניהול')}
+      <div class="app" style="align-items:center;text-align:center">
+        <h3>סרקו במכשיר החדש</h3>
+        <div style="background:#fff;border-radius:16px;padding:14px">${qrSvg()}</div>
+        <div class="num" style="font-size:30px;letter-spacing:.3em;direction:ltr">482 913</div>
+        <span class="muted small">בתוקף 9:41 דק׳ · חד-פעמי</span>
+        <button class="btn btn-s" data-act="dv-done" style="width:100%">סיום</button>
+      </div>`, 'טלפון המנהל')}
+      ${tablet(`<div class="app" style="justify-content:center;align-items:center;text-align:center;gap:14px">
+        <span class="pill p-ok">צומד בהצלחה</span>
+        <h3 style="font-size:24px">${PURPOSES.find(p=>p[0]===d.purpose)?.[1] ?? ''} 2</h3>
+        <p class="muted">המכשיר נפתח אוטומטית במרחב העבודה שלו. מכאן העובד רק מקיש קוד אישי.</p>
+      </div>`, 'המכשיר החדש, אחרי סריקה במצלמה שלו')}`;
+  }
+  function qrSvg() {
+    // decorative QR-like pattern (mockup)
+    let s = '<svg width="150" height="150" viewBox="0 0 29 29" shape-rendering="crispEdges">'; let seed = 7;
+    const r = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+    for (let y=0;y<29;y++) for (let x=0;x<29;x++) {
+      const f = (x<8&&y<8)||(x>20&&y<8)||(x<8&&y>20);
+      const on = f ? ((x%7===0||y%7===0||x%7===6||y%7===6||(x%7>1&&x%7<5&&y%7>1&&y%7<5)) && !(x===7||y===7||x===21||y===21)) : r()>.52;
+      if (on) s += `<rect x="${x}" y="${y}" width="1" height="1" fill="#0d0f13"/>`;
+    }
+    return s + '</svg>';
+  }
+  function scrPin() {
+    const ok = S.pin === 'ok';
+    return tablet(`${sb('מטבח חם','מסך מטבח')}
+      <div class="app" style="align-items:center;justify-content:center">
+        ${ok ? `<span class="pill p-ok">שלום, אבי</span><p class="muted">נכנס למרחב מטבח חם…</p><button class="btn btn-s" data-act="pin-reset">חזרה</button>` : `
+        <h3 style="font-size:20px">הקישו קוד אישי</h3>
+        <div class="dots">${[0,1,2,3].map(i=>`<span class="${i<S.pin.length?'on':''}"></span>`).join('')}</div>
+        ${S.pin==='bad'?'<span style="color:var(--danger)">קוד שגוי</span>':''}
+        <div class="pinpad" style="width:300px">${['1','2','3','4','5','6','7','8','9','','0','⌫'].map(k=>k?`<button class="btn btn-s" data-act="pin" data-v="${k}">${k}</button>`:'<span></span>').join('')}</div>`}
+      </div>`, 'כל עמדה · טאבלט');
+  }
+  const MENU = [['סלט עגבניות שרי','קר'],['קרפצ\'יו סלק','קר'],['פילה בקר','חם'],['עוף בתנור','חם'],['אורז פרסי','חם'],['מוס שוקולד','קינוח'],['לימונדה','בר'],['יין אדום (כוס)','בר']];
+  function scrWaiter() {
+    const w = S.w; const n = Object.values(w.cart).reduce((a,b)=>a+b,0);
+    return phone(`${sb('מלצר 4','אולם 5 · חתונת כהן-לוי', w.offline?'':'')}
+      ${w.pickup?`<button class="banner b-ok" style="all:unset;cursor:pointer;margin:8px 12px 0;border-radius:12px;padding:10px 12px;display:flex;gap:8px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)" data-act="w-ack">🔔 שולחן 12: עיקרית מוכנה לאיסוף · <b>אספתי</b></button>`:''}
+      <div class="app">
+        <div class="row" style="gap:6px;overflow-x:auto">${['10','11','12','14','15','16'].map(t=>`<span class="pill ${t==='14'?'p-warn':'p-muted'}" style="padding:8px 12px;font-size:14px">שולחן ${t}</span>`).join('')}</div>
+        ${w.sent ? `<div class="banner ${w.offline?'b-warn':'b-ok'}">${w.offline?'ההזמנה נשמרה במכשיר. תישלח כשהרשת תחזור (1 ממתינה)':'נשלח למטבח ולבר ✓'}</div>`:''}
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${MENU.map(([m,st],i)=>`<button class="tile" style="min-height:56px;flex-direction:row;align-items:center;justify-content:space-between" data-act="w-add" data-v="${i}"><span><span class="t">${m}</span><br><span class="s">${st}</span></span>${w.cart[i]?`<span class="qty">${w.cart[i]}</span>`:''}</button>`).join('')}
+        </div>
+        <label class="row small muted" style="gap:8px"><input type="checkbox" id="offl" data-act="w-off" ${w.offline?'checked':''}> סימולציה: ללא רשת</label>
+      </div>
+      <div style="padding:12px"><button class="btn btn-p btn-big" style="width:100%" data-act="w-send">${n?`שלח (${n})`:'בחרו מנות'}</button></div>`, 'מסוף מלצר, יד אחת');
+  }
+  const TICKETS = [
+    {id:'t1',h:'אולם 5 · ש׳ 12',m:14,items:['2× פילה בקר','1× עוף בתנור'],n:'ללא גלוטן ×1'},
+    {id:'t2',h:'אולם 2 · ש׳ 3',m:9,items:['4× עוף בתנור','2× אורז פרסי']},
+    {id:'t3',h:'בר-מסעדה · ש׳ 7',m:6,items:['1× פילה בקר'],n:'מדיום-רייר'},
+    {id:'t4',h:'אולם 5 · ש׳ 14',m:4,items:['+1× פילה בקר'],upd:true},
+    {id:'t5',h:'אולם 9 · ש׳ 1',m:2,items:['6× פילה בקר','6× אורז פרסי']},
+    {id:'t6',h:'אולם 2 · ש׳ 5',m:1,items:['3× עוף בתנור']},
+  ];
+  function ticketsHtml(list, prefix) {
+    return list.map(t => { const done = S.k.done[prefix+t.id]; const cls = done?'done':t.m>=12?'late':t.m>=7?'mid':'fresh';
+      return `<button class="tk ${cls} ${t.upd?'upd':''}" data-act="k-bump" data-v="${prefix+t.id}"><div class="h"><span>${t.h}</span><span class="num">${t.m}:00</span></div>
+        <div class="b">${t.upd?'<span class="pill p-info" style="align-self:flex-start">עדכון</span>':''}${t.items.map(i=>`<span>${i}</span>`).join('')}${t.n?`<span class="n">${t.n}</span>`:''}</div></button>`; }).join('');
+  }
+  function kToast() { return S.k.toast ? `<div class="toast"><span>סומן כמוכן · ${S.k.toast.h}</span><button class="btn btn-s" data-act="k-undo" style="margin-inline-start:auto">בטל</button></div>` : ''; }
+  function scrKds() {
+    const tabs = `<div class="row" style="padding:8px 10px 0;gap:6px"><button class="btn ${S.k.mode==='orders'?'btn-p':'btn-s'}" style="min-height:36px" data-act="k-mode" data-v="orders">הזמנות</button><button class="btn ${S.k.mode==='events'?'btn-p':'btn-s'}" style="min-height:36px" data-act="k-mode" data-v="events">אירועים · מנות ששוחררו</button></div>`;
+    const body = S.k.mode==='orders' ? `<div class="kds">${ticketsHtml(TICKETS,'k')}</div>` :
+      `<div class="kds" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[
+        ['אולם 5 · חתונת כהן-לוי','עיקרית · פילה בקר','220 מנות · 250 גר׳','צריבה 2 דק׳ לכל צד, תנור 180° 8 דק׳, מנוחה 5 דק׳',62],
+        ['אולם 2 · בר מצווה','עיקרית · עוף בתנור','140 מנות · רבע עוף','תנור 200° 45 דק׳, רוטב בצד',30],
+        ['אולם 9 · כנס','ראשונה · ממתינה לשחרור','90 מנות','—',0],
+        ['אולם 12 · ערב חברה','עיקרית · פילה בקר','60 מנות · 250 גר׳','כמו אולם 5',100],
+      ].map(([r,c,q,ins,p])=>`<div class="course"><div class="row between"><b>${r}</b><span class="pill ${p===100?'p-ok':p?'p-warn':'p-muted'}">${p===100?'הסתיים':p?'בהגשה':'מוחזק'}</span></div><span>${c}</span><span class="num">${q}</span><span class="small muted">${ins}</span><div class="bar"><i style="width:${p}%"></i></div></div>`).join('')}</div>`;
+    return wall(`${sb('מטבח חם','מסך מטבח','<span class="pill p-muted">אבי</span>')}${tabs}${body}${kToast()}`, 'מסך קיר במטבח החם · 1920×1080');
+  }
+  function scrBar() {
+    const T = [{id:'b1',h:'בר-מסעדה · ש׳ 7',m:5,items:['2× לימונדה','1× יין אדום']},{id:'b2',h:'אולם 5 · ש׳ 12',m:3,items:['6× יין אדום'],n:'לשולחן החתן'},{id:'b3',h:'אולם 2 · ש׳ 3',m:1,items:['8× לימונדה']}];
+    return tablet(`${sb('בר ראשי','בר','<span class="pill p-muted">מיכל</span>')}<div class="kds" style="grid-template-columns:repeat(3,minmax(0,1fr))">${ticketsHtml(T,'b')}</div>${kToast()}`, 'טאבלט 11" בבר');
+  }
+  const ORDERS = [
+    {id:'o1',h:'אולם 5 · שולחן 12',w:'מלצר 4',st:[['חם',1],['קר',1]],items:['2× פילה בקר','1× סלט שרי'],al:'ללא גלוטן ×1'},
+    {id:'o2',h:'בר-מסעדה · שולחן 7',w:'מלצר 1',st:[['חם',1],['קינוחים',0]],items:['1× פילה בקר','1× מוס שוקולד']},
+    {id:'o3',h:'אולם 2 · שולחן 3',w:'מלצר 2',st:[['חם',1]],items:['4× עוף בתנור','2× אורז']},
+  ];
+  function scrChecker() {
+    const c = S.c;
+    const orders = ORDERS.filter(o=>!c.out[o.id]).map(o => { const ready = o.st.every(s=>s[1]);
+      return `<div class="ord ${ready?'ready':''}"><div class="row between"><b>${o.h}</b><span class="small muted">${o.w}</span></div>
+        <div class="st">${o.st.map(([n,y])=>`<span class="${y?'y':''}">${y?'✓ ':''}${n}</span>`).join('')}</div>
+        <div class="small">${o.items.join(' · ')}</div>${o.al?`<span class="allergy" style="align-self:flex-start">⚠ ${o.al}</span>`:''}
+        <div class="row" style="gap:6px"><button class="btn ${ready?'btn-ok':'btn-s'}" style="flex:1;${ready?'':'opacity:.5'}" data-act="c-out" data-v="${o.id}" ${ready?'':'aria-disabled="true"'}>${ready?'הוצא':'ממתין לתחנות'}</button>
+        <button class="btn btn-s" style="min-height:48px" data-act="c-ret" data-v="${o.id}" aria-label="החזר לתחנה">↩</button></div></div>`; }).join('') || '<p class="muted">אין הזמנות ממתינות ✓</p>';
+    const pct = Math.round(c.plates/220*100);
+    const events = `
+      <div class="course"><div class="row between"><b>אולם 5 · חתונת כהן-לוי</b><span class="num small muted">220 אורחים</span></div>
+        <div class="row between"><span>עיקרית · פילה בקר</span><span class="num">${c.plates}/220</span></div><div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="row" style="gap:6px"><button class="btn btn-p" style="flex:1" data-act="c-plates">+10 צלחות</button><button class="btn btn-s" data-act="c-plates1">+1</button></div></div>
+      <div class="course"><div class="row between"><b>אולם 2 · בר מצווה</b><span class="num small muted">140 אורחים</span></div>
+        <div class="row between"><span>קינוח · מוס שוקולד</span><span class="pill ${c.fired.r5c2?'p-warn':'p-muted'}">${c.fired.r5c2?'שוחרר · 0/140':'מוחזק'}</span></div>
+        ${c.fired.r5c2?'<span class="small muted">תחנת הקינוחים קיבלה: 140 מנות · כדור 80 גר׳ · קישוט פטל</span>':`<button class="btn btn-ok" data-act="c-fire">שחרר קינוח · אולם 2</button>`}</div>
+      <div class="course"><div class="row between"><b>אולם 9 · כנס</b><span class="num small muted">90 אורחים</span></div>
+        <div class="row between"><span>ראשונה · סלט שרי</span><span class="pill p-ok">הסתיים · 90/90</span></div></div>`;
+    const toast = c.toast ? `<div class="toast"><span>${c.toast}</span><button class="btn btn-s" data-act="c-undo" style="margin-inline-start:auto">בטל</button></div>` : '';
+    return wall(`${sb('צ\'קר','פס הוצאה','<span class="pill p-muted">רוני</span>')}
+      <div class="chk"><div class="col"><div class="row between"><h3>הזמנות</h3><span class="small muted">ירוק = כל התחנות סיימו</span></div>${orders}</div>
+      <div class="col"><div class="row between"><h3>אירועים</h3><span class="pill p-violet">3 אולמות פעילים</span></div>${events}</div></div>${toast}`, 'מסך צ\'קר 27" בפס ההוצאה');
+  }
+  const DEPTS = [['cold','מטבח קר'],['bread','לחם וסלטים'],['bar','בר'],['hot','מטבח חם']];
+  function afEval() {
+    const a = S.af, r = a.rules[a.dept]; if (!r.on) return;
+    const need = Math.max(1, Math.ceil(a.seats * r.pct / 100));
+    if (a.delay) { if (a.arrived >= need && a.fired < a.arrived) a.held = true; return; }
+    a.held = false;
+    const now = new Date().toTimeString().slice(0,5);
+    const dept = DEPTS.find(d=>d[0]===a.dept)[1];
+    if (a.fired === 0 && a.arrived >= need) {
+      a.slips.unshift({ part: a.arrived === a.seats ? 'מלא' : 'חלק 1', qty: a.arrived, what: r.what, dept, at: now, of: a.seats });
+      a.fired = a.arrived;
+    } else if (a.fired > 0 && r.rem === 'full' && a.arrived === a.seats && a.fired < a.seats) {
+      a.slips.unshift({ part: 'השלמה', qty: a.seats - a.fired, what: r.what, dept, at: now, of: a.seats });
+      a.fired = a.seats;
+    }
+  }
+  function scrAutofire() {
+    const a = S.af, r = a.rules[a.dept];
+    const need = Math.max(1, Math.ceil(a.seats * r.pct / 100));
+    const settings = `<div class="col">
+      <h3>הגדרות לפי מחלקה</h3>
+      <div class="chips">${DEPTS.map(([k,n])=>`<button class="chip ${a.dept===k?'on':''}" data-act="af-dept" data-v="${k}">${n}${a.rules[k].on?'':' · כבוי'}</button>`).join('')}</div>
+      <div class="course">
+        <button class="switch" role="switch" aria-checked="${r.on}" data-act="af-on"><i style="${r.on?'background:var(--ok)':''}"></i>שליחה אוטומטית ${r.on?'פעילה':'כבויה'}</button>
+        <div class="row between"><span class="muted small">מה נשלח</span><b>${r.what}</b></div>
+        <span class="muted small">שולחים כשמגיעים לפחות</span>
+        <div class="chips">${[10,50,60,70,80,100].map(p=>`<button class="chip ${r.pct===p?'on':''}" data-act="af-pct" data-v="${p}">${p===10?'אורח ראשון':p+'%'}</button>`).join('')}</div>
+        <span class="small">בשולחן של ${a.seats}: <b class="num">${need}</b> ${need===1?'אורח':'אורחים'} ← בון אוטומטי בכמות שהגיעה</span>
+        <span class="muted small">שארית האורחים</span>
+        <div class="chips">${[['full','בון השלמה כשכולם הגיעו'],['t10','בון השלמה אחרי 10 דק׳'],['none','בלי השלמה']].map(([k,n])=>`<button class="chip ${r.rem===k?'on':''}" data-act="af-rem" data-v="${k}">${n}</button>`).join('')}</div>
+        <button class="switch" role="switch" aria-checked="${a.autoDelay}" data-act="af-autodelay"><i></i>עיכוב אוטומטי כשהאירוע מאחר בלו"ז (טקס, נאומים)</button>
+      </div>
+      <span class="small muted">מודפס במדפסת של המחלקה ומופיע גם במסך שלה. לכל שולחן, מנה ושלב יש מפתח ייחודי, ולכן אין הדפסה כפולה.</span>
+    </div>`;
+    const sim = `<div class="col">
+      <div class="row between"><h3>אולם 5 · שולחן 14</h3><span class="num pill ${a.arrived===a.seats?'p-ok':'p-info'}">${a.arrived}/${a.seats} הגיעו</span></div>
+      <div class="seats" aria-label="כיסאות">${Array.from({length:a.seats},(_,i)=>`<span class="seat ${i<a.arrived?'on':''}"></span>`).join('')}</div>
+      <div class="row" style="gap:6px"><button class="btn btn-p" style="flex:1;${a.arrived>=a.seats?'opacity:.4':''}" data-act="af-arrive" ${a.arrived>=a.seats?'aria-disabled="true"':''}>+1 אורח הגיע</button><button class="btn btn-s" data-act="af-reset">התחל מחדש</button></div>
+      <button class="switch" role="switch" aria-checked="${a.delay}" data-act="af-delay"><i></i>עיכוב בשולחן או באירוע</button>
+      ${a.held?`<div class="banner b-warn">מוחזק בגלל עיכוב: ${a.arrived} מנות מוכנות לשליחה. יודפסו לבד כשהעיכוב יוסר</div>`:''}
+      ${!r.on?'<div class="banner b-info">השליחה האוטומטית כבויה במחלקה הזו. המנה יוצאת רק בשחרור מהצ\'קר</div>':''}
+      <span class="muted small">הודפס עכשיו (${DEPTS.find(d=>d[0]===a.dept)[1]})</span>
+      ${a.slips.length? a.slips.map(x=>`<div class="slip"><span class="hl">${x.part==='השלמה'?'השלמה':x.part==='מלא'?'שולחן מלא':'אוטומטי · '+x.part}</span><b>${x.dept} · אולם 5 · שולחן 14</b><span>${x.qty} × ${x.what}</span><span>הגיעו ${x.part==='השלמה'?x.of:x.qty}/${x.of} · ${x.at}</span></div>`).join('') : '<span class="small muted">עוד לא הודפס דבר</span>'}
+    </div>`;
+    return tablet(`${sb('אולמי הגן','הגדרות מחלקה + סימולציה')}<div class="af">${settings}${sim}</div>`, 'מסך הגדרות של מנהל המטבח, עם סימולציה חיה');
+  }
+  const GUESTS = [['g1','דנה כהן',4,'שולחן 8'],['g2','משפחת לוי',6,'שולחן 3'],['g3','יוסי אברהם',2,'שולחן 11'],['g4','רותם שגיא',3,'שולחן 8'],['g5','משפחת ביטון',5,'שולחן 15']];
+  function scrHostess() {
+    const h = S.h; const list = GUESTS.filter(g=>g[1].includes(h.q));
+    return tablet(`${sb('כניסה א','קבלת אורחים','<span class="pill p-muted">שירן</span>')}
+      <div class="app">
+        <div class="row between"><h3>אולם 5 · חתונת כהן-לוי</h3><span class="num pill p-info">${h.count}/260 הגיעו</span></div>
+        <input id="hq" aria-label="חיפוש אורח" placeholder="חיפוש שם או טלפון · או סריקת הזמנה" value="${esc(h.q)}" style="min-height:52px;border-radius:14px;border:1px solid var(--line);background:#1f232c;color:var(--text);padding:0 14px;font:inherit;font-size:16px" data-act="h-q">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${list.map(([id,n,p,t])=>{ const ins=h.inside[id]; return `<button class="tile ${ins?'':''}" data-act="h-in" data-v="${id}" style="${ins?'opacity:.6':''}"><div class="row between"><span class="t">${n}</span>${ins?'<span class="pill p-ok">נכנסו</span>':''}</div><span class="s">${p} אורחים · ${t}${ins?` · ${ins}`:''}</span></button>`; }).join('')}
+        </div>
+      </div>${h.toast?`<div class="toast"><span>${h.toast}</span>${h.toast.startsWith('✓')?'<button class="btn btn-s" data-act="h-undo" style="margin-inline-start:auto">בטל</button>':''}</div>`:''}`, 'טאבלט בכניסה לאולם');
+  }
+  function scrPos() {
+    const p = S.p.state;
+    const label = {idle:'',pending:'ממתין לכרטיס במסוף 1…',approved:'אושר · קבלה 004812 נשלחה להדפסה',unknown:'החיבור למסוף נותק באמצע. לא ידוע אם החיוב עבר'}[p];
+    const pos = `${sb('קופה 1','קופה','<span class="pill p-muted">טל</span>')}
+      <div class="app">
+        <div class="row between"><h3>חשבון אירוע · חתונת כהן-לוי</h3><span class="pill p-muted">אולם 5</span></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:8px">
+          ${[['סה"כ','₪ 92,400'],['שולם','₪ 80,000'],['יתרה','₪ 12,400']].map(([a,b])=>`<div class="tile"><span class="s">${a}</span><span class="t num" style="font-size:20px">${b}</span></div>`).join('')}
+        </div>
+        ${p!=='idle'?`<div class="banner ${p==='approved'?'b-ok':p==='unknown'?'b-warn':'b-info'}">${label}</div>`:''}
+        ${p==='idle'?`<button class="btn btn-p btn-big" data-act="p-charge">חייב ₪ 12,400 במסוף 1</button><div class="row" style="gap:8px"><button class="btn btn-s" style="flex:1">סכום אחר</button><button class="btn btn-s" style="flex:1">מזומן</button></div>`:''}
+        ${p==='pending'?`<div class="row" style="gap:8px"><button class="btn btn-ok" style="flex:1" data-act="p-approve">סימולציה: אושר</button><button class="btn btn-s" style="flex:1" data-act="p-lost">סימולציה: ניתוק</button></div>`:''}
+        ${p==='unknown'?`<button class="btn btn-p btn-big" data-act="p-check">בדוק סטטוס מול המסוף</button><span class="small muted">"חייב שוב" לא זמין כל עוד המצב לא ידוע. כך נמנע חיוב כפול.</span>`:''}
+        ${p==='approved'?`<button class="btn btn-s" data-act="p-reset">עסקה חדשה</button>`:''}
+      </div>`;
+    const cust = `<div class="app" style="align-items:center;justify-content:center;text-align:center;gap:12px">
+      ${p==='idle'?'<h3 style="font-size:22px">ברוכים הבאים לאולמי הגן</h3><span class="muted">תודה שחגגתם איתנו</span>':''}
+      ${p==='pending'?'<span class="muted">לתשלום</span><div class="num" style="font-size:40px;font-weight:600">₪ 12,400</div><span class="pill p-info">הצמידו או הכניסו כרטיס במסוף</span>':''}
+      ${p==='unknown'?'<div class="num" style="font-size:40px;font-weight:600">₪ 12,400</div><span class="pill p-warn">רגע, בודקים את התשלום…</span>':''}
+      ${p==='approved'?'<div style="font-size:44px">✓</div><h3 style="font-size:22px">התשלום אושר</h3><span class="muted">הקבלה תודפס בקופה</span>':''}</div>`;
+    return `${tablet(pos,'מחשב קופה מגע 15.6"')}${phone(cust,'תצוגת לקוח · טאבלט 10"')}`;
+  }
+  const TASKS = [['a','אולם 7 · מתחיל 20:00','סידור 18 שולחנות עגולים (180 אורחים)'],['b','אולם 7','מפות + מפיות לבנות'],['c','אולם 3 · הסתיים 17:30','פינוי והחלפת מפות'],['d','אולם 3','שטיפת רצפה'],['e','שירותים קומה 1','ניקיון ומילוי']];
+  function scrCleaning() {
+    return phone(`${sb('ניקיון 1','ניקיון והכנה','<span class="pill p-muted">מוחמד</span>')}<div class="app">
+      <div class="row between"><h3>המשימות שלי</h3><span class="num pill p-muted">${Object.keys(S.cl.done).length}/${TASKS.length}</span></div>
+      ${TASKS.map(([id,r,t])=>`<button class="tile" data-act="cl" data-v="${id}" style="${S.cl.done[id]?'opacity:.45':''}"><div class="row between"><span class="t">${t}</span><span style="font-size:20px">${S.cl.done[id]?'✓':'○'}</span></div><span class="s">${r}</span></button>`).join('')}
+    </div>`, 'טלפון צוות');
+  }
+  function scrPrint() {
+    const pr = S.pr;
+    return tablet(`${sb('אולמי הגן','ניהול · הדפסות')}<div class="app">
+      ${pr.failed && !pr.moved ? `<div class="banner b-danger" style="justify-content:space-between"><span>מדפסת מטבח חם לא מגיבה · 3 בונים ממתינים</span><button class="btn btn-p" style="min-height:40px" data-act="pr-move">העבר למדפסת מטבח קר</button></div>`:''}
+      ${pr.moved?'<div class="banner b-ok">3 בונים הועברו למדפסת מטבח קר, בלי כפילויות. נשלחה התראה לטכנאי</div>':''}
+      <h3>כללי הדפסה</h3>
+      ${[['בשר ומנות חמות','מדפסת מטבח חם',pr.moved?'⚠ חלופית: מטבח קר':'אוטומטי'],['סלטים ומנות קרות','מדפסת מטבח קר','אוטומטי'],['קינוחים','מסך קינוחים בלבד','ללא נייר'],['משקאות','מדפסת בר','אוטומטי'],['קבלות','מדפסת קופה 1 + מגירה','אוטומטי'],['רשימת אורחים מאושרת','מדפסת משרד (A4)','ידני'],['הוראות הכנה לאירוע','מדפסת מטבח לפי תחנה','בשחרור מנה'],['צ\'יט הוצאה','מדפסת צ\'קר','כבוי']].map(([a,b,c])=>
+        `<div class="tile" style="flex-direction:row;align-items:center;justify-content:space-between;min-height:56px"><span><span class="t">${a}</span> <span class="muted">←</span> ${b}</span><span class="pill p-muted">${c}</span></div>`).join('')}
+    </div>`, 'מסך ניהול');
+  }
+  function scrFaults() {
+    const which = S.f.which;
+    const sel = `<div class="row" style="gap:6px;flex-wrap:wrap;padding:8px 12px">${[['offline','אין אינטרנט'],['battery','סוללה חלשה'],['revoked','מכשיר בוטל']].map(([k,n])=>`<button class="btn ${which===k?'btn-p':'btn-s'}" style="min-height:36px" data-act="f" data-v="${k}">${n}</button>`).join('')}</div>`;
+    const body = {
+      offline:`<div class="banner b-warn">אין חיבור לאינטרנט · ממשיכים לעבוד · 3 פעולות ממתינות לסנכרון</div><p class="muted small">הזמנות, צ'ק-אין וסימוני מטבח נשמרים במכשיר ונשלחים לבד. הדפסה ממשיכה דרך הגשר המקומי. חיוב אשראי משולב לא זמין עד שהחיבור חוזר, ובמקומו מוצעים מסוף עצמאי או מזומן.</p>`,
+      battery:`<div class="banner b-warn">🔋 סוללה 12% · חברו למטען. אם המכשיר נכבה, ההזמנה הפתוחה תמשיך מכל מכשיר אחר</div><p class="muted small">גם המנהל מקבל התראה. המשמרת שמורה בשרת, ולכן מכשיר חלופי ממשיך מאותה נקודה.</p>`,
+      revoked:`<div class="banner b-danger">הגישה של המכשיר בוטלה על ידי המנהל. הנתונים המקומיים נמחקו</div><p class="muted small">קורה כשמכשיר אבד או נגנב. כדי להשתמש בו שוב צריך קוד צימוד חדש מהמנהל.</p>`,
+    }[which];
+    return phone(`${sb('מלצר 2','מסוף יד')}${sel}<div class="app">${body}</div>`, 'כל עמדה');
+  }
+
+  const RENDER = { device:scrDevice, pin:scrPin, waiter:scrWaiter, kds:scrKds, checker:scrChecker, autofire:scrAutofire, bar:scrBar, hostess:scrHostess, pos:scrPos, cleaning:scrCleaning, print:scrPrint, faults:scrFaults };
+
+  function render() {
+    const f = FLOWS.find(x=>x.id===S.flow);
+    $('#flows').innerHTML = FLOWS.map(x=>`<button aria-pressed="${x.id===S.flow}" data-flow="${x.id}"><span>${x.name}</span><span class="taps">${x.taps}</span></button>`).join('');
+    $('#flowTitle').textContent = f.name;
+    $('#flowTaps').textContent = `${f.who} · ${f.taps}`;
+    $('#flowDesc').textContent = f.desc;
+    $('#flowNote').innerHTML = f.note;
+    const focused = document.activeElement?.id;
+    $('#devices').innerHTML = RENDER[S.flow]();
+    if (focused === 'hq') { const el = $('#hq'); el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+  }
+
+  let kTimer, cTimer, hTimer;
+  document.addEventListener('click', (e) => {
+    const fb = e.target.closest('[data-flow]'); if (fb) { S.flow = fb.dataset.flow; render(); return; }
+    const t = e.target.closest('[data-act]'); if (!t || t.getAttribute('aria-disabled')==='true') return;
+    const a = t.dataset.act, v = t.dataset.v;
+    switch (a) {
+      case 'dv-add': S.dv = {step:'purpose',purpose:null}; break;
+      case 'dv-p': S.dv.purpose = v; break;
+      case 'dv-qr': S.dv.step = 'qr'; break;
+      case 'dv-done': S.dv = {step:'list',purpose:null}; break;
+      case 'pin': if (v==='⌫') S.pin = S.pin==='bad'?'':S.pin.slice(0,-1); else { S.pin = (S.pin==='bad'?'':S.pin) + v; if (S.pin.length===4) S.pin = S.pin==='3333'?'ok':'bad'; } break;
+      case 'pin-reset': S.pin=''; break;
+      case 'w-add': S.w.cart[v]=(S.w.cart[v]||0)+1; S.w.sent=false; break;
+      case 'w-send': if (Object.keys(S.w.cart).length){ S.w.sent=true; S.w.cart={}; } break;
+      case 'w-off': S.w.offline = t.checked; break;
+      case 'w-ack': S.w.pickup=false; break;
+      case 'k-bump': if (!S.k.done[v]) { S.k.done[v]=true; S.k.toast={id:v,h:t.querySelector('.h span').textContent}; clearTimeout(kTimer); kTimer=setTimeout(()=>{S.k.toast=null;render();},5000);} break;
+      case 'k-undo': if (S.k.toast){ delete S.k.done[S.k.toast.id]; S.k.toast=null; } break;
+      case 'k-mode': S.k.mode=v; break;
+      case 'c-out': S.c.out[v]=true; S.c.last=v; S.c.toast='יצא · המלצר קיבל קריאת איסוף'; clearTimeout(cTimer); cTimer=setTimeout(()=>{S.c.toast=null;render();},5000); break;
+      case 'c-undo': if (S.c.last) delete S.c.out[S.c.last]; S.c.toast=null; break;
+      case 'c-ret': S.c.toast='הוחזר לתחנה · סיבה: קר'; clearTimeout(cTimer); cTimer=setTimeout(()=>{S.c.toast=null;render();},4000); break;
+      case 'c-fire': S.c.fired.r5c2=true; break;
+      case 'c-plates': S.c.plates=Math.min(220,S.c.plates+10); break;
+      case 'c-plates1': S.c.plates=Math.min(220,S.c.plates+1); break;
+      case 'af-dept': S.af.dept=v; S.af.arrived=0; S.af.fired=0; S.af.held=false; S.af.slips=[]; break;
+      case 'af-on': S.af.rules[S.af.dept].on=!S.af.rules[S.af.dept].on; afEval(); break;
+      case 'af-pct': S.af.rules[S.af.dept].pct=+v; afEval(); break;
+      case 'af-rem': S.af.rules[S.af.dept].rem=v; break;
+      case 'af-autodelay': S.af.autoDelay=!S.af.autoDelay; break;
+      case 'af-arrive': if (S.af.arrived<S.af.seats){ S.af.arrived++; afEval(); } break;
+      case 'af-delay': S.af.delay=!S.af.delay; afEval(); break;
+      case 'af-reset': Object.assign(S.af,{arrived:0,fired:0,held:false,slips:[],delay:false}); break;
+      case 'h-in': { const g=GUESTS.find(x=>x[0]===v); if (S.h.inside[v]) S.h.toast=`${g[1]} כבר נכנסו (${S.h.inside[v]}). לא נוצר צ'ק-אין כפול`; else { S.h.inside[v]='עכשיו · עמדה 1'; S.h.count+=g[2]; S.h.last=v; S.h.toast=`✓ ${g[1]} · ${g[2]} אורחים · ${g[3]}`; } clearTimeout(hTimer); hTimer=setTimeout(()=>{S.h.toast=null;render();},5000); break; }
+      case 'h-undo': if (S.h.last){ const g=GUESTS.find(x=>x[0]===S.h.last); delete S.h.inside[S.h.last]; S.h.count-=g[2]; S.h.last=null; } S.h.toast=null; break;
+      case 'p-charge': S.p.state='pending'; break;
+      case 'p-approve': S.p.state='approved'; break;
+      case 'p-lost': S.p.state='unknown'; break;
+      case 'p-check': S.p.state='approved'; break;
+      case 'p-reset': S.p.state='idle'; break;
+      case 'cl': S.cl.done[v]=!S.cl.done[v]; break;
+      case 'pr-move': S.pr.moved=true; break;
+      case 'f': S.f.which=v; break;
+      default: return;
+    }
+    render();
+  });
+  document.addEventListener('input', (e) => { if (e.target.id==='hq') { S.h.q = e.target.value; render(); } });
+  render();
+})();
+</script>
