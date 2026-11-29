@@ -482,3 +482,52 @@ create policy read_own_branch on events for select
 -- Realtime: add the synced tables to the supabase_realtime publication.
 -- alter publication supabase_realtime add table kds_tickets, order_items, course_fires, pickup_calls,
 --   guest_checkins, payment_intents, print_jobs, devices, printers;
+
+-- =====================================================================
+-- Arrival-based auto-fire (per department)
+-- Example: table of 10, rule 60% → when 6 have arrived a ticket for 6 first-course plates prints
+-- automatically on the department's printer/screen; when all 10 arrive a "completion" ticket for 4.
+-- A delay flag (manual, or automatic when the event runs behind schedule) holds firing; on release
+-- whatever is due prints at once.
+-- =====================================================================
+create table auto_fire_rules (
+  id uuid primary key default gen_random_uuid(),
+  org_id uuid not null,
+  branch_id uuid not null references branches(id),
+  department_id uuid not null references departments(id),
+  station_id uuid references kitchen_stations(id),  -- where it prints / shows
+  enabled boolean not null default true,
+  fire_what text not null,                -- 'course:1' | 'menu_item:<id>' | 'category:bread' …
+  threshold_pct int not null check (threshold_pct between 1 and 100), -- 60 = 60% of table seats
+  min_guests int not null default 1,      -- never below this
+  remainder_mode text not null default 'on_full', -- on_full | after_minutes | none
+  remainder_minutes int,
+  hold_when_event_delayed boolean not null default true,
+  room_ids uuid[],                        -- null = all rooms
+  sync_seq bigint, updated_at timestamptz, deleted_at timestamptz
+);
+create table table_arrivals (             -- fed by hostess check-ins (guests.table_label) or waiter "seated"
+  org_id uuid not null,
+  event_id uuid not null references events(id),
+  table_label text not null,
+  seats int not null,
+  arrived int not null default 0,
+  delayed boolean not null default false, -- manual delay on this table
+  primary key (event_id, table_label),
+  sync_seq bigint, updated_at timestamptz
+);
+alter table events add column delayed boolean not null default false; -- whole-event delay (ceremony, speeches)
+create table auto_fires (
+  id uuid primary key default gen_random_uuid(),
+  org_id uuid not null,
+  rule_id uuid not null references auto_fire_rules(id),
+  event_id uuid not null references events(id),
+  table_label text not null,
+  part text not null,                     -- 'first' | 'completion' | 'full'
+  quantity int not null,
+  print_job_id uuid references print_jobs(id),
+  kds_ticket_id uuid references kds_tickets(id),
+  fired_at timestamptz not null default now(),
+  unique (rule_id, event_id, table_label, part), -- ← each part fires exactly once
+  sync_seq bigint, updated_at timestamptz
+);

@@ -131,6 +131,23 @@ ul.clean{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;g
 .st span.y{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
 .allergy{font-size:12px;color:#ffb4b4;background:color-mix(in srgb,var(--danger) 20%,transparent);border-radius:8px;padding:2px 8px}
 
+/* auto-fire */
+.af{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px;flex:1;min-height:0;overflow:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;background:#1a1e27}
+.chip:focus-visible{outline:2px solid var(--accent)}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.seats{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:flex-end}
+.seat{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#1a1e27}
+.seat.on{background:var(--ok);border-color:var(--ok)}
+.slip{background:#f4f1e8;color:#16130c;border-radius:4px;padding:10px 12px;font-family:var(--f-num);font-size:12.5px;line-height:1.5;box-shadow:0 6px 16px -8px #000;display:flex;flex-direction:column;gap:2px;border-top:3px dashed #c9c3b3}
+.slip b{font-size:14px}
+.slip .hl{background:#16130c;color:#f4f1e8;padding:0 4px;align-self:flex-start}
+.switch{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.switch i{width:38px;height:22px;border-radius:999px;background:#2a303c;position:relative;display:inline-block}
+.switch i::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:16px;height:16px;border-radius:50%;background:#949db0;transition:inset-inline-start .15s}
+.switch[aria-checked="true"] i{background:var(--warn)}
+.switch[aria-checked="true"] i::after{inset-inline-start:19px;background:#1b1405}
 /* diagrams */
 svg text{fill:var(--text);font-family:var(--f-ui)}
 svg .m{fill:var(--muted)}
@@ -203,6 +220,7 @@ svg .m{fill:var(--muted)}
         <li>לכל אירוע יש שורה עם המנות שלו: <b>מוחזקת ← שוחררה ← בהגשה (x/y צלחות) ← הסתיימה</b>.</li>
         <li><b>לחיצה אחת "שחרר מנה עיקרית – אולם 5"</b>. כל תחנה מקבלת מיד את הכמויות, גודל המנה והוראות ההכנה של אותה מנה לאותו אירוע, והמלצרים של האולם מקבלים התראה.</li>
         <li>ספירת יציאה: כפתור גדול "+10 צלחות" (או לפי מגש). ההתקדמות מוצגת לכל אולם, והמנהל רואה אותה בזמן אמת.</li>
+        <li><b>שליחה אוטומטית לפי הגעה:</b> כל מחלקה מגדירה סף (למשל 60% מהשולחן). בון בכמות שהגיעה מודפס לבד, ובון השלמה יוצא כשכל השולחן הגיע. סימון "עיכוב" (ידני, או אוטומטי כשהאירוע מאחר) מחזיק את השליחה. ראו "שליחה אוטומטית לפי הגעה" בלשונית המסכים.</li>
         <li>מניעת התנגשות: אם שני אולמות משחררים את אותה מנה באותו זמן, מוצגת אזהרת עומס לתחנה, ומוצע סדר.</li>
         <li>כל לחיצה מקבלת מפתח ייחודי, כך שלחיצה כפולה או ניתוק לא משחררים מנה פעמיים.</li>
       </ul></div>
@@ -255,6 +273,7 @@ svg .m{fill:var(--muted)}
         <tr><td>סימון מנה מוכנה</td><td>תחנה</td><td class="num">1</td><td>לחיצה על הכרטיס</td></tr>
         <tr><td>הוצאת הזמנה</td><td>צ'קר</td><td class="num">1</td><td>"הוצא". המלצר מקבל קריאה</td></tr>
         <tr><td>שחרור מנה באירוע</td><td>צ'קר</td><td class="num">1</td><td>"שחרר עיקרית – אולם 5"</td></tr>
+        <tr><td>שליחת מנה לפי הגעת אורחים</td><td>אף אחד</td><td class="num">0</td><td>אוטומטי לפי הגדרת המחלקה (למשל 6 מתוך 10), ובון השלמה כשכולם הגיעו</td></tr>
         <tr><td>צ'ק-אין אורח</td><td>מארחת</td><td class="num">0–1</td><td>סריקת הזמנה = צ'ק-אין, או לחיצה על השם</td></tr>
         <tr><td>חיוב יתרת אירוע</td><td>קופאי</td><td class="num">1</td><td>"חייב ₪…". הסכום עובר למסוף לבד</td></tr>
         <tr><td>משימת ניקיון</td><td>ניקיון</td><td class="num">1</td><td>לחיצה על המשימה</td></tr>
@@ -293,6 +312,7 @@ svg .m{fill:var(--muted)}
         <tr><td>מכשירים</td><td><code>devices</code> <code>device_pairing_codes</code> <code>printers</code> <code>payment_terminals</code></td><td>סטטוס, חיבור אחרון, סוללה, גרסה, מצב ייעודי</td></tr>
         <tr><td>אירועים</td><td><code>events</code> <code>menu_items</code> <code>event_menu_lines</code> <code>guests</code> <code>guest_checkins</code></td><td>גודל מנה, כמות והוראות הכנה לכל אירוע</td></tr>
         <tr><td>מטבח וצ'קר</td><td><code>kitchen_stations</code> <code>orders</code> <code>order_items</code> <code>kds_tickets</code> <code>course_fires</code> <code>pickup_calls</code></td><td>מצב לכל פריט: חדש, מוכן, נבדק, הוגש</td></tr>
+        <tr><td>שליחה לפי הגעה</td><td><code>auto_fire_rules</code> <code>table_arrivals</code> <code>auto_fires</code></td><td>סף לכל מחלקה, ספירת הגעה לשולחן, עיכוב. כל בון ייחודי לשולחן, מנה ושלב</td></tr>
         <tr><td>הדפסה</td><td><code>print_rules</code> <code>print_jobs</code></td><td>כללים "מה → לאן", מדפסת חלופית, העתק</td></tr>
         <tr><td>כסף</td><td><code>accounts</code> <code>account_lines</code> <code>payment_intents</code> <code>payment_events</code> <code>receipts</code> <code>receipt_sequences</code> <code>reconciliation_batches</code></td><td>מספור רציף, ביטול רק בזיכוי, מספר הקצאה</td></tr>
         <tr><td>תפעול</td><td><code>cleaning_tasks</code></td><td>לפי אולם ואירוע</td></tr>
@@ -463,6 +483,9 @@ svg .m{fill:var(--muted)}
     k: { done: {}, toast: null, mode: 'orders' },
     // checker
     c: { out: {}, fired: { r5c2: false }, plates: 140, toast: null },
+    // auto-fire
+    af: { dept:'cold', rules:{ cold:{on:true,what:'מנה ראשונה',pct:60,rem:'full'}, bread:{on:true,what:'לחם ומטבלים',pct:10,rem:'none'}, bar:{on:true,what:'שתייה קלה לשולחן',pct:50,rem:'full'}, hot:{on:false,what:'מנה עיקרית',pct:100,rem:'full'} },
+          seats:10, arrived:0, delay:false, autoDelay:true, fired:0, held:false, slips:[] },
     // hostess
     h: { q: '', inside: { g2: '19:42 · עמדה 2' }, toast: null, count: 212 },
     // pos
@@ -491,6 +514,9 @@ svg .m{fill:var(--muted)}
     { id:'checker', name:'צ\'קר', taps:'1 להוצאה', who:'מסך 27" בפס ההוצאה',
       desc:'משמאל: הזמנות ומה כל תחנה הכינה. מימין: אירועים לפי אולם, שחרור מנות וספירת צלחות.',
       note:'<b>נסו:</b> "הוצא" על הזמנה מוכנה, "שחרר" על מנה מוחזקת, ו-"+10 צלחות".' },
+    { id:'autofire', name:'שליחה אוטומטית לפי הגעה', taps:'0', who:'הגדרה לכל מחלקה',
+      desc:'כל מחלקה מגדירה כמה מאורחי השולחן צריכים להגיע כדי שהמנה שלה תישלח לבד. דוגמה: 6 מתוך 10 הגיעו, ובון של 6 מנות ראשונות מודפס אוטומטית. כשכל ה-10 מגיעים, מודפס לבד בון נוסף ל-4 הנותרות. אם השולחן או האירוע מסומנים "עיכוב", הבון מוחזק ויוצא ברגע שהעיכוב מוסר.',
+      note:'<b>נסו:</b> לחצו "+1 אורח הגיע" עד 6. יודפס בון. המשיכו עד 10, ויודפס בון השלמה. אחר כך לחצו "התחל מחדש", הפעילו "עיכוב", והוסיפו אורחים: הבונים מוחזקים עד שמבטלים את העיכוב. ההגעה מגיעה מהצ\'ק-אין של המארחת, או מלחיצה של המלצר "התיישבו".' },
     { id:'bar', name:'בר', taps:'1 לכרטיס', who:'טאבלט בבר',
       desc:'אותו מנגנון כמו במטבח, רק עם משקאות. הניתוב לבר אוטומטי לפי קטגוריה.',
       note:'הבר יכול לקבל גם מדפסת משלו. הכלל "משקאות → מדפסת בר" מוגדר פעם אחת.' },
@@ -657,6 +683,52 @@ svg .m{fill:var(--muted)}
       <div class="chk"><div class="col"><div class="row between"><h3>הזמנות</h3><span class="small muted">ירוק = כל התחנות סיימו</span></div>${orders}</div>
       <div class="col"><div class="row between"><h3>אירועים</h3><span class="pill p-violet">3 אולמות פעילים</span></div>${events}</div></div>${toast}`, 'מסך צ\'קר 27" בפס ההוצאה');
   }
+  const DEPTS = [['cold','מטבח קר'],['bread','לחם וסלטים'],['bar','בר'],['hot','מטבח חם']];
+  function afEval() {
+    const a = S.af, r = a.rules[a.dept]; if (!r.on) return;
+    const need = Math.max(1, Math.ceil(a.seats * r.pct / 100));
+    if (a.delay) { if (a.arrived >= need && a.fired < a.arrived) a.held = true; return; }
+    a.held = false;
+    const now = new Date().toTimeString().slice(0,5);
+    const dept = DEPTS.find(d=>d[0]===a.dept)[1];
+    if (a.fired === 0 && a.arrived >= need) {
+      a.slips.unshift({ part: a.arrived === a.seats ? 'מלא' : 'חלק 1', qty: a.arrived, what: r.what, dept, at: now, of: a.seats });
+      a.fired = a.arrived;
+    } else if (a.fired > 0 && r.rem === 'full' && a.arrived === a.seats && a.fired < a.seats) {
+      a.slips.unshift({ part: 'השלמה', qty: a.seats - a.fired, what: r.what, dept, at: now, of: a.seats });
+      a.fired = a.seats;
+    }
+  }
+  function scrAutofire() {
+    const a = S.af, r = a.rules[a.dept];
+    const need = Math.max(1, Math.ceil(a.seats * r.pct / 100));
+    const settings = `<div class="col">
+      <h3>הגדרות לפי מחלקה</h3>
+      <div class="chips">${DEPTS.map(([k,n])=>`<button class="chip ${a.dept===k?'on':''}" data-act="af-dept" data-v="${k}">${n}${a.rules[k].on?'':' · כבוי'}</button>`).join('')}</div>
+      <div class="course">
+        <button class="switch" role="switch" aria-checked="${r.on}" data-act="af-on"><i style="${r.on?'background:var(--ok)':''}"></i>שליחה אוטומטית ${r.on?'פעילה':'כבויה'}</button>
+        <div class="row between"><span class="muted small">מה נשלח</span><b>${r.what}</b></div>
+        <span class="muted small">שולחים כשמגיעים לפחות</span>
+        <div class="chips">${[10,50,60,70,80,100].map(p=>`<button class="chip ${r.pct===p?'on':''}" data-act="af-pct" data-v="${p}">${p===10?'אורח ראשון':p+'%'}</button>`).join('')}</div>
+        <span class="small">בשולחן של ${a.seats}: <b class="num">${need}</b> ${need===1?'אורח':'אורחים'} ← בון אוטומטי בכמות שהגיעה</span>
+        <span class="muted small">שארית האורחים</span>
+        <div class="chips">${[['full','בון השלמה כשכולם הגיעו'],['t10','בון השלמה אחרי 10 דק׳'],['none','בלי השלמה']].map(([k,n])=>`<button class="chip ${r.rem===k?'on':''}" data-act="af-rem" data-v="${k}">${n}</button>`).join('')}</div>
+        <button class="switch" role="switch" aria-checked="${a.autoDelay}" data-act="af-autodelay"><i></i>עיכוב אוטומטי כשהאירוע מאחר בלו"ז (טקס, נאומים)</button>
+      </div>
+      <span class="small muted">מודפס במדפסת של המחלקה ומופיע גם במסך שלה. לכל שולחן, מנה ושלב יש מפתח ייחודי, ולכן אין הדפסה כפולה.</span>
+    </div>`;
+    const sim = `<div class="col">
+      <div class="row between"><h3>אולם 5 · שולחן 14</h3><span class="num pill ${a.arrived===a.seats?'p-ok':'p-info'}">${a.arrived}/${a.seats} הגיעו</span></div>
+      <div class="seats" aria-label="כיסאות">${Array.from({length:a.seats},(_,i)=>`<span class="seat ${i<a.arrived?'on':''}"></span>`).join('')}</div>
+      <div class="row" style="gap:6px"><button class="btn btn-p" style="flex:1;${a.arrived>=a.seats?'opacity:.4':''}" data-act="af-arrive" ${a.arrived>=a.seats?'aria-disabled="true"':''}>+1 אורח הגיע</button><button class="btn btn-s" data-act="af-reset">התחל מחדש</button></div>
+      <button class="switch" role="switch" aria-checked="${a.delay}" data-act="af-delay"><i></i>עיכוב בשולחן או באירוע</button>
+      ${a.held?`<div class="banner b-warn">מוחזק בגלל עיכוב: ${a.arrived} מנות מוכנות לשליחה. יודפסו לבד כשהעיכוב יוסר</div>`:''}
+      ${!r.on?'<div class="banner b-info">השליחה האוטומטית כבויה במחלקה הזו. המנה יוצאת רק בשחרור מהצ\'קר</div>':''}
+      <span class="muted small">הודפס עכשיו (${DEPTS.find(d=>d[0]===a.dept)[1]})</span>
+      ${a.slips.length? a.slips.map(x=>`<div class="slip"><span class="hl">${x.part==='השלמה'?'השלמה':x.part==='מלא'?'שולחן מלא':'אוטומטי · '+x.part}</span><b>${x.dept} · אולם 5 · שולחן 14</b><span>${x.qty} × ${x.what}</span><span>הגיעו ${x.part==='השלמה'?x.of:x.qty}/${x.of} · ${x.at}</span></div>`).join('') : '<span class="small muted">עוד לא הודפס דבר</span>'}
+    </div>`;
+    return tablet(`${sb('אולמי הגן','הגדרות מחלקה + סימולציה')}<div class="af">${settings}${sim}</div>`, 'מסך הגדרות של מנהל המטבח, עם סימולציה חיה');
+  }
   const GUESTS = [['g1','דנה כהן',4,'שולחן 8'],['g2','משפחת לוי',6,'שולחן 3'],['g3','יוסי אברהם',2,'שולחן 11'],['g4','רותם שגיא',3,'שולחן 8'],['g5','משפחת ביטון',5,'שולחן 15']];
   function scrHostess() {
     const h = S.h; const list = GUESTS.filter(g=>g[1].includes(h.q));
@@ -719,7 +791,7 @@ svg .m{fill:var(--muted)}
     return phone(`${sb('מלצר 2','מסוף יד')}${sel}<div class="app">${body}</div>`, 'כל עמדה');
   }
 
-  const RENDER = { device:scrDevice, pin:scrPin, waiter:scrWaiter, kds:scrKds, checker:scrChecker, bar:scrBar, hostess:scrHostess, pos:scrPos, cleaning:scrCleaning, print:scrPrint, faults:scrFaults };
+  const RENDER = { device:scrDevice, pin:scrPin, waiter:scrWaiter, kds:scrKds, checker:scrChecker, autofire:scrAutofire, bar:scrBar, hostess:scrHostess, pos:scrPos, cleaning:scrCleaning, print:scrPrint, faults:scrFaults };
 
   function render() {
     const f = FLOWS.find(x=>x.id===S.flow);
@@ -758,6 +830,14 @@ svg .m{fill:var(--muted)}
       case 'c-fire': S.c.fired.r5c2=true; break;
       case 'c-plates': S.c.plates=Math.min(220,S.c.plates+10); break;
       case 'c-plates1': S.c.plates=Math.min(220,S.c.plates+1); break;
+      case 'af-dept': S.af.dept=v; S.af.arrived=0; S.af.fired=0; S.af.held=false; S.af.slips=[]; break;
+      case 'af-on': S.af.rules[S.af.dept].on=!S.af.rules[S.af.dept].on; afEval(); break;
+      case 'af-pct': S.af.rules[S.af.dept].pct=+v; afEval(); break;
+      case 'af-rem': S.af.rules[S.af.dept].rem=v; break;
+      case 'af-autodelay': S.af.autoDelay=!S.af.autoDelay; break;
+      case 'af-arrive': if (S.af.arrived<S.af.seats){ S.af.arrived++; afEval(); } break;
+      case 'af-delay': S.af.delay=!S.af.delay; afEval(); break;
+      case 'af-reset': Object.assign(S.af,{arrived:0,fired:0,held:false,slips:[],delay:false}); break;
       case 'h-in': { const g=GUESTS.find(x=>x[0]===v); if (S.h.inside[v]) S.h.toast=`${g[1]} כבר נכנסו (${S.h.inside[v]}). לא נוצר צ'ק-אין כפול`; else { S.h.inside[v]='עכשיו · עמדה 1'; S.h.count+=g[2]; S.h.last=v; S.h.toast=`✓ ${g[1]} · ${g[2]} אורחים · ${g[3]}`; } clearTimeout(hTimer); hTimer=setTimeout(()=>{S.h.toast=null;render();},5000); break; }
       case 'h-undo': if (S.h.last){ const g=GUESTS.find(x=>x[0]===S.h.last); delete S.h.inside[S.h.last]; S.h.count-=g[2]; S.h.last=null; } S.h.toast=null; break;
       case 'p-charge': S.p.state='pending'; break;
