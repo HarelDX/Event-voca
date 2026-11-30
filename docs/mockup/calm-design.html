@@ -1,100 +1,130 @@
 <title>Event Voca · עיצוב רגוע</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday: calm, friendly, easy for anyone
-   IDEA a good host's note for the evening: first what needs you, then how each hall is doing, in plain words
-   PICTURE the owner's evening screen on a computer and on a phone, same order on both
-   COLOUR soft tinted ground, white cards, one gentle main colour, soft amber and rose only for "needs you"
-   TYPE Rubik 400-600, 16-18px text, no tiny labels
-   LAYOUT top: palette choice; desktop board wide + phone beside; stacked on narrow screens */
-.p1{--bg:#f3f5f1;--card:#fff;--ink:#22302a;--mut:#69756e;--line:#e3e8e2;--pri:#4d7c62;--priSoft:#e2ede5;--onPri:#fff;--warn:#9a6414;--warnSoft:#f7ecd9;--bad:#b0473c;--badSoft:#f8e3df;--track:#e7ece6}
-.p2{--bg:#f2f5f8;--card:#fff;--ink:#1f2b3a;--mut:#667385;--line:#e1e7ee;--pri:#3f71a6;--priSoft:#e1ebf5;--onPri:#fff;--warn:#986318;--warnSoft:#f7ecd9;--bad:#b4473f;--badSoft:#f8e3e0;--track:#e5ebf1}
-.p3{--bg:#f5f3f1;--card:#fff;--ink:#2e2622;--mut:#76695f;--line:#ebe4de;--pri:#a2593f;--priSoft:#f4e5dd;--onPri:#fff;--warn:#93621a;--warnSoft:#f6ecd8;--bad:#b13f45;--badSoft:#f8e2e3;--track:#eee7e1}
+/* VOICE everyday with a playful wink: calm, friendly, a little joyful
+   IDEA a good host's note for the evening, with the warmth of a party: each event has its own pastel and little drawing
+   PICTURE the owner's evening screen on computer and phone; approving something throws a small confetti
+   COLOUR soft tinted ground, white rounded cards, one gentle main colour (3 to choose), pastel per event type, soft amber only for "needs you"
+   TYPE Varela Round for headings and numbers, Rubik for text, 16-18px
+   LAYOUT palette choice on top; desktop board wide + phone beside; stacked on narrow screens */
+.p1{--bg:#f2f5ef;--card:#fff;--ink:#22302a;--mut:#67736b;--line:#e2e8e0;--pri:#4d7c62;--priSoft:#e1ede4;--onPri:#fff;--track:#e8ede6}
+.p2{--bg:#f1f5f9;--card:#fff;--ink:#1f2b3a;--mut:#647184;--line:#e0e6ee;--pri:#3f71a6;--priSoft:#e0eaf6;--onPri:#fff;--track:#e5ebf2}
+.p3{--bg:#f6f2ef;--card:#fff;--ink:#2e2622;--mut:#75685e;--line:#ece3dc;--pri:#a2593f;--priSoft:#f5e4db;--onPri:#fff;--track:#efe7e0}
+.page{--warn:#99620f;--warnSoft:#fbedd3;--rose:#fde3e5;--roseI:#c2506a;--lemon:#fcf1c4;--lemonI:#a8820a;--sky:#dcebfb;--skyI:#3f74b0;--mint:#daf2e3;--mintI:#2f8558;--peach:#fde3cf;--peachI:#c06a2c;--lilac:#ebe3fa;--lilacI:#7652b8}
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip;background:#fafafa;color:#222}
+body{margin:0;font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip;background:#fafafa}
 .page{background:var(--bg);color:var(--ink);min-height:100vh;transition:background .3s}
 .band{padding-block:clamp(20px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1500px;margin:auto}
 .top{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
-h1{font:600 clamp(30px,4vw,44px)/1.1 Rubik,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font:400 clamp(30px,4vw,46px)/1.1 'Varela Round',Rubik,sans-serif;margin:0}
 .top p{margin:6px 0 0;color:var(--mut);max-width:60ch}
 .pal{display:flex;gap:8px;flex-wrap:wrap}
-.pal button{font:inherit;font-size:16px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 16px 6px 8px;min-height:46px;cursor:pointer}
+.pal button{font:inherit;font-size:16px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 16px 6px 8px;min-height:46px;cursor:pointer;transition:transform .15s}
+.pal button:active{transform:scale(.95)}
 .pal button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .pal i{width:30px;height:30px;border-radius:50%;display:block;border:3px solid #fff;box-shadow:0 0 0 1px #0001}
 .boards{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin-top:24px;align-items:start}
-.fit{position:relative;width:100%;overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #0003}
+.fit{position:relative;width:100%;overflow:hidden;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #0003}
 .art{position:absolute;top:0;right:0;transform-origin:top right}
 .phone{width:100%;max-width:300px;justify-self:center;border-radius:46px;padding:9px;background:#1d1d1f;box-shadow:0 24px 50px -24px #0005}
 .phone .fit{border-radius:38px;box-shadow:none}
 .cap{font-size:15px;color:var(--mut);margin-top:10px;text-align:center}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:28px}
-.why div{background:var(--card);border-radius:16px;padding:16px 18px;border:1px solid var(--line)}
-.why b{display:block;margin-bottom:4px}
+.why div{background:var(--card);border-radius:22px;padding:16px 18px;border:1px solid var(--line)}
+.why b{display:block;margin-bottom:4px;font-family:'Varela Round',Rubik;font-weight:400;font-size:19px}
 .why span{color:var(--mut);font-size:16px}
 @media(max-width:980px){.boards{grid-template-columns:minmax(0,1fr)}}
 
-/* ---- shared app styles ---- */
-.d,.m{direction:rtl;background:var(--bg);color:var(--ink);font-family:Rubik,sans-serif;overflow:hidden}
+/* ---- app ---- */
+.d,.m{direction:rtl;background:var(--bg);color:var(--ink);font-family:Rubik,sans-serif;overflow:hidden;position:relative}
+.vr{font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
 .d{width:1280px;height:800px;display:flex;flex-direction:column}
-.nav{display:flex;align-items:center;gap:6px;padding:16px 32px;background:var(--card);border-bottom:1px solid var(--line)}
-.nav .lg{font-weight:700;font-size:20px;margin-inline-end:28px;display:flex;align-items:center;gap:10px}
-.nav .lg i{width:32px;height:32px;border-radius:10px;background:var(--pri);color:var(--onPri);display:grid;place-items:center;font-style:normal;font-size:14px}
-.nav a{font-size:16px;color:var(--mut);padding:8px 14px;border-radius:10px}
+.nav{display:flex;align-items:center;gap:4px;padding:14px 32px;background:var(--card);border-bottom:1px solid var(--line)}
+.nav .lg{font:400 21px 'Varela Round';margin-inline-end:28px;display:flex;align-items:center;gap:10px}
+.nav .lg i{width:36px;height:36px;border-radius:12px;background:var(--pri);display:grid;place-items:center}
+.nav .lg svg{width:20px;height:20px}
+.nav a{font-size:16px;color:var(--mut);padding:8px 16px;border-radius:999px}
 .nav a.on{background:var(--priSoft);color:var(--pri);font-weight:600}
 .nav .u{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut)}
-.av{width:38px;height:38px;border-radius:50%;background:var(--priSoft);color:var(--pri);display:grid;place-items:center;font-weight:600}
-.cont{flex:1;padding:24px 32px;display:grid;grid-template-columns:1fr 1.45fr;gap:24px;min-height:0}
-.hello h2{font:600 30px/1.15 Rubik;margin:0}
-.ok{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font-size:17px;color:var(--mut)}
-.ok i{width:10px;height:10px;border-radius:50%;background:var(--pri)}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
-.sum div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--mut)}
-.sum b{display:block;font-size:24px;font-weight:600;color:var(--ink);white-space:nowrap}
-h3{font:600 20px Rubik;margin:22px 0 10px;display:flex;align-items:center;gap:10px}
-h3 em{font-style:normal;font-size:14px;font-weight:600;background:var(--warnSoft);color:var(--warn);border-radius:99px;padding:1px 10px}
-.todo{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:10px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--peach);color:var(--peachI);display:grid;place-items:center;font:400 17px 'Varela Round'}
+.cont{flex:1;padding:22px 32px;display:grid;grid-template-columns:1fr 1.45fr;gap:24px;min-height:0}
+.hero{background:var(--card);border-radius:26px;border:1px solid var(--line);padding:20px 22px;display:grid;grid-template-columns:1fr 96px;gap:4px 14px;align-items:center;position:relative;overflow:hidden}
+.hero h2{font:400 30px/1.15 'Varela Round';margin:0}
+.hero .ok{font-size:17px;color:var(--mut);margin-top:6px}
+.hero .ok b{color:var(--pri);font-weight:600}
+.hero svg.moon{grid-column:2;grid-row:1 / span 2;width:96px;height:96px}
+.hero h2,.hero .ok{grid-column:1}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;font-size:15px;color:var(--mut);display:flex;flex-direction:column}
+.sum b{font:400 26px/1.2 'Varela Round';color:var(--ink);white-space:nowrap}
+.sum i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;margin-bottom:6px}
+.sum svg{width:17px;height:17px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h3{font:400 21px 'Varela Round';margin:20px 0 10px;display:flex;align-items:center;gap:10px}
+h3 em{font:600 14px Rubik;font-style:normal;background:var(--warnSoft);color:var(--warn);border-radius:99px;padding:1px 11px}
+.todo{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin-bottom:10px;display:grid;grid-template-columns:44px 1fr;gap:0 12px;transition:opacity .35s,transform .35s}
+.todo .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;grid-row:span 3}
+.todo .ic svg{width:22px;height:22px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .todo .w{font-size:14px;color:var(--mut)}
-.todo p{margin:4px 0 12px;font-size:17px;line-height:1.45}
+.todo p{margin:2px 0 10px;font-size:17px;line-height:1.45}
 .todo .bt{display:flex;gap:8px}
-.b{font:600 16px Rubik;border-radius:12px;padding:0 20px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.b.p{background:var(--pri);border-color:var(--pri);color:var(--onPri)}
-.done{display:flex;justify-content:space-between;align-items:center;background:var(--priSoft);color:var(--pri);border-radius:14px;padding:12px 16px;font-size:16px}
-.hl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;min-height:0}
-.hl h3{margin:0 0 12px}
-.grp{font-size:14px;color:var(--mut);margin:6px 0 4px}
-.rows{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
-.r{display:grid;grid-template-columns:40px 1fr;gap:0 12px;align-items:center;padding:6px 10px;border-radius:12px}
-.r .n{width:40px;height:40px;border-radius:12px;background:var(--track);display:grid;place-items:center;font-weight:600;font-size:17px;grid-row:span 3}
+.b{font:600 16px Rubik;border-radius:999px;padding:0 22px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .12s}
+.b:active{transform:scale(.93)}
+.b.p{background:var(--pri);border-color:var(--pri);color:var(--onPri);box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 70%,#000)}
+.b.p:active{box-shadow:0 1px 0 color-mix(in srgb,var(--pri) 70%,#000);transform:translateY(3px)}
+.todo.ok{background:var(--priSoft);border-color:transparent}
+.yay{display:flex;align-items:center;gap:8px;color:var(--pri);font-weight:600}
+.clear{background:var(--priSoft);border-radius:22px;padding:18px;text-align:center;color:var(--pri)}
+.clear b{display:block;font:400 20px 'Varela Round'}
+.done{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px dashed var(--line);color:var(--mut);border-radius:18px;padding:11px 16px;font-size:16px}
+.done b{color:var(--pri)}
+.hl{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;min-height:0}
+.hl h3{margin:0 0 10px}
+.grp{font-size:14px;color:var(--mut);margin:4px 0 4px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.r{display:grid;grid-template-columns:46px 1fr;gap:0 12px;align-items:center;padding:6px 8px;border-radius:18px}
+.r .ev{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;grid-row:span 3;position:relative}
+.r .ev svg{width:24px;height:24px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.r .ev span{position:absolute;bottom:-4px;left:-4px;background:var(--card);border:1px solid var(--line);border-radius:99px;font:400 12px 'Varela Round';min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px;color:var(--ink)}
 .r .t{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r .s{font-size:14px;color:var(--mut)}
-.r .bar{height:6px;border-radius:9px;background:var(--track);overflow:hidden;margin-top:4px}.r .bar i{display:block;height:100%;background:var(--pri);border-radius:9px}
-.r.att{background:var(--warnSoft)}.r.att .n{background:var(--card);color:var(--warn)}.r.att .bar i{background:var(--warn)}.r.att .s{color:var(--warn)}
+.r .bar{height:9px;border-radius:9px;background:var(--track);overflow:hidden;margin-top:5px}
+.r .bar i{display:block;height:100%;border-radius:9px}
+.r.att{background:var(--warnSoft)}.r.att .s{color:var(--warn)}
+.r.att .ev{animation:wob 2.6s ease-in-out infinite}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}90%{transform:rotate(7deg)}95%{transform:rotate(-4deg)}}
 .free{display:flex;gap:8px;flex-wrap:wrap}
-.free span{font-size:15px;color:var(--mut);background:var(--track);border-radius:99px;padding:4px 14px}
+.free span{font-size:15px;color:var(--mut);background:var(--track);border-radius:99px;padding:4px 14px 4px 10px;display:flex;gap:6px;align-items:center}
+.free svg{width:15px;height:15px;fill:var(--mut)}
+/* confetti */
+.cf{position:absolute;width:9px;height:13px;border-radius:3px;pointer-events:none;z-index:5;animation:cf 1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.cf,.r.att .ev{animation:none}.cf{display:none}}
 /* phone */
 .m{width:390px;height:844px;display:flex;flex-direction:column}
 .m .sb{display:flex;justify-content:space-between;padding:16px 28px 4px;font-weight:600;font-size:15px}
-.m .in{flex:1;padding:12px 18px;overflow:hidden;display:flex;flex-direction:column}
-.m .hello h2{font-size:28px}
-.m .sum{grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}.m .sum div{padding:10px;font-size:13px}.m .sum b{font-size:19px}
-.m h3{font-size:19px;margin:18px 0 8px}
-.m .todo{padding:14px 16px}.m .todo p{font-size:16px;margin-bottom:10px}
-.m .b{flex:1;height:48px}
-.m .r{grid-template-columns:40px 1fr;padding:8px 6px;background:var(--card);border:1px solid var(--line);margin-bottom:6px}
+.m .in{flex:1;padding:10px 16px;overflow:hidden;display:flex;flex-direction:column}
+.m .in>*{flex:none}
+.m .hero{grid-template-columns:1fr 70px;padding:16px 18px}.m .hero h2{font-size:26px}.m .hero svg.moon{width:70px;height:70px}.m .hero .ok{font-size:15px}
+.m .sum{gap:8px}.m .sum div{padding:10px;font-size:12.5px;border-radius:18px}.m .sum b{font-size:19px}.m .sum i{display:none}
+.m h3{font-size:19px;margin:16px 0 8px}
+.m .todo{padding:12px 14px;grid-template-columns:38px 1fr}.m .todo .ic{width:38px;height:38px}.m .todo p{font-size:15.5px}
+.m .todo .b{flex:1;height:44px}
+.m .r{background:var(--card);border:1px solid var(--line);margin-bottom:6px}
 .m .r.att{background:var(--warnSoft);border-color:transparent}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:8px 8px 26px}
 .tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;color:var(--mut)}
-.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs .on{color:var(--pri);font-weight:600}
+.tabs .on svg{background:var(--priSoft);border-radius:99px;width:56px;padding:3px 16px;box-sizing:content-box;height:22px}
 </style>
 
 <div class="page p1" id="page" dir="rtl" lang="he">
 <header class="band" style="padding-bottom:0"><div class="wrap top">
- <div><h1>עיצוב רגוע וברור</h1><p>צבעים רכים שלא מעייפים את העין, וסדר שמתאים לכל אחד: קודם מה שמחכה לך, אחר כך מה קורה בכל אולם, במילים פשוטות.</p></div>
+ <div><h1>עיצוב רגוע, עם חיוך</h1><p>אותו סדר ברור, עם הטאץ' של שמחות: לכל סוג אירוע צבע פסטל וציור קטן, פינות עגולות, ואישור שמסתיים בקונפטי. נסו ללחוץ "לעדכן".</p></div>
  <div class="pal" id="pal"></div>
 </div></header>
 <main class="band"><div class="wrap">
@@ -103,34 +133,46 @@ h3 em{font-style:normal;font-size:14px;font-weight:600;background:var(--warnSoft
   <div><div class="phone"><div class="fit" id="fm"><div class="art" id="mob" style="width:390px;height:844px"></div></div></div><div class="cap">טלפון · אותו סדר בדיוק</div></div>
  </div>
  <div class="why">
-  <div><b>קודם מה שמחכה לך</b><span>בראש המסך רק מה שצריך החלטה שלך, עם שני כפתורים ברורים. כל השאר מחכה למטה.</span></div>
-  <div><b>מילים במקום מספרים</b><span>"286 מתוך 350 הגיעו · מגישים עיקרית", ולא אחוזים, גרפים וקיצורים.</span></div>
-  <div><b>צבע רק כשצריך</b><span>רוב המסך רגוע. כתום עדין מופיע רק באולם שצריך תשומת לב, כך שהעין יודעת לאן להסתכל.</span></div>
-  <div><b>כמו אפליקציה מוכרת</b><span>תפריט עליון במחשב ותפריט תחתון בטלפון, טקסט גדול וכפתורים גדולים.</span></div>
+  <div><b>צבע לכל שמחה</b><span>חתונה בורוד, בר מצווה בלימון, כנס בתכלת, ברית במנטה, יום הולדת באפרסק. מזהים אירוע במבט.</span></div>
+  <div><b>רגעים קטנים של שמחה</b><span>אישור נגמר בקונפטי קטן. כשהכל מטופל: "הכל מטופל, תהנה מהערב".</span></div>
+  <div><b>עדיין רגוע</b><span>רקע רך, הרבה אוויר, וצבע חזק רק כשמשהו צריך אותך. אולם בעיכוב מנענע את האייקון בעדינות.</span></div>
+  <div><b>נוח לכל אחד</b><span>כפתורים עגולים וגדולים שמרגישים "לחיצים", טקסט גדול, ותפריט מוכר במחשב ובטלפון.</span></div>
  </div>
 </div></main>
 </div>
 
 <script>
 {
-const P=[['p1','מרווה','#4d7c62','#f3f5f1'],['p2','תכלת','#3f71a6','#f2f5f8'],['p3','חימר','#a2593f','#f5f3f1']];
-const H=[[5,'חתונה פרץ–מזרחי',420,355,'האירוע מאחר 22 דק׳ · המטבח ממתין',1],[1,'חתונה לוי–כהן',350,286,'מגישים עיקרית'],[9,'חתונה חדד–עמר',380,301,'מגישים מנה ראשונה'],[2,'בר מצווה אדרי',220,198,'מגישים מנה ראשונה'],[3,'כנס נוף הגליל',180,171,'קינוח'],[6,'בת מצווה שלום',160,151,'מגישים עיקרית'],[15,'בר מצווה דהן',200,174,'קינוח'],[8,'ערב חברה אורבן',240,120,'קבלת פנים'],[11,'יום הולדת גבאי',110,96,'מגישים עיקרית'],[12,'אירוסין סויסה',140,88,'קבלת פנים'],[4,'ברית ביטון',90,64,'קבלת פנים'],[14,'חתונה אוחיון',300,22,'נפתח ב-20:00']];
-const row=h=>`<div class="r ${h[5]?'att':''}"><div class="n">${h[0]}</div><div class="t">${h[1]}</div><div class="s">${h[3]} מתוך ${h[2]} הגיעו · ${h[4]}</div><div class="bar"><i style="width:${h[3]/h[2]*100}%"></i></div></div>`;
-const todos=[['משפחת אזולאי · חתונה לוי–כהן','ביקשו לעדכן ל-3 אורחים במקום 2, אחד מהם צמחוני.','לעדכן','לא'],['רוני מהמכירות · בר מצווה דהן','מבקשת לתת 12% הנחה. המותר לה הוא עד 8%.','לאשר','לא לאשר']];
-const todo=t=>`<div class="todo"><div class="w">${t[0]}</div><p>${t[1]}</p><div class="bt"><span class="b p">${t[2]}</span><span class="b">${t[3]}</span></div></div>`;
-const sum=`<div class="sum"><div><b>2,026</b>אורחים הגיעו</div><div><b>12</b>אירועים הערב</div><div><b>₪486,300</b>הכנסות היום</div></div>`;
-const hello=`<div class="hello"><h2>ערב טוב, הראל</h2><div class="ok"><i></i>הערב עובר טוב. 2 דברים מחכים לך</div></div>`;
-function desk(){return `<div class="d"><div class="nav"><div class="lg"><i>EV</i>Event Voca</div>${['הערב','לקוחות ומכירות','אירועים','אורחים','אוטומציות','הגדרות'].map((x,i)=>`<a class="${i?'':'on'}">${x}</a>`).join('')}<div class="u">יום שני, 30 בנובמבר<div class="av">ה</div></div></div>
- <div class="cont"><div>${hello}${sum}<h3>מחכה לך <em>2</em></h3>${todos.map(todo).join('')}<div class="done"><span>3 דברים טופלו לבד הערב</span><span>להציג ‹</span></div></div>
- <div class="hl"><h3>האולמות הערב</h3><div class="grp">צריך תשומת לב</div><div class="rows">${row(H[0])}</div><div class="grp" style="margin-top:10px">הכל בסדר</div><div class="rows">${H.slice(1,11).map(row).join('')}</div><div class="grp" style="margin-top:10px">פנויים הערב</div><div class="free">${[7,10,13,16].map(n=>`<span>אולם ${n}</span>`).join('')}</div></div></div></div>`}
-const ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
-function mob(){return `<div class="m"><div class="sb"><span>21:07</span><span>5G ▮▮▮</span></div><div class="in">${hello}${sum}<h3>מחכה לך <em>2</em></h3>${todo(todos[0])}<h3>האולמות הערב</h3>${[H[0],H[1],H[2]].map(row).join('')}<div class="s" style="text-align:center;color:var(--pri);font-weight:600;margin-top:4px">עוד 9 אולמות ‹</div></div>
- <div class="tabs">${[['home','הערב'],['ppl','לקוחות'],['cal','אירועים'],['more','עוד']].map((t,i)=>`<div class="${i?'':'on'}"><svg viewBox="0 0 24 24">${ic[t[0]]}</svg>${t[1]}</div>`).join('')}</div></div>`}
+const P=[['p1','מרווה','#4d7c62','#f2f5ef'],['p2','תכלת','#3f71a6','#f1f5f9'],['p3','חימר','#a2593f','#f6f2ef']];
+const IC={wed:'<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="M10 5l2-2 2 2"/>',bar:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',conf:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',brit:'<path d="M9 3h6M10 3v3l-2 2v11a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-2V3M8 12h8"/>',bday:'<path d="M4 21V13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M3 21h18M4 15c2 1.5 4 1.5 5.3 0 1.4 1.5 3.4 1.5 4.7 0 1.3 1.5 3.6 1.5 6 0M12 8V5"/><path d="M12 2.5c.8.8.8 1.7 0 2.5-.8-.8-.8-1.7 0-2.5z"/>',eng:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',corp:'<path d="M4 20V8l8-4 8 4v12M9 20v-5h6v5M8 11h.01M12 11h.01M16 11h.01"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.2"/>',ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.6 0-2.6.9-2.6 2 0 2.6 5.3 1.4 5.3 4 0 1.2-1.1 2-2.7 2-1.1 0-2.1-.5-2.7-1.3M12 6.5v1.5M12 16v1.5"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
+const T={wed:['rose','roseI'],bar:['lemon','lemonI'],conf:['sky','skyI'],brit:['mint','mintI'],bday:['peach','peachI'],eng:['lilac','lilacI'],corp:['sky','skyI']};
+const sv=(n,c)=>`<svg viewBox="0 0 24 24" style="stroke:var(--${c})">${IC[n]}</svg>`;
+const H=[[5,'wed','חתונה פרץ–מזרחי',420,355,'מאחרים 22 דק׳ · המטבח מחכה בסבלנות',1],[1,'wed','חתונה לוי–כהן',350,286,'מגישים עיקרית'],[9,'wed','חתונה חדד–עמר',380,301,'מגישים מנה ראשונה'],[2,'bar','בר מצווה אדרי',220,198,'מגישים מנה ראשונה'],[3,'conf','כנס נוף הגליל',180,171,'קינוח'],[6,'bar','בת מצווה שלום',160,151,'מגישים עיקרית'],[15,'bar','בר מצווה דהן',200,174,'קינוח'],[8,'corp','ערב חברה אורבן',240,120,'קבלת פנים'],[11,'bday','יום הולדת 60 גבאי',110,96,'מגישים עיקרית'],[12,'eng','אירוסין סויסה',140,88,'קבלת פנים'],[4,'brit','ברית ביטון',90,64,'קבלת פנים'],[14,'wed','חתונה אוחיון',300,22,'נפתח ב-20:00']];
+const row=h=>{const [bg,fg]=T[h[1]];const att=h[6];return `<div class="r ${att?'att':''}"><div class="ev" style="background:${att?'var(--card)':`var(--${bg})`}">${sv(att?'clock':h[1],att?'warn':fg)}<span>${h[0]}</span></div><div class="t">${h[2]}</div><div class="s">${h[4]} מתוך ${h[3]} הגיעו · ${h[5]}</div><div class="bar"><i style="width:${h[4]/h[3]*100}%;background:var(--${att?'warn':fg})"></i></div></div>`};
+const S={done:[false,false]};
+const todos=[['msg','rose','roseI','משפחת אזולאי · חתונה לוי–כהן','ביקשו לעדכן ל-3 אורחים במקום 2, אחד מהם צמחוני.','לעדכן','לא','עודכן! המטבח כבר יודע'],['tag','lemon','lemonI','רוני מהמכירות · בר מצווה דהן','מבקשת לתת 12% הנחה. המותר לה הוא עד 8%.','לאשר','לא לאשר','אושר. רוני קיבלה הודעה']];
+const todo=(t,i)=>S.done[i]?`<div class="todo ok"><div class="ic" style="background:var(--card)">${sv('home','pri').replace(IC.home,'<path d="M5 12.5l4.5 4.5L19 7"/>')}</div><div class="yay">${t[7]}</div></div>`:
+ `<div class="todo"><div class="ic" style="background:var(--${t[1]})">${sv(t[0],t[2])}</div><div class="w">${t[3]}</div><p>${t[4]}</p><div class="bt"><span class="b p" data-ok="${i}">${t[5]}</span><span class="b" data-ok="${i}">${t[6]}</span></div></div>`;
+const left=()=>S.done.filter(x=>!x).length;
+const todoBlock=(only)=>{const n=left();const list=(only!=null?[only]:[0,1]).filter(i=>i!=null);return `<h3>מחכה לך ${n?`<em>${n}</em>`:''}</h3>`+(n||only!=null?list.map(i=>todo(todos[i],i)).join(''):'')+(n?'':`<div class="clear"><b>הכל מטופל</b>תהנה מהערב</div>`)};
+const moon=`<svg class="moon" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="var(--priSoft)"/><path d="M58 22a28 28 0 1 0 18 36A22 22 0 0 1 58 22z" fill="var(--lemon)" stroke="var(--lemonI)" stroke-width="2"/><circle cx="44" cy="52" r="2.2" fill="var(--lemonI)"/><circle cx="56" cy="54" r="2.2" fill="var(--lemonI)"/><path d="M44 61c3.5 3 8.5 3 12 0" fill="none" stroke="var(--lemonI)" stroke-width="2.2" stroke-linecap="round"/><path d="M22 26l1.6 3.4 3.4 1.6-3.4 1.6L22 36l-1.6-3.4-3.4-1.6 3.4-1.6z" fill="var(--pri)"/><circle cx="76" cy="24" r="2.5" fill="var(--roseI)"/><circle cx="18" cy="66" r="2" fill="var(--skyI)"/></svg>`;
+const hero=()=>`<div class="hero">${moon}<h2>ערב טוב, הראל</h2><div class="ok">${left()?`הערב עובר יפה. <b>${left()>1?left()+' דברים מחכים':'דבר אחד מחכה'}</b> לך`:'<b>הכל מטופל.</b> הערב עובר יפה'}</div></div>`;
+const sum=`<div class="sum"><div><i style="background:var(--rose)">${sv('ppl','roseI')}</i><b>2,026</b>אורחים הגיעו</div><div><i style="background:var(--lemon)">${sv('cal','lemonI')}</i><b>12</b>אירועים הערב</div><div><i style="background:var(--mint)">${sv('coin','mintI')}</i><b>₪486,300</b>הכנסות היום</div></div>`;
+const zz=`<svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 13.5A7 7 0 0 1 15 3z"/></svg>`;
+const logo=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 15.2 7 18l1.2-5.6L4 8.6 9.6 8z"/></svg>`;
+function desk(){return `<div class="d" id="dd"><div class="nav"><div class="lg"><i>${logo}</i>Event Voca</div>${['הערב','לקוחות ומכירות','אירועים','אורחים','אוטומציות','הגדרות'].map((x,i)=>`<a class="${i?'':'on'}">${x}</a>`).join('')}<div class="u">יום שני, 30 בנובמבר<div class="av">ה</div></div></div>
+ <div class="cont"><div>${hero()}${sum}${todoBlock()}<div class="done"><span>3 דברים טופלו לבד הערב</span><b>להציג ‹</b></div></div>
+ <div class="hl"><h3>האולמות הערב</h3><div class="grp">צריך תשומת לב</div><div class="rows">${row(H[0])}</div><div class="grp" style="margin-top:8px">הכל בסדר</div><div class="rows">${H.slice(1,11).map(row).join('')}</div><div class="grp" style="margin-top:8px">נחים הערב</div><div class="free">${[7,10,13,16].map(n=>`<span>${zz}אולם ${n}</span>`).join('')}</div></div></div></div>`}
+function mob(){const first=S.done[0]?(S.done[1]?null:1):0;return `<div class="m" id="mm"><div class="sb"><span>21:07</span><span>5G ▮▮▮</span></div><div class="in">${hero()}${sum}${todoBlock(first)}<h3>האולמות הערב</h3>${[H[0],H[1],H[3]].map(row).join('')}<div class="s" style="text-align:center;color:var(--pri);font-weight:600;margin-top:4px">עוד 9 אולמות ‹</div></div>
+ <div class="tabs">${[['home','הערב'],['ppl','לקוחות'],['cal','אירועים'],['more','עוד']].map((t,i)=>`<div class="${i?'':'on'}"><svg viewBox="0 0 24 24">${IC[t[0]]}</svg>${t[1]}</div>`).join('')}</div></div>`}
 const $=id=>document.getElementById(id);let cur='p1';
 function draw(){$('page').className='page '+cur;$('pal').innerHTML=P.map(p=>`<button data-p="${p[0]}" aria-pressed="${p[0]==cur}"><i style="background:linear-gradient(90deg,${p[2]} 50%,${p[3]} 50%)"></i>${p[1]}</button>`).join('');$('desk').innerHTML=desk();$('mob').innerHTML=mob();fit()}
 function fit(){for(const [f,a,w,h] of [[$('fd'),$('desk'),1280,800],[$('fm'),$('mob'),390,844]]){const s=f.clientWidth/w;a.style.transform=`scale(${s})`;f.style.height=h*s+'px'}}
+function confetti(host,x,y){const cols=['--roseI','--lemonI','--skyI','--mintI','--peachI','--lilacI'];let s=Date.now()%9973+7;for(let i=0;i<26;i++){s=s*16807%2147483647;const a=(s%360)*Math.PI/180;s=s*16807%2147483647;const d=60+s%110;const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${x}px;top:${y}px;background:var(${cols[i%6]});--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-40}px;--r:${s%540}deg`;host.appendChild(e);setTimeout(()=>e.remove(),1100)}}
 const ro=new ResizeObserver(fit);ro.observe($('fd'));ro.observe($('fm'));
 $('pal').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){cur=b.dataset.p;draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ok]');if(!b)return;const art=b.closest('.art'),host=art.firstElementChild;const sc=art.getBoundingClientRect().width/host.offsetWidth;const r=b.getBoundingClientRect(),h=art.getBoundingClientRect();const x=(r.left+r.width/2-h.left)/sc,y=(r.top+r.height/2-h.top)/sc;
+ S.done[+b.dataset.ok]=true;draw();const nh=art.firstElementChild;if(b.classList.contains('p'))confetti(nh,x,y)});
 draw();
 }
 </script>
