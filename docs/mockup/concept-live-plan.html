@@ -1,0 +1,196 @@
+<title>Event Voca · התוכנית החיה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion-grade product concept, shown to the owner
+   IDEA an architect's blueprint that is alive: the compound itself is the interface, lit by guests and fired by the kitchen
+   PICTURE the 16-hall floor plan drawn in white line on cobalt, halls glowing by arrivals, guests flowing in, courses travelling from the pass
+   COLOUR cobalt #1b2fd0 ground, white line and ink, signal lime #d8ff3d for "now/moving", hot red #ff5a4e for trouble
+   TYPE Karantina 700 (condensed Hebrew poster face) for numbers and names, Rubik for text
+   LAYOUT artboard 1280x800 scaled to fit: numbers band on top, plan across, night-log rail beside it, kitchen-load strip under */
+:root{color-scheme:dark;--co:#1b2fd0;--co2:#1628b8;--w:#fff;--wm:rgba(255,255,255,.66);--wl:rgba(255,255,255,.28);--li:#d8ff3d;--rd:#ff5a4e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#0e1a8a;color:var(--w);font:16px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1500px;margin:auto}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end}
+h1{font:700 clamp(56px,9vw,120px)/.85 Karantina,sans-serif;margin:0;letter-spacing:-.01em}
+.intro p{margin:0;color:var(--wm);font-size:17px;max-width:56ch}
+.intro p b{color:var(--w)}
+.boards{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin-top:28px;align-items:start}
+.fit{position:relative;width:100%;overflow:hidden;border-radius:6px;box-shadow:0 40px 80px -40px #000a}
+.art{position:absolute;top:0;right:0;transform-origin:top right}
+.phone{width:100%;max-width:300px;justify-self:center;border-radius:46px;padding:9px;background:#050a3a;box-shadow:0 40px 80px -40px #000c}
+.phone .fit{border-radius:38px}
+.cap{font-size:14px;color:var(--wm);margin-top:10px;text-align:center}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 32px;margin-top:8px}
+.how div{border-top:1px solid var(--wl);padding:14px 0}
+.how b{font:700 30px/1 Karantina,sans-serif;display:block;margin-bottom:4px}
+.how span{color:var(--wm);font-size:15px}
+@media(max-width:980px){.boards{grid-template-columns:minmax(0,1fr)}.intro{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- desktop artboard ---------- */
+.d{width:1280px;height:800px;background:var(--co);direction:rtl;display:grid;grid-template-rows:auto 1fr auto;position:relative;overflow:hidden;font-family:Rubik,sans-serif}
+.d::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.hd{display:flex;align-items:flex-end;justify-content:space-between;padding:26px 36px 10px;position:relative}
+.brand{display:flex;flex-direction:column;gap:2px}
+.brand b{font:700 22px Rubik,sans-serif;letter-spacing:.01em}
+.brand nav{display:flex;gap:18px;font-size:14px;color:var(--wm);margin-top:8px}
+.brand nav span:first-child{color:var(--w);border-bottom:2px solid var(--li);padding-bottom:2px}
+.big{display:flex;gap:44px;align-items:flex-end}
+.big div{display:flex;flex-direction:column;align-items:flex-start}
+.big b{font:700 76px/.8 Karantina,sans-serif;letter-spacing:-.01em}
+.big span{font-size:13px;color:var(--wm);margin-top:6px}
+.big .clock b{color:var(--li)}
+.mid{display:grid;grid-template-columns:1fr 300px;gap:0;position:relative;min-height:0}
+.plan{position:relative;padding:4px 30px 0 10px}
+.plan svg{width:100%;height:100%;display:block;overflow:visible}
+.rail{border-inline-start:1px solid var(--wl);padding:6px 24px 0;display:flex;flex-direction:column;gap:0;overflow:hidden}
+.rail h3{font:700 34px/1 Karantina,sans-serif;margin:0 0 8px;display:flex;justify-content:space-between;align-items:baseline}
+.rail h3 small{font:500 12px Rubik,sans-serif;color:var(--wm)}
+.ev{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--wl);font-size:14px;line-height:1.4}
+.ev time{font:700 22px/1 Karantina,sans-serif;color:var(--wm)}
+.ev p{margin:0}
+.ev small{color:var(--wm);display:block;font-size:12.5px;margin-top:2px}
+.ev.hot time{color:var(--rd)}.ev.now time{color:var(--li)}
+.ask{display:flex;gap:6px;margin-top:8px}
+.ask span{font-size:13px;font-weight:600;padding:5px 14px;border-radius:99px;border:1px solid var(--wl)}
+.ask span:first-child{background:var(--li);border-color:var(--li);color:#0b1460}
+.ft{height:118px;display:grid;grid-template-columns:1fr 300px;border-top:1px solid var(--wl);position:relative}
+.ft svg{width:100%;height:100%;display:block}
+.cmd{border-inline-start:1px solid var(--wl);padding:22px 24px;display:flex;flex-direction:column;gap:8px}
+.cmd div{border:1px solid var(--wl);border-radius:99px;height:44px;display:flex;align-items:center;padding:0 18px;color:var(--wm);font-size:14px;justify-content:space-between}
+.cmd div kbd{font:600 12px Rubik;border:1px solid var(--wl);border-radius:6px;padding:1px 6px;color:var(--wm)}
+.cmd small{color:var(--wm);font-size:12px}
+.hall{cursor:pointer}
+.hall rect.b{stroke:var(--w);stroke-width:1.4;transition:fill .3s}
+.hall:hover rect.b{stroke:var(--li);stroke-width:2}
+.hall.sel rect.b{stroke:var(--li);stroke-width:2.5}
+.hall.late rect.b{stroke:var(--rd);stroke-width:2.5}
+.hall .num{font:700 44px Karantina,sans-serif;fill:var(--w)}
+.hall .nm{font:500 12.5px Rubik,sans-serif;fill:var(--w)}
+.hall .st{font:400 11.5px Rubik,sans-serif;fill:var(--wm)}
+.hall .pc{font:600 17px Rubik,sans-serif;fill:var(--w)}
+.hall.empty .num{fill:var(--wl)}.hall.empty rect.b{stroke:var(--wl);stroke-dasharray:4 4}
+.lbl{font:500 12px Rubik,sans-serif;fill:var(--wm);letter-spacing:.02em}
+.kit{font:700 30px Karantina,sans-serif;fill:var(--w)}
+.fire{stroke:var(--li);stroke-width:2.2;fill:none;stroke-dasharray:3 9;stroke-linecap:round;animation:mv 1.1s linear infinite}
+@keyframes mv{to{stroke-dashoffset:-24}}
+.pulse{animation:pu 1.6s ease-in-out infinite}
+@keyframes pu{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.fire,.pulse{animation:none}.dots{display:none}}
+
+/* ---------- phone ---------- */
+.m{width:390px;height:844px;background:var(--co);direction:rtl;display:flex;flex-direction:column;position:relative;overflow:hidden;font-family:Rubik,sans-serif;color:var(--w)}
+.m::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:26px 26px}
+.m>*{position:relative}
+.m .sb{display:flex;justify-content:space-between;padding:16px 28px 0;font-weight:600;font-size:15px}
+.tix{margin:22px 20px 0;background:var(--w);color:#0b1460;border-radius:18px;position:relative;padding:24px 22px 20px}
+.tix::before,.tix::after{content:"";position:absolute;top:198px;width:26px;height:26px;border-radius:50%;background:var(--co)}
+.tix::before{right:-13px}.tix::after{left:-13px}
+.tix small{font-size:13px;color:#4b55a8}
+.tix .nm{font:700 104px/.78 Karantina,sans-serif;margin:10px 0 6px;color:var(--co)}
+.tix .nm i{font-style:normal;color:#0b1460}
+.tix .perf{border-top:2px dashed #c9cdee;margin:22px -22px 14px}
+.tix .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tix .row div{font-size:12px;color:#4b55a8}.tix .row b{display:block;font:700 30px/1 Karantina,sans-serif;color:#0b1460}
+.m .q{padding:22px 24px 8px;font:700 40px/1 Karantina,sans-serif}
+.ppl{display:flex;gap:8px;padding:0 24px}
+.ppl i{flex:1;aspect-ratio:1/1.3;border-radius:14px;border:1.5px solid var(--wl);display:grid;place-items:end center;padding-bottom:6px}
+.ppl i svg{width:60%;fill:var(--wl)}
+.ppl i.on{background:var(--li);border-color:var(--li)}.ppl i.on svg{fill:#0b1460}
+.m .hint{padding:8px 24px 0;font-size:13px;color:var(--wm)}
+.yes{margin:18px 20px 0;height:72px;border-radius:999px;background:var(--li);color:#0b1460;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 28px;font:700 36px/1 Karantina,sans-serif}
+.yes i{width:54px;height:54px;border-radius:50%;background:#0b1460;color:var(--li);display:grid;place-items:center;font-style:normal;font-size:24px;font-family:Rubik}
+.no{text-align:center;margin-top:14px;font-size:15px;color:var(--wm);text-decoration:underline;text-underline-offset:4px}
+</style>
+
+<div dir="rtl" lang="he">
+<header class="band" style="padding-bottom:0"><div class="wrap intro">
+ <h1>התוכנית החיה</h1>
+ <p><b>קונספט אחד, בלי לוחות כרטיסים ובלי תפריט צד.</b> המסך הראשי הוא המתחם עצמו, מצויר כמו תוכנית אדריכלית. אולם נדלק ככל שהאורחים מגיעים, כשהצ׳קר משחרר מנה רואים אותה יוצאת מהמטבח לאולם, ואולם בעיכוב מהבהב באדום. לחצו על אולם.</p>
+</div></header>
+<main class="band"><div class="wrap">
+ <div class="boards">
+  <div><div class="fit" id="fd"><div class="art" id="desk" style="width:1280px;height:800px"></div></div><div class="cap">בעלים ומנהל · מחשב או מסך גדול במשרד</div></div>
+  <div><div class="phone"><div class="fit" id="fm"><div class="art" id="mob" style="width:390px;height:844px"></div></div></div><div class="cap">האורח · ההזמנה היא הכרטיס לכניסה</div></div>
+ </div>
+ <div class="how">
+  <div><b>מטבח</b><span>אותה תוכנית מהזווית של המטבח: האולמות לפי סדר היציאה, והמנות כקווים שיוצאים מהפס.</span></div>
+  <div><b>מארחת</b><span>התוכנית מוקטנת לכניסות. סריקה מציירת קו מהכניסה לאולם של האורח.</span></div>
+  <div><b>מכירות</b><span>אותה תוכנית על ציר זמן: אולמות פנויים לפי שעות נדלקים, ולוחצים כדי להציע.</span></div>
+  <div><b>אורח</b><span>אין טפסים. ההזמנה היא כרטיס, ובוחרים כמה תהיו בנגיעה על הדמויות.</span></div>
+ </div>
+</div></main>
+</div>
+
+<script>
+{
+const H=[ // [hall, event, cap, arrived, stage, flag]
+ [1,'לוי–כהן · חתונה',350,286,'עיקרית יוצאת','fire'],[2,'אדרי · בר מצווה',220,198,'ראשונה',''],[3,'נוף הגליל · כנס',180,171,'קינוח',''],[4,'ביטון · ברית',90,64,'קבלת פנים',''],
+ [5,'פרץ–מזרחי · חתונה',420,355,'מאחר 22 דק׳','late'],[6,'שלום · בת מצווה',160,151,'עיקרית יוצאת','fire'],[7,'',200,0,'פנוי',''],[8,'אורבן · ערב חברה',240,120,'קבלת פנים',''],
+ [9,'חדד–עמר · חתונה',380,301,'ראשונה',''],[10,'',160,0,'פנוי',''],[11,'גבאי · יום הולדת',110,96,'עיקרית יוצאת','fire'],[12,'סויסה · אירוסין',140,88,'קבלת פנים',''],
+ [13,'',180,0,'פנוי',''],[14,'אוחיון · חתונה',300,22,'נפתח 20:00',''],[15,'דהן · בר מצווה',200,174,'קינוח',''],[16,'',120,0,'פנוי','']];
+let sel=5;
+// plan geometry (svg 920x470): top row halls 1-6 (right→left), bottom row 9-14, side columns 7,8 (left) and 15,16 (right)
+const W=920,PH=470,top=[1,2,3,4,5,6,7,8],bot=[9,10,11,12,13,14,15,16];
+function rowRects(ids,y,h){const gap=8,w=(W-gap*(ids.length-1))/ids.length;return ids.map((i,k)=>[i,W-(k+1)*w-k*gap,y,w,h])}
+const G=[...rowRects(top,0,150),...rowRects(bot,320,150)];const ctr=id=>{const r=G.find(g=>g[0]==id);return [r[1]+r[3]/2,r[2]+r[4]/2,r]};
+function plan(){
+ const pass=[W/2-150,240];
+ const halls=G.map(([i,x,y,w,h])=>{const d=H[i-1],p=d[3]/d[2]||0,empty=!d[1];const small=h<100;
+  return `<g class="hall ${empty?'empty':''} ${d[5]=='late'?'late':''} ${sel==i?'sel':''}" data-h="${i}">
+  <rect class="b ${d[5]=='late'?'pulse':''}" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="rgba(255,255,255,${empty?0:(.04+p*.34).toFixed(2)})"/>
+  ${empty?'':`<rect x="${x}" y="${y+h-4}" width="${w*p}" height="4" fill="${d[5]=='late'?'var(--rd)':'var(--li)'}"/>`}
+  <text class="num" x="${x+w-10}" y="${y+(small?44:46)}" text-anchor="start">${i}</text>
+  ${empty?`<text class="st" x="${x+w-10}" y="${y+h-16}">פנוי הערב</text>`:`<text class="pc" x="${x+10}" y="${y+40}" text-anchor="end">${Math.round(p*100)}%</text><text class="nm" x="${x+w-10}" y="${y+h-48}">${d[1].split(' · ')[0]}</text><text class="st" x="${x+w-10}" y="${y+h-30}">${d[4]}</text><text class="st" x="${x+w-10}" y="${y+h-14}">${d[3]}/${d[2]}</text>`}</g>`}).join('');
+ const fires=H.filter(h=>h[5]=='fire').map(h=>{const [cx,cy,r]=ctr(h[0]);const ty=r[2]<160?r[2]+r[4]:r[2];const ey=cy<235?r[2]+r[4]:r[2];return `<path class="fire" d="M${pass[0]} ${pass[1]} C ${pass[0]} ${(pass[1]+ey)/2}, ${cx} ${(pass[1]+ey)/2}, ${cx} ${ey}"/>`}).join('');
+ const ent=[[W/2,PH+24,'כניסה ראשית'],[W+24,235,'כניסה צפונית']];
+ let dots='';const targets=[1,5,9,8,12,14,2];targets.forEach((t,k)=>{const [cx,cy,r]=ctr(t);const ey=cy<235?r[2]+r[4]:r[2];const e=ent[k%2];const path=k%2?`M${e[0]} ${e[1]} L ${W+12} 161 L ${cx} 161 L ${cx} ${ey}`:`M${e[0]} ${e[1]} L ${e[0]} ${PH+6} L ${cx} ${PH+6} L ${cx} ${r[2]+r[4]}`;
+  for(let j=0;j<3;j++)dots+=`<circle r="3" fill="#fff"><animateMotion dur="${4+k%3}s" begin="${(k*.7+j*1.5).toFixed(1)}s" repeatCount="indefinite" path="${path}"/></circle>`});
+ return `<svg viewBox="-6 -6 ${W+46} ${PH+50}" aria-label="תוכנית המתחם">
+  <rect x="0" y="172" width="${W}" height="136" fill="none" stroke="var(--w)" stroke-width="1.4"/>
+  <line x1="${W/2-40}" y1="172" x2="${W/2-40}" y2="308" stroke="var(--wl)"/>
+  <text class="kit" x="${W-20}" y="214">מטבח מרכזי</text><text class="lbl" x="${W-20}" y="236">חם · קר · קינוחים · הכנות</text>
+  <text class="lbl" x="${W-20}" y="290">עומס עכשיו: 3 עיקריות בבת אחת</text>
+  <text class="kit" x="${W/2-60}" y="214" style="font-size:26px">פס הוצאה</text><text class="lbl" x="${W/2-60}" y="234">צ׳קר · כאן יוצאת כל מנה</text>
+  <circle cx="${W/2-150}" cy="240" r="7" fill="var(--li)"/>
+  ${halls}${fires}<g class="dots">${dots}</g>
+  ${ent.map(e=>`<text class="lbl" x="${e[0]}" y="${e[1]+(e[1]>PH?14:-14)}" text-anchor="middle" fill="var(--w)">${e[2]} ▲</text>`).join('')}
+ </svg>`}
+function load(){const w=980,h=118,hrs=['17:00','18:00','19:00','20:00','21:00','22:00','23:00','00:00','01:00'];const v=[2,6,12,22,30,48,40,58,96,70,52,66,44,30,18,8,3];
+ const X=i=>w-20-(i/(v.length-1))*(w-60),Y=x=>h-26-x*.8;const pts=v.map((x,i)=>`${X(i).toFixed(1)},${Y(x).toFixed(1)}`).join(' L');const nx=X(8.2);
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path d="M${X(0)},${h-26} L${pts} L${X(v.length-1)},${h-26}Z" fill="rgba(255,255,255,.12)"/><path d="M${pts}" fill="none" stroke="#fff" stroke-width="1.6"/>
+ ${hrs.map((t,i)=>`<text x="${w-20-i*(w-60)/8}" y="${h-8}" class="lbl" text-anchor="middle">${t}</text>`).join('')}
+ <line x1="${nx}" x2="${nx}" y1="10" y2="${h-26}" stroke="var(--li)" stroke-width="2"/><text x="${nx-8}" y="22" class="lbl" fill="var(--li)" text-anchor="end" style="fill:var(--li)">עכשיו · שיא עומס במטבח 21:10</text>
+ <text x="${w-24}" y="22" class="lbl">עומס מטבח הערב</text></svg>`}
+function rail(){const d=H[sel-1];const p=d[2]?Math.round(d[3]/d[2]*100):0;
+ const head=d[1]?`<div class="ev now" style="border-top:2px solid var(--li)"><time>${sel}</time><div><p><b>${d[1]}</b></p><small>${d[3]}/${d[2]} הגיעו (${p}%) · ${d[4]}</small>${d[5]=='late'?'<small style="color:var(--rd)">השליחה למטבח מוחזקת אוטומטית עד שהצ׳קר ישחרר</small>':''}</div></div>`:`<div class="ev now"><time>${sel}</time><div><p><b>אולם פנוי הערב</b></p><small>מוכן לאירוע של מחר · משימות ניקיון הושלמו</small></div></div>`;
+ return `<h3>יומן הערב<small>מתעדכן לבד</small></h3>${head}
+ <div class="ev now"><time>21:07</time><div><p>עיקרית יצאה לאולמות 1, 6, 11</p><small>סדר יציאה לפי הצ׳קר · 1 ← 11 ← 6</small></div></div>
+ <div class="ev hot"><time>20:58</time><div><p>אולם 5 מאחר. החזקתי את המטבח</p><small>אוטומטי · אף אחד לא נדרש ללחוץ</small></div></div>
+ <div class="ev"><time>20:51</time><div><p>משפחת אזולאי: "נגיע 3 ולא 2, אחד צמחוני"</p><div class="ask"><span>לאשר</span><span>לא</span></div></div></div>
+ <div class="ev"><time>20:40</time><div><p>מדפסת מטבח קר נפלה</p><small>עבר לבד למדפסת החמה</small></div></div>
+ <div class="ev"><time>20:32</time><div><p>ליד חדש: שירן ותומר, חתונה 9.9.27</p><small>קיבלו הודעה תוך דקה · אצל רוני</small></div></div>`}
+function desk(){const live=H.filter(h=>h[1]),inv=live.reduce((a,h)=>a+h[2],0),arr=live.reduce((a,h)=>a+h[3],0);
+ return `<div class="d"><div class="hd"><div class="brand"><b>Event Voca</b><nav><span>הערב</span><span>מכירות</span><span>אירועים</span><span>אורחים</span><span>אוטומציות</span><span>הגדרות</span></nav></div>
+ <div class="big"><div class="clock"><b>21:07</b><span>יום שני · 30.11</span></div><div><b>${arr.toLocaleString('he-IL')}</b><span>אורחים מתוך ${inv.toLocaleString('he-IL')}</span></div><div><b>12</b><span>אירועים ב-16 אולמות</span></div><div><b>₪486K</b><span>הכנסות היום · ‎+11%</span></div></div></div>
+ <div class="mid"><div class="plan" id="plan">${plan()}</div><aside class="rail" id="rail">${rail()}</aside></div>
+ <div class="ft">${load()}<div class="cmd"><div>מה לעשות? למשל "שחרר קינוח באולם 3"<kbd>K</kbd></div><small>כתיבה או דיבור · הכל גם בלחיצה על התוכנית</small></div></div></div>`}
+function mob(){const person='<svg viewBox="0 0 20 26"><circle cx="10" cy="6" r="5"/><path d="M0 26c0-7 4-11 10-11s10 4 10 11z"/></svg>';
+ return `<div class="m"><div class="sb"><span>19:42</span><span>5G ▮▮▮</span></div>
+ <div class="tix"><small>הזמנה אישית לחתונה של</small><div class="nm">מורן<br><i>&</i> אלעד</div>
+ <div class="perf"></div><div class="row"><div><b>14.5</b>שישי 2027</div><div><b>19:30</b>קבלת פנים</div><div><b>אולם 5</b>קומה 1</div></div></div>
+ <div class="q">כמה תהיו?</div><div class="ppl">${[1,2,3,4,5].map(i=>`<i class="${i<=2?'on':''}">${person}</i>`).join('')}</div>
+ <div class="hint">נגיעה בדמות. שתיים מסומנות לפי ההזמנה</div>
+ <div class="yes"><span>מגיעים, 2</span><i>←</i></div><div class="no">לא נוכל להגיע</div></div>`}
+const $=id=>document.getElementById(id);
+function draw(){$('desk').innerHTML=desk();$('mob').innerHTML=mob();fit()}
+function fit(){for(const [f,a,w,h] of [[$('fd'),$('desk'),1280,800],[$('fm'),$('mob'),390,844]]){const s=f.clientWidth/w;a.style.transform=`scale(${s})`;f.style.height=h*s+'px'}}
+const ro=new ResizeObserver(fit);ro.observe($('fd'));ro.observe($('fm'));
+$('desk').addEventListener('click',e=>{const g=e.target.closest('[data-h]');if(!g)return;sel=+g.dataset.h;$('plan').innerHTML=plan();$('rail').innerHTML=rail()});
+$('mob').addEventListener('click',e=>{const p=e.target.closest('.ppl i');if(!p)return;const all=[...$('mob').querySelectorAll('.ppl i')];const n=all.indexOf(p)+1;all.forEach((x,i)=>x.classList.toggle('on',i<n));$('mob').querySelector('.yes span').textContent='מגיעים, '+n});
+draw();
+}
+</script>
