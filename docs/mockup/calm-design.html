@@ -120,11 +120,39 @@ h3 em{font:600 14px Rubik;font-style:normal;background:var(--warnSoft);color:var
 .tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .tabs .on{color:var(--pri);font-weight:600}
 .tabs .on svg{background:var(--priSoft);border-radius:99px;width:56px;padding:3px 16px;box-sizing:content-box;height:22px}
+/* ---- no white frames: soft colour fields ---- */
+.nav{background:transparent;border:0;padding-top:18px}
+.nav a.on{background:var(--card)}
+.hero{background:linear-gradient(120deg,var(--lemon),var(--peach) 60%,var(--rose));border:0}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.35}
+.hero::before{width:180px;height:180px;left:-60px;bottom:-90px}.hero::after{width:70px;height:70px;left:120px;top:-30px;opacity:.25}
+.hero>*{position:relative}
+.hero .ok{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.sum div{border:0;background:var(--tint);color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.sum i{background:#fffc}
+.todo{border:0;background:var(--tint)}
+.todo .ic{background:#fffc}
+.todo .w{color:color-mix(in srgb,var(--ink) 65%,transparent)}
+.todo .b:not(.p){background:#fffc;border-color:transparent}
+.todo.ok{background:var(--priSoft)}
+.done{border:0;background:var(--track)}
+.hl{background:transparent;border:0;padding:0}
+.r{background:color-mix(in srgb,var(--tint) 65%,var(--bg))}
+.r .ev{background:#fffd}
+.r .ev span{border:0;box-shadow:0 1px 3px #0002}
+.r .bar{background:#fff9}
+.r.att{background:var(--warnSoft)}
+.m .r{border:0;background:color-mix(in srgb,var(--tint) 65%,var(--bg))}.m .r.att{background:var(--warnSoft)}
+.tabs{margin:0 14px 18px;border:0;border-radius:28px;padding:10px 8px;box-shadow:0 10px 30px -12px #0003}
+.why div{border:0;background:var(--card)}
+.why div:nth-child(1){background:var(--rose)}.why div:nth-child(2){background:var(--lemon)}.why div:nth-child(3){background:var(--mint)}.why div:nth-child(4){background:var(--lilac)}
+.why span{color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.fit{box-shadow:0 24px 50px -30px #0003}
 </style>
 
 <div class="page p1" id="page" dir="rtl" lang="he">
 <header class="band" style="padding-bottom:0"><div class="wrap top">
- <div><h1>עיצוב רגוע, עם חיוך</h1><p>אותו סדר ברור, עם הטאץ' של שמחות: לכל סוג אירוע צבע פסטל וציור קטן, פינות עגולות, ואישור שמסתיים בקונפטי. נסו ללחוץ "לעדכן".</p></div>
+ <div><h1>עיצוב רגוע, עם חיוך</h1><p>אותו סדר ברור, עם הטאץ' של שמחות: בלי מסגרות לבנות, כל אזור הוא שדה צבע רך, לכל סוג אירוע פסטל וציור משלו, ואישור שמסתיים בקונפטי. נסו ללחוץ "לעדכן".</p></div>
  <div class="pal" id="pal"></div>
 </div></header>
 <main class="band"><div class="wrap">
@@ -148,16 +176,16 @@ const IC={wed:'<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/>
 const T={wed:['rose','roseI'],bar:['lemon','lemonI'],conf:['sky','skyI'],brit:['mint','mintI'],bday:['peach','peachI'],eng:['lilac','lilacI'],corp:['sky','skyI']};
 const sv=(n,c)=>`<svg viewBox="0 0 24 24" style="stroke:var(--${c})">${IC[n]}</svg>`;
 const H=[[5,'wed','חתונה פרץ–מזרחי',420,355,'מאחרים 22 דק׳ · המטבח מחכה בסבלנות',1],[1,'wed','חתונה לוי–כהן',350,286,'מגישים עיקרית'],[9,'wed','חתונה חדד–עמר',380,301,'מגישים מנה ראשונה'],[2,'bar','בר מצווה אדרי',220,198,'מגישים מנה ראשונה'],[3,'conf','כנס נוף הגליל',180,171,'קינוח'],[6,'bar','בת מצווה שלום',160,151,'מגישים עיקרית'],[15,'bar','בר מצווה דהן',200,174,'קינוח'],[8,'corp','ערב חברה אורבן',240,120,'קבלת פנים'],[11,'bday','יום הולדת 60 גבאי',110,96,'מגישים עיקרית'],[12,'eng','אירוסין סויסה',140,88,'קבלת פנים'],[4,'brit','ברית ביטון',90,64,'קבלת פנים'],[14,'wed','חתונה אוחיון',300,22,'נפתח ב-20:00']];
-const row=h=>{const [bg,fg]=T[h[1]];const att=h[6];return `<div class="r ${att?'att':''}"><div class="ev" style="background:${att?'var(--card)':`var(--${bg})`}">${sv(att?'clock':h[1],att?'warn':fg)}<span>${h[0]}</span></div><div class="t">${h[2]}</div><div class="s">${h[4]} מתוך ${h[3]} הגיעו · ${h[5]}</div><div class="bar"><i style="width:${h[4]/h[3]*100}%;background:var(--${att?'warn':fg})"></i></div></div>`};
+const row=h=>{const [bg,fg]=T[h[1]];const att=h[6];return `<div class="r ${att?'att':''}" style="--tint:var(--${att?'warnSoft':bg})"><div class="ev">${sv(att?'clock':h[1],att?'warn':fg)}<span>${h[0]}</span></div><div class="t">${h[2]}</div><div class="s">${h[4]} מתוך ${h[3]} הגיעו · ${h[5]}</div><div class="bar"><i style="width:${h[4]/h[3]*100}%;background:var(--${att?'warn':fg})"></i></div></div>`};
 const S={done:[false,false]};
 const todos=[['msg','rose','roseI','משפחת אזולאי · חתונה לוי–כהן','ביקשו לעדכן ל-3 אורחים במקום 2, אחד מהם צמחוני.','לעדכן','לא','עודכן! המטבח כבר יודע'],['tag','lemon','lemonI','רוני מהמכירות · בר מצווה דהן','מבקשת לתת 12% הנחה. המותר לה הוא עד 8%.','לאשר','לא לאשר','אושר. רוני קיבלה הודעה']];
 const todo=(t,i)=>S.done[i]?`<div class="todo ok"><div class="ic" style="background:var(--card)">${sv('home','pri').replace(IC.home,'<path d="M5 12.5l4.5 4.5L19 7"/>')}</div><div class="yay">${t[7]}</div></div>`:
- `<div class="todo"><div class="ic" style="background:var(--${t[1]})">${sv(t[0],t[2])}</div><div class="w">${t[3]}</div><p>${t[4]}</p><div class="bt"><span class="b p" data-ok="${i}">${t[5]}</span><span class="b" data-ok="${i}">${t[6]}</span></div></div>`;
+ `<div class="todo" style="--tint:var(--${t[1]})"><div class="ic">${sv(t[0],t[2])}</div><div class="w">${t[3]}</div><p>${t[4]}</p><div class="bt"><span class="b p" data-ok="${i}">${t[5]}</span><span class="b" data-ok="${i}">${t[6]}</span></div></div>`;
 const left=()=>S.done.filter(x=>!x).length;
 const todoBlock=(only)=>{const n=left();const list=(only!=null?[only]:[0,1]).filter(i=>i!=null);return `<h3>מחכה לך ${n?`<em>${n}</em>`:''}</h3>`+(n||only!=null?list.map(i=>todo(todos[i],i)).join(''):'')+(n?'':`<div class="clear"><b>הכל מטופל</b>תהנה מהערב</div>`)};
 const moon=`<svg class="moon" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="var(--priSoft)"/><path d="M58 22a28 28 0 1 0 18 36A22 22 0 0 1 58 22z" fill="var(--lemon)" stroke="var(--lemonI)" stroke-width="2"/><circle cx="44" cy="52" r="2.2" fill="var(--lemonI)"/><circle cx="56" cy="54" r="2.2" fill="var(--lemonI)"/><path d="M44 61c3.5 3 8.5 3 12 0" fill="none" stroke="var(--lemonI)" stroke-width="2.2" stroke-linecap="round"/><path d="M22 26l1.6 3.4 3.4 1.6-3.4 1.6L22 36l-1.6-3.4-3.4-1.6 3.4-1.6z" fill="var(--pri)"/><circle cx="76" cy="24" r="2.5" fill="var(--roseI)"/><circle cx="18" cy="66" r="2" fill="var(--skyI)"/></svg>`;
 const hero=()=>`<div class="hero">${moon}<h2>ערב טוב, הראל</h2><div class="ok">${left()?`הערב עובר יפה. <b>${left()>1?left()+' דברים מחכים':'דבר אחד מחכה'}</b> לך`:'<b>הכל מטופל.</b> הערב עובר יפה'}</div></div>`;
-const sum=`<div class="sum"><div><i style="background:var(--rose)">${sv('ppl','roseI')}</i><b>2,026</b>אורחים הגיעו</div><div><i style="background:var(--lemon)">${sv('cal','lemonI')}</i><b>12</b>אירועים הערב</div><div><i style="background:var(--mint)">${sv('coin','mintI')}</i><b>₪486,300</b>הכנסות היום</div></div>`;
+const sum=`<div class="sum"><div style="--tint:var(--rose)"><i>${sv('ppl','roseI')}</i><b>2,026</b>אורחים הגיעו</div><div style="--tint:var(--lemon)"><i>${sv('cal','lemonI')}</i><b>12</b>אירועים הערב</div><div style="--tint:var(--mint)"><i>${sv('coin','mintI')}</i><b>₪486,300</b>הכנסות היום</div></div>`;
 const zz=`<svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 13.5A7 7 0 0 1 15 3z"/></svg>`;
 const logo=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 15.2 7 18l1.2-5.6L4 8.6 9.6 8z"/></svg>`;
 function desk(){return `<div class="d" id="dd"><div class="nav"><div class="lg"><i>${logo}</i>Event Voca</div>${['הערב','לקוחות ומכירות','אירועים','אורחים','אוטומציות','הגדרות'].map((x,i)=>`<a class="${i?'':'on'}">${x}</a>`).join('')}<div class="u">יום שני, 30 בנובמבר<div class="av">ה</div></div></div>
