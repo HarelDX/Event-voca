@@ -1,0 +1,236 @@
+<title>Event Voca · עיצוב רגוע</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Varela+Round&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday with a playful wink: calm, friendly, a little joyful
+   IDEA a good host's note for the evening, with the warmth of a party: each event has its own pastel and little drawing
+   PICTURE the owner's evening screen on computer and phone; approving something throws a small confetti
+   COLOUR soft tinted ground, white rounded cards, one gentle main colour (3 to choose), pastel per event type, soft amber only for "needs you"
+   TYPE Varela Round for headings and numbers, Rubik for text, 16-18px
+   LAYOUT palette choice on top; desktop board wide + phone beside; stacked on narrow screens */
+.p1{--bg:#f2f5ef;--card:#fff;--ink:#22302a;--mut:#67736b;--line:#e2e8e0;--pri:#4d7c62;--priSoft:#e1ede4;--onPri:#fff;--track:#e8ede6}
+.p2{--bg:#f2f6fa;--card:#fff;--ink:#22303f;--mut:#667487;--line:#e1e8f0;--pri:#4a7bb0;--priSoft:#e2ecf7;--onPri:#fff;--track:#e5ebf2}
+.p3{--bg:#f6f2ef;--card:#fff;--ink:#2e2622;--mut:#75685e;--line:#ece3dc;--pri:#a2593f;--priSoft:#f5e4db;--onPri:#fff;--track:#efe7e0}
+.page{--roseM:#f5a9b8;--lemonM:#f6d55e;--skyM:#a3cbf3;--mintM:#93d8b0;--peachM:#f7b98c;--lilacM:#c8b2f0;--warnM:#f4c36a;--warn:#99620f;--warnSoft:#fbedd3;--rose:#fde3e5;--roseI:#c2506a;--lemon:#fcf1c4;--lemonI:#a8820a;--sky:#dcebfb;--skyI:#3f74b0;--mint:#daf2e3;--mintI:#2f8558;--peach:#fde3cf;--peachI:#c06a2c;--lilac:#ebe3fa;--lilacI:#7652b8}
+:root{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip;background:#fafafa}
+.page{background:var(--bg);color:var(--ink);min-height:100vh;transition:background .3s}
+.band{padding-block:clamp(20px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1500px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:end}
+h1{font:400 clamp(30px,4vw,46px)/1.1 'Varela Round',Rubik,sans-serif;margin:0}
+.top p{margin:6px 0 0;color:var(--mut);max-width:60ch}
+.pal{display:flex;gap:8px;flex-wrap:wrap}
+.pal button{font:inherit;font-size:16px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 16px 6px 8px;min-height:46px;cursor:pointer;transition:transform .15s}
+.pal button:active{transform:scale(.95)}
+.pal button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pal i{width:30px;height:30px;border-radius:50%;display:block;border:3px solid #fff;box-shadow:0 0 0 1px #0001}
+.boards{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin-top:24px;align-items:start}
+.fit{position:relative;width:100%;overflow:hidden;border-radius:22px;box-shadow:0 0 0 1px var(--line),0 24px 50px -30px #0003}
+.art{position:absolute;top:0;right:0;transform-origin:top right}
+.phone{width:100%;max-width:300px;justify-self:center;border-radius:46px;padding:9px;background:#1d1d1f;box-shadow:0 24px 50px -24px #0005}
+.phone .fit{border-radius:38px;box-shadow:none}
+.cap{font-size:15px;color:var(--mut);margin-top:10px;text-align:center}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:28px}
+.why div{background:var(--card);border-radius:22px;padding:16px 18px;border:1px solid var(--line)}
+.why b{display:block;margin-bottom:4px;font-family:'Varela Round',Rubik;font-weight:400;font-size:19px}
+.why span{color:var(--mut);font-size:16px}
+@media(max-width:980px){.boards{grid-template-columns:minmax(0,1fr)}}
+
+/* ---- app ---- */
+.d,.m{direction:rtl;background:var(--bg);color:var(--ink);font-family:Rubik,sans-serif;overflow:hidden;position:relative}
+.vr{font-family:'Varela Round',Rubik,sans-serif;font-weight:400}
+.d{width:1280px;height:800px;display:flex;flex-direction:column}
+.nav{display:flex;align-items:center;gap:4px;padding:14px 32px;background:var(--card);border-bottom:1px solid var(--line)}
+.nav .lg{font:400 21px 'Varela Round';margin-inline-end:28px;display:flex;align-items:center;gap:10px}
+.nav .lg i{width:36px;height:36px;border-radius:12px;background:var(--pri);display:grid;place-items:center}
+.nav .lg svg{width:20px;height:20px}
+.nav a{font-size:16px;color:var(--mut);padding:8px 16px;border-radius:999px}
+.nav a.on{background:var(--priSoft);color:var(--pri);font-weight:600}
+.nav .u{margin-inline-start:auto;display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mut)}
+.av{width:40px;height:40px;border-radius:50%;background:var(--peach);color:var(--peachI);display:grid;place-items:center;font:400 17px 'Varela Round'}
+.cont{flex:1;padding:22px 32px;display:grid;grid-template-columns:1fr 1.45fr;gap:24px;min-height:0}
+.hero{background:var(--card);border-radius:26px;border:1px solid var(--line);padding:20px 22px;display:grid;grid-template-columns:1fr 96px;gap:4px 14px;align-items:center;position:relative;overflow:hidden}
+.hero h2{font:400 30px/1.15 'Varela Round';margin:0}
+.hero .ok{font-size:17px;color:var(--mut);margin-top:6px}
+.hero .ok b{color:var(--pri);font-weight:600}
+.hero svg.moon{grid-column:2;grid-row:1 / span 2;width:96px;height:96px}
+.hero h2,.hero .ok{grid-column:1}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px;font-size:15px;color:var(--mut);display:flex;flex-direction:column}
+.sum b{font:400 26px/1.2 'Varela Round';color:var(--ink);white-space:nowrap}
+.sum i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;margin-bottom:6px}
+.sum svg{width:17px;height:17px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+h3{font:400 21px 'Varela Round';margin:20px 0 10px;display:flex;align-items:center;gap:10px}
+h3 em{font:600 14px Rubik;font-style:normal;background:var(--warnSoft);color:var(--warn);border-radius:99px;padding:1px 11px}
+.todo{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 18px;margin-bottom:10px;display:grid;grid-template-columns:44px 1fr;gap:0 12px;transition:opacity .35s,transform .35s}
+.todo .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;grid-row:span 3}
+.todo .ic svg{width:22px;height:22px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.todo .w{font-size:14px;color:var(--mut)}
+.todo p{margin:2px 0 10px;font-size:17px;line-height:1.45}
+.todo .bt{display:flex;gap:8px}
+.b{font:600 16px Rubik;border-radius:999px;padding:0 22px;height:44px;display:inline-grid;place-items:center;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .12s}
+.b:active{transform:scale(.93)}
+.b.p{background:var(--pri);border-color:var(--pri);color:var(--onPri);box-shadow:0 4px 0 color-mix(in srgb,var(--pri) 70%,#000)}
+.b.p:active{box-shadow:0 1px 0 color-mix(in srgb,var(--pri) 70%,#000);transform:translateY(3px)}
+.todo.ok{background:var(--priSoft);border-color:transparent}
+.yay{display:flex;align-items:center;gap:8px;color:var(--pri);font-weight:600}
+.clear{background:var(--priSoft);border-radius:22px;padding:18px;text-align:center;color:var(--pri)}
+.clear b{display:block;font:400 20px 'Varela Round'}
+.done{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px dashed var(--line);color:var(--mut);border-radius:18px;padding:11px 16px;font-size:16px}
+.done b{color:var(--pri)}
+.hl{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:18px 20px;display:flex;flex-direction:column;min-height:0}
+.hl h3{margin:0 0 10px}
+.grp{font-size:14px;color:var(--mut);margin:4px 0 4px}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.r{display:grid;grid-template-columns:46px 1fr;gap:0 12px;align-items:center;padding:6px 8px;border-radius:18px}
+.r .ev{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;grid-row:span 3;position:relative}
+.r .ev svg{width:24px;height:24px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.r .ev span{position:absolute;bottom:-4px;left:-4px;background:var(--card);border:1px solid var(--line);border-radius:99px;font:400 12px 'Varela Round';min-width:22px;height:22px;display:grid;place-items:center;padding:0 5px;color:var(--ink)}
+.r .t{font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r .s{font-size:14px;color:var(--mut)}
+.r .bar{height:9px;border-radius:9px;background:var(--track);overflow:hidden;margin-top:5px}
+.r .bar i{display:block;height:100%;border-radius:9px}
+.r.att{background:var(--warnSoft)}.r.att .s{color:var(--warn)}
+.r.att .ev{animation:wob 2.6s ease-in-out infinite}
+@keyframes wob{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-8deg)}90%{transform:rotate(7deg)}95%{transform:rotate(-4deg)}}
+.free{display:flex;gap:8px;flex-wrap:wrap}
+.free span{font-size:15px;color:var(--mut);background:var(--track);border-radius:99px;padding:4px 14px 4px 10px;display:flex;gap:6px;align-items:center}
+.free svg{width:15px;height:15px;fill:var(--mut)}
+/* confetti */
+.cf{position:absolute;width:9px;height:13px;border-radius:3px;pointer-events:none;z-index:5;animation:cf 1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.cf,.r.att .ev{animation:none}.cf{display:none}}
+/* phone */
+.m{width:390px;height:844px;display:flex;flex-direction:column}
+.m .sb{display:flex;justify-content:space-between;padding:16px 28px 4px;font-weight:600;font-size:15px}
+.m .in{flex:1;padding:10px 16px;overflow:hidden;display:flex;flex-direction:column}
+.m .in>*{flex:none}
+.m .hero{grid-template-columns:1fr 70px;padding:16px 18px}.m .hero h2{font-size:26px}.m .hero svg.moon{width:70px;height:70px}.m .hero .ok{font-size:15px}
+.m .sum{gap:8px}.m .sum div{padding:10px;font-size:12.5px;border-radius:18px}.m .sum b{font-size:19px}.m .sum i{display:none}
+.m h3{font-size:19px;margin:16px 0 8px}
+.m .todo{padding:12px 14px;grid-template-columns:38px 1fr}.m .todo .ic{width:38px;height:38px}.m .todo p{font-size:15.5px}
+.m .todo .b{flex:1;height:44px}
+.m .r{background:var(--card);border:1px solid var(--line);margin-bottom:6px}
+.m .r.att{background:var(--warnSoft);border-color:transparent}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:8px 8px 26px}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;color:var(--mut)}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tabs .on{color:var(--pri);font-weight:600}
+.tabs .on svg{background:var(--priSoft);border-radius:99px;width:56px;padding:3px 16px;box-sizing:content-box;height:22px}
+/* ---- no white frames: soft colour fields ---- */
+.nav{background:transparent;border:0;padding-top:18px}
+.nav a.on{background:var(--card)}
+.hero{background:linear-gradient(120deg,var(--lemon),var(--peach) 60%,var(--rose));border:0}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.35}
+.hero::before{width:180px;height:180px;left:-60px;bottom:-90px}.hero::after{width:70px;height:70px;left:120px;top:-30px;opacity:.25}
+.hero>*{position:relative}
+.hero .ok{color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.sum div{border:0;background:var(--tint);color:color-mix(in srgb,var(--ink) 70%,transparent)}
+.sum i{background:#fffc}
+.todo{border:0;background:var(--tint)}
+.todo .ic{background:#fffc}
+.todo .w{color:color-mix(in srgb,var(--ink) 65%,transparent)}
+.todo .b:not(.p){background:#fffc;border-color:transparent}
+.todo.ok{background:var(--priSoft)}
+.done{border:0;background:var(--track)}
+.hl{background:transparent;border:0;padding:0}
+.r{background:color-mix(in srgb,var(--tint) 65%,var(--bg))}
+.r .ev{background:#fffd}
+.r .ev span{border:0;box-shadow:0 1px 3px #0002}
+.r .bar{background:#fff9}
+.r.att{background:var(--warnSoft)}
+.m .r{border:0;background:color-mix(in srgb,var(--tint) 65%,var(--bg))}.m .r.att{background:var(--warnSoft)}
+.tabs{margin:0 14px 18px;border:0;border-radius:28px;padding:10px 8px;box-shadow:0 10px 30px -12px #0003}
+.why div{border:0;background:var(--card)}
+.why div:nth-child(1){background:var(--rose)}.why div:nth-child(2){background:var(--lemon)}.why div:nth-child(3){background:var(--mint)}.why div:nth-child(4){background:var(--lilac)}
+.why span{color:color-mix(in srgb,var(--ink) 72%,transparent)}
+.fit{box-shadow:0 24px 50px -30px #0003}
+.ico{fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.r .ev svg.ico{width:32px;height:32px}
+.todo .ic svg.ico{width:30px;height:30px}
+.sum i{width:38px;height:38px;border-radius:12px}.sum svg.ico{width:26px;height:26px}
+.free svg.ico{width:16px;height:16px;fill:none}
+.r .ev:hover svg,.todo .ic:hover svg{transform:rotate(-8deg) scale(1.08);transition:transform .2s}
+/* soft, experiential touches */
+.p2 .hero{background:linear-gradient(120deg,#dbeafa,#e8e2f8 55%,#fbe6ea)}
+.r{background:color-mix(in srgb,var(--tint) 52%,var(--bg))}
+.m .r{background:color-mix(in srgb,var(--tint) 52%,var(--bg))}
+.r,.todo,.sum div{transition:transform .2s ease,box-shadow .2s ease}
+.r:hover,.todo:hover,.sum div:hover{transform:translateY(-2px);box-shadow:0 10px 22px -14px #1f2b3a55}
+.r .bar i{transition:width .9s cubic-bezier(.3,.8,.3,1);transform-origin:right;animation:gr 1.1s cubic-bezier(.3,.8,.3,1) both}
+@keyframes gr{from{transform:scaleX(0)}}
+.hero svg.moon{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-5px) rotate(-3deg)}}
+.live{font:600 13px Rubik;color:var(--pri);display:inline-flex;align-items:center;gap:6px;background:var(--priSoft);border-radius:99px;padding:2px 10px}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--pri);animation:lv 1.6s ease-out infinite}
+@keyframes lv{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--pri) 60%,transparent)}100%{box-shadow:0 0 0 8px transparent}}
+.plus{position:absolute;top:-6px;right:-4px;font:600 12px Rubik;color:#fff;background:var(--pri);border-radius:99px;padding:1px 7px;animation:up 1.6s ease-out forwards;pointer-events:none;z-index:3}
+@keyframes up{0%{opacity:0;transform:translateY(6px) scale(.8)}20%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.r .c{transition:color .3s}.r .c.bump{color:var(--pri);font-weight:700}
+@media(prefers-reduced-motion:reduce){.r .bar i,.hero svg.moon,.live i,.plus{animation:none}}
+</style>
+
+<div class="page p2" id="page" dir="rtl" lang="he">
+<header class="band" style="padding-bottom:0"><div class="wrap top">
+ <div><h1>עיצוב רגוע, עם חיוך</h1><p>אותו סדר ברור, עם הטאץ' של שמחות: בלי מסגרות לבנות, כל אזור הוא שדה צבע רך, לכל סוג אירוע פסטל וציור משלו, ואישור שמסתיים בקונפטי. נסו ללחוץ "לעדכן", ושימו לב לאורחים שנכנסים בזמן אמת.</p></div>
+ <div class="pal" id="pal"></div>
+</div></header>
+<main class="band"><div class="wrap">
+ <div class="boards">
+  <div><div class="fit" id="fd"><div class="art" id="desk" style="width:1280px;height:800px"></div></div><div class="cap">מחשב · מסך הערב של הבעלים</div></div>
+  <div><div class="phone"><div class="fit" id="fm"><div class="art" id="mob" style="width:390px;height:844px"></div></div></div><div class="cap">טלפון · אותו סדר בדיוק</div></div>
+ </div>
+ <div class="why">
+  <div><b>צבע לכל שמחה</b><span>חתונה בורוד, בר מצווה בלימון, כנס בתכלת, ברית במנטה, יום הולדת באפרסק. מזהים אירוע במבט.</span></div>
+  <div><b>רגעים קטנים של שמחה</b><span>אישור נגמר בקונפטי קטן. כשהכל מטופל: "הכל מטופל, תהנה מהערב".</span></div>
+  <div><b>עדיין רגוע</b><span>רקע רך, הרבה אוויר, וצבע חזק רק כשמשהו צריך אותך. אולם בעיכוב מנענע את האייקון בעדינות.</span></div>
+  <div><b>נוח לכל אחד</b><span>כפתורים עגולים וגדולים שמרגישים "לחיצים", טקסט גדול, ותפריט מוכר במחשב ובטלפון.</span></div>
+ </div>
+</div></main>
+</div>
+
+<script>
+{
+const P=[['p1','מרווה','#4d7c62','#f2f5ef'],['p2','תכלת','#3f71a6','#f1f5f9'],['p3','חימר','#a2593f','#f6f2ef']];
+const IC={wed:'<circle cx="9" cy="14" r="5.5"/><circle cx="15" cy="14" r="5.5"/><path d="M10 5l2-2 2 2"/>',bar:'<path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/>',conf:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',brit:'<path d="M9 3h6M10 3v3l-2 2v11a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V8l-2-2V3M8 12h8"/>',bday:'<path d="M4 21V13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M3 21h18M4 15c2 1.5 4 1.5 5.3 0 1.4 1.5 3.4 1.5 4.7 0 1.3 1.5 3.6 1.5 6 0M12 8V5"/><path d="M12 2.5c.8.8.8 1.7 0 2.5-.8-.8-.8-1.7 0-2.5z"/>',eng:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',corp:'<path d="M4 20V8l8-4 8 4v12M9 20v-5h6v5M8 11h.01M12 11h.01M16 11h.01"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',msg:'<path d="M4 5h16v11H9l-5 4z"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8" r="1.2"/>',ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',coin:'<circle cx="12" cy="12" r="8.5"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.6 0-2.6.9-2.6 2 0 2.6 5.3 1.4 5.3 4 0 1.2-1.1 2-2.7 2-1.1 0-2.1-.5-2.7-1.3M12 6.5v1.5M12 16v1.5"/>',home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>'};
+const T={wed:['rose','roseI'],bar:['lemon','lemonI'],bat:['lilac','lilacI'],conf:['sky','skyI'],brit:['mint','mintI'],bday:['peach','peachI'],eng:['lilac','lilacI'],corp:['sky','skyI']};
+const ICO={wed:'<circle cx="12" cy="19" r="7" stroke="var(--k)" stroke-width="3.6"/><circle cx="12" cy="19" r="7" stroke="var(--f)" stroke-width="1.5"/><circle cx="20" cy="19" r="7" stroke="var(--k)" stroke-width="3.6"/><circle cx="20" cy="19" r="7" stroke="var(--f)" stroke-width="1.5"/><path d="M16.5 4h7l2.3 3.2-5.8 5.6-5.8-5.6z" fill="#fff" stroke="var(--k)" stroke-width="1.7"/><path d="M6.5 4.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="var(--f)" stroke="var(--k)" stroke-width="1.2"/>',bar:'<path d="M16 3.5l10.5 17.8H5.5z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M16 28.5L5.5 10.7h21z" fill="var(--f)" fill-opacity=".55" stroke="var(--k)" stroke-width="1.8"/><circle cx="12.5" cy="12.8" r="1.6" fill="#fff"/>',bat:'<path d="M5.5 23.5l-1.5-13 6.5 5.5L16 7l5.5 9 6.5-5.5-1.5 13z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><rect x="5" y="23.5" width="22" height="4.5" rx="2" fill="var(--k)"/><circle cx="16" cy="18" r="2" fill="#fff" stroke="var(--k)" stroke-width="1.3"/><circle cx="4" cy="10" r="1.8" fill="#fff" stroke="var(--k)" stroke-width="1.3"/><circle cx="28" cy="10" r="1.8" fill="#fff" stroke="var(--k)" stroke-width="1.3"/>',conf:'<rect x="10.5" y="3" width="11" height="16" rx="5.5" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M10.5 9.5h11M10.5 13.5h11" stroke="var(--k)" stroke-width="1.2" opacity=".45"/><path d="M6.5 15a9.5 9.5 0 0 0 19 0M16 24.5V29M11.5 29h9" stroke="var(--k)" stroke-width="1.8"/><path d="M13.5 6.5v3" stroke="#fff" stroke-width="2"/><path d="M28 7c1.3 1.5 1.3 4 0 5.5M3.8 7c-1.3 1.5-1.3 4 0 5.5" stroke="var(--k)" stroke-width="1.5" opacity=".6"/>',brit:'<path d="M13.5 18.5L6 26" stroke="var(--k)" stroke-width="4"/><path d="M13.5 18.5L6 26" stroke="var(--f)" stroke-width="1.6"/><circle cx="5.5" cy="26.5" r="2.8" fill="#fff" stroke="var(--k)" stroke-width="1.7"/><circle cx="19.5" cy="12" r="8.5" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="16.5" cy="9.5" r="1.6" fill="#fff"/><circle cx="22.5" cy="10" r="1.3" fill="#fff"/><circle cx="19.5" cy="15.5" r="1.3" fill="#fff"/>',bday:'<rect x="4.5" y="15" width="23" height="13" rx="3.5" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M4.5 19.5c2.6 2.2 5.1 2.2 7.6 0 2.5 2.2 5 2.2 7.6 0 2.5 2.2 5.2 2.2 7.8 0" stroke="#fff" stroke-width="2.2"/><rect x="8.7" y="9" width="2.6" height="6" rx="1" fill="#fff" stroke="var(--k)" stroke-width="1.4"/><path d="M10.0 3.8c1.5 1.4 1.5 2.9 0 4-1.5-1.1-1.5-2.6 0-4z" fill="#f59f3a"/><rect x="14.7" y="9" width="2.6" height="6" rx="1" fill="#fff" stroke="var(--k)" stroke-width="1.4"/><path d="M16.0 3.8c1.5 1.4 1.5 2.9 0 4-1.5-1.1-1.5-2.6 0-4z" fill="#f59f3a"/><rect x="20.7" y="9" width="2.6" height="6" rx="1" fill="#fff" stroke="var(--k)" stroke-width="1.4"/><path d="M22.0 3.8c1.5 1.4 1.5 2.9 0 4-1.5-1.1-1.5-2.6 0-4z" fill="#f59f3a"/>',eng:'<circle cx="16" cy="21" r="7.5" stroke="var(--k)" stroke-width="3.6"/><circle cx="16" cy="21" r="7.5" stroke="var(--f)" stroke-width="1.5"/><path d="M11 5.5h10l3 4-8 7.5-8-7.5z" fill="#fff" stroke="var(--k)" stroke-width="1.8"/><path d="M8 9.5h16M13.5 5.5L12.6 9.5 16 17l3.4-7.5-.9-4" stroke="var(--k)" stroke-width="1.1" opacity=".5"/><path d="M26 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="var(--k)"/>',corp:'<g transform="rotate(-14 10 16)"><path d="M5.5 5h9c0 6.5-1.6 9.5-4.5 9.5S5.5 11.5 5.5 5z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M10 14.5v9M6.5 23.5h7" stroke="var(--k)" stroke-width="1.8"/></g><g transform="rotate(14 22 16)"><path d="M17.5 5h9c0 6.5-1.6 9.5-4.5 9.5s-4.5-3-4.5-9.5z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M22 14.5v9M18.5 23.5h7" stroke="var(--k)" stroke-width="1.8"/></g><circle cx="16" cy="3" r="1.3" fill="var(--k)"/><circle cx="13.5" cy="1.5" r=".9" fill="var(--k)"/><circle cx="18.5" cy="1.8" r="1" fill="var(--k)"/>',clock:'<path d="M4.5 9.5a4.5 4.5 0 0 1 6.5-5M27.5 9.5a4.5 4.5 0 0 0-6.5-5" stroke="var(--k)" stroke-width="2.6"/><circle cx="16" cy="17.5" r="10" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="16" cy="17.5" r="7" fill="#fff"/><path d="M16 13v4.5l3 2" stroke="var(--k)" stroke-width="2"/><path d="M9 27l-2.2 2.2M23 27l2.2 2.2" stroke="var(--k)" stroke-width="2"/>',msg:'<path d="M4.5 8a3.5 3.5 0 0 1 3.5-3.5h16A3.5 3.5 0 0 1 27.5 8v10a3.5 3.5 0 0 1-3.5 3.5H13.5L7.5 27v-5.5A3.5 3.5 0 0 1 4.5 18z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="11" cy="13" r="1.8" fill="#fff"/><circle cx="16" cy="13" r="1.8" fill="#fff"/><circle cx="21" cy="13" r="1.8" fill="#fff"/>',tag:'<path d="M4 6.5a2.5 2.5 0 0 1 2.5-2.5h8.8L28 16.7 16.7 28 4 15.3z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="10" cy="10" r="2.4" fill="#fff" stroke="var(--k)" stroke-width="1.5"/><path d="M14 21.5l6.5-6.5" stroke="var(--k)" stroke-width="1.8"/><circle cx="14.6" cy="15.6" r="1.5" fill="var(--k)"/><circle cx="19.9" cy="20.9" r="1.5" fill="var(--k)"/>',ppl:'<circle cx="11.5" cy="13" r="7" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="21.5" cy="17.5" r="7" fill="#fff" stroke="var(--k)" stroke-width="1.8"/><circle cx="9" cy="12" r="1.1" fill="var(--k)"/><circle cx="14" cy="12" r="1.1" fill="var(--k)"/><path d="M9 15.5c1.5 1.3 3.5 1.3 5 0" stroke="var(--k)" stroke-width="1.5"/><circle cx="19" cy="16.5" r="1.1" fill="var(--k)"/><circle cx="24" cy="16.5" r="1.1" fill="var(--k)"/><path d="M19 20c1.5 1.3 3.5 1.3 5 0" stroke="var(--k)" stroke-width="1.5"/>',cal:'<rect x="4" y="6" width="24" height="22" rx="4.5" fill="#fff" stroke="var(--k)" stroke-width="1.8"/><path d="M4 10.5A4.5 4.5 0 0 1 8.5 6h15A4.5 4.5 0 0 1 28 10.5V12H4z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M10.5 3v5.5M21.5 3v5.5" stroke="var(--k)" stroke-width="2.4"/><path d="M16 25s-5-2.9-5-6.4a2.7 2.7 0 0 1 5-1.3 2.7 2.7 0 0 1 5 1.3c0 3.5-5 6.4-5 6.4z" fill="var(--f)" stroke="var(--k)" stroke-width="1.6"/>',coin:'<path d="M6.5 10v13c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4V10" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M6.5 14.5c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4M6.5 19c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4" stroke="var(--k)" stroke-width="1.5"/><ellipse cx="16" cy="10" rx="9.5" ry="4" fill="#fff" stroke="var(--k)" stroke-width="1.8"/><path d="M13 10h6" stroke="var(--k)" stroke-width="1.6"/>',check:'<circle cx="16" cy="16" r="12" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M10.5 16.5l4 4 7.5-8.5" stroke="#fff" stroke-width="3"/>',sleep:'<path d="M20 4a12 12 0 1 0 8 17A10 10 0 0 1 20 4z" fill="var(--f)" stroke="var(--k)" stroke-width="2"/><path d="M9 6h4l-4 4h4" stroke="var(--k)" stroke-width="1.8"/>'};
+const sv=(n,c)=>{const b=c.replace(/I$/,'').replace('pri','mint');const k=b=='warn'?'var(--warn)':`var(--${b}I)`;return ICO[n]?`<svg viewBox="0 0 32 32" class="ico" style="--k:${k};--f:var(--${b}M)">${ICO[n]}</svg>`:`<svg viewBox="0 0 24 24" style="stroke:${k}">${IC[n]}</svg>`};
+const H=[[5,'wed','חתונה פרץ–מזרחי',420,355,'מאחרים 22 דק׳ · המטבח מחכה בסבלנות',1],[1,'wed','חתונה לוי–כהן',350,286,'מגישים עיקרית'],[9,'wed','חתונה חדד–עמר',380,301,'מגישים מנה ראשונה'],[2,'bar','בר מצווה אדרי',220,198,'מגישים מנה ראשונה'],[3,'conf','כנס נוף הגליל',180,171,'קינוח'],[6,'bat','בת מצווה שלום',160,151,'מגישים עיקרית'],[15,'bar','בר מצווה דהן',200,174,'קינוח'],[8,'corp','ערב חברה אורבן',240,120,'קבלת פנים'],[11,'bday','יום הולדת 60 גבאי',110,96,'מגישים עיקרית'],[12,'eng','אירוסין סויסה',140,88,'קבלת פנים'],[4,'brit','ברית ביטון',90,64,'קבלת פנים'],[14,'wed','חתונה אוחיון',300,22,'נפתח ב-20:00']];
+const row=h=>{const [bg,fg]=T[h[1]];const att=h[6];return `<div class="r ${att?'att':''}" data-h="${h[0]}" style="--tint:var(--${att?'warnSoft':bg})"><div class="ev">${sv(att?'clock':h[1],att?'warn':fg)}<span>${h[0]}</span></div><div class="t">${h[2]}</div><div class="s"><span class="c">${h[4]}</span> מתוך ${h[3]} הגיעו · ${h[5]}</div><div class="bar"><i style="width:${h[4]/h[3]*100}%;background:var(--${att?'warn':fg})"></i></div></div>`};
+const S={done:[false,false]};
+const todos=[['msg','rose','roseI','משפחת אזולאי · חתונה לוי–כהן','ביקשו לעדכן ל-3 אורחים במקום 2, אחד מהם צמחוני.','לעדכן','לא','עודכן! המטבח כבר יודע'],['tag','lemon','lemonI','רוני מהמכירות · בר מצווה דהן','מבקשת לתת 12% הנחה. המותר לה הוא עד 8%.','לאשר','לא לאשר','אושר. רוני קיבלה הודעה']];
+const todo=(t,i)=>S.done[i]?`<div class="todo ok"><div class="ic" style="background:var(--card)">${sv('check','mintI')}</div><div class="yay">${t[7]}</div></div>`:
+ `<div class="todo" style="--tint:var(--${t[1]})"><div class="ic">${sv(t[0],t[2])}</div><div class="w">${t[3]}</div><p>${t[4]}</p><div class="bt"><span class="b p" data-ok="${i}">${t[5]}</span><span class="b" data-ok="${i}">${t[6]}</span></div></div>`;
+const left=()=>S.done.filter(x=>!x).length;
+const todoBlock=(only)=>{const n=left();const list=(only!=null?[only]:[0,1]).filter(i=>i!=null);return `<h3>מחכה לך ${n?`<em>${n}</em>`:''}</h3>`+(n||only!=null?list.map(i=>todo(todos[i],i)).join(''):'')+(n?'':`<div class="clear"><b>הכל מטופל</b>תהנה מהערב</div>`)};
+const moon=`<svg class="moon" viewBox="0 0 96 96"><circle cx="48" cy="48" r="44" fill="var(--priSoft)"/><path d="M58 22a28 28 0 1 0 18 36A22 22 0 0 1 58 22z" fill="var(--lemon)" stroke="var(--lemonI)" stroke-width="2"/><circle cx="44" cy="52" r="2.2" fill="var(--lemonI)"/><circle cx="56" cy="54" r="2.2" fill="var(--lemonI)"/><path d="M44 61c3.5 3 8.5 3 12 0" fill="none" stroke="var(--lemonI)" stroke-width="2.2" stroke-linecap="round"/><path d="M22 26l1.6 3.4 3.4 1.6-3.4 1.6L22 36l-1.6-3.4-3.4-1.6 3.4-1.6z" fill="var(--pri)"/><circle cx="76" cy="24" r="2.5" fill="var(--roseI)"/><circle cx="18" cy="66" r="2" fill="var(--skyI)"/></svg>`;
+const hero=()=>`<div class="hero">${moon}<h2>ערב טוב, הראל</h2><div class="ok">${left()?`הערב עובר יפה. <b>${left()>1?left()+' דברים מחכים':'דבר אחד מחכה'}</b> לך`:'<b>הכל מטופל.</b> הערב עובר יפה'}</div></div>`;
+const sumF=()=>`<div class="sum"><div style="--tint:var(--rose)"><i>${sv('ppl','roseI')}</i><b class="gs">${H.reduce((a,x)=>a+x[4],0).toLocaleString('he-IL')}</b>אורחים הגיעו</div><div style="--tint:var(--lemon)"><i>${sv('cal','lemonI')}</i><b>12</b>אירועים הערב</div><div style="--tint:var(--mint)"><i>${sv('coin','mintI')}</i><b>₪486,300</b>הכנסות היום</div></div>`;
+
+const logo=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 15.2 7 18l1.2-5.6L4 8.6 9.6 8z"/></svg>`;
+function desk(){return `<div class="d" id="dd"><div class="nav"><div class="lg"><i>${logo}</i>Event Voca</div>${['הערב','לקוחות ומכירות','אירועים','אורחים','אוטומציות','הגדרות'].map((x,i)=>`<a class="${i?'':'on'}">${x}</a>`).join('')}<div class="u">יום שני, 30 בנובמבר<div class="av">ה</div></div></div>
+ <div class="cont"><div>${hero()}${sumF()}${todoBlock()}<div class="done"><span>3 דברים טופלו לבד הערב</span><b>להציג ‹</b></div></div>
+ <div class="hl"><h3>האולמות הערב <span class="live"><i></i>חי</span></h3><div class="grp">צריך תשומת לב</div><div class="rows">${row(H[0])}</div><div class="grp" style="margin-top:8px">הכל בסדר</div><div class="rows">${H.slice(1,11).map(row).join('')}</div><div class="grp" style="margin-top:8px">נחים הערב</div><div class="free">${[7,10,13,16].map(n=>`<span>${sv('sleep','lemonI')}אולם ${n}</span>`).join('')}</div></div></div></div>`}
+function mob(){const first=S.done[0]?(S.done[1]?null:1):0;return `<div class="m" id="mm"><div class="sb"><span>21:07</span><span>5G ▮▮▮</span></div><div class="in">${hero()}${sumF()}${todoBlock(first)}<h3>האולמות הערב</h3>${[H[0],H[1],H[3]].map(row).join('')}<div class="s" style="text-align:center;color:var(--pri);font-weight:600;margin-top:4px">עוד 9 אולמות ‹</div></div>
+ <div class="tabs">${[['home','הערב'],['ppl','לקוחות'],['cal','אירועים'],['more','עוד']].map((t,i)=>`<div class="${i?'':'on'}"><svg viewBox="0 0 24 24">${IC[t[0]]}</svg>${t[1]}</div>`).join('')}</div></div>`}
+const $=id=>document.getElementById(id);let cur='p2';
+function draw(){$('page').className='page '+cur;$('pal').innerHTML=P.map(p=>`<button data-p="${p[0]}" aria-pressed="${p[0]==cur}"><i style="background:linear-gradient(90deg,${p[2]} 50%,${p[3]} 50%)"></i>${p[1]}</button>`).join('');$('desk').innerHTML=desk();$('mob').innerHTML=mob();fit()}
+function fit(){for(const [f,a,w,h] of [[$('fd'),$('desk'),1280,800],[$('fm'),$('mob'),390,844]]){const s=f.clientWidth/w;a.style.transform=`scale(${s})`;f.style.height=h*s+'px'}}
+function confetti(host,x,y){const cols=['--roseI','--lemonI','--skyI','--mintI','--peachI','--lilacI'];let s=Date.now()%9973+7;for(let i=0;i<26;i++){s=s*16807%2147483647;const a=(s%360)*Math.PI/180;s=s*16807%2147483647;const d=60+s%110;const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${x}px;top:${y}px;background:var(${cols[i%6]});--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-40}px;--r:${s%540}deg`;host.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+const ro=new ResizeObserver(fit);ro.observe($('fd'));ro.observe($('fm'));
+$('pal').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){cur=b.dataset.p;draw()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ok]');if(!b)return;const art=b.closest('.art'),host=art.firstElementChild;const sc=art.getBoundingClientRect().width/host.offsetWidth;const r=b.getBoundingClientRect(),h=art.getBoundingClientRect();const x=(r.left+r.width/2-h.left)/sc,y=(r.top+r.height/2-h.top)/sc;
+ S.done[+b.dataset.ok]=true;draw();const nh=art.firstElementChild;if(b.classList.contains('p'))confetti(nh,x,y)});
+draw();
+/* count-up on first view */
+document.querySelectorAll('.sum b').forEach(b=>{const t=b.textContent,n=+t.replace(/[^\d]/g,''),pre=t.startsWith('₪')?'₪':'';let k=0;const st=()=>{k++;const v=Math.round(n*(1-Math.pow(1-k/30,3)));b.textContent=pre+v.toLocaleString('he-IL');if(k<30)requestAnimationFrame(st)};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)st()});
+/* live arrivals: a few guests walk in every few seconds */
+let seed=7;setInterval(()=>{seed=seed*16807%2147483647;const open=H.filter(h=>h[4]<h[3]&&!h[6]);if(!open.length)return;const h=open[seed%Math.min(open.length,6)];const add=1+seed%4;h[4]=Math.min(h[3],h[4]+add);
+ const tot=H.reduce((a,x)=>a+x[4],0);document.querySelectorAll('.gs').forEach(b=>b.textContent=tot.toLocaleString('he-IL'));
+ document.querySelectorAll(`.r[data-h="${h[0]}"]`).forEach(r=>{const c=r.querySelector('.c');c.textContent=h[4];c.classList.add('bump');setTimeout(()=>c.classList.remove('bump'),900);r.querySelector('.bar i').style.width=(h[4]/h[3]*100)+'%';const pl=document.createElement('span');pl.className='plus';pl.dir='ltr';pl.textContent='+'+add;r.querySelector('.ev').appendChild(pl);setTimeout(()=>pl.remove(),1700)})},3200);
+}
+</script>
