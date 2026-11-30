@@ -1,0 +1,457 @@
+<title>Event Voca · כל המסכים</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a product atlas shown to the owner for approval
+   IDEA a station timetable board: every screen of the compound listed by who uses it, opened live in its real device
+   PICTURE the selected screen, drawn as the shipped product inside its device frame
+   COLOUR white / black ink, signal red for attention, green for done; kitchen screens stay dark like real KDS
+   TYPE Heebo 900 for titles and figures, Heebo 400/500 for text
+   LAYOUT laptop: screen list right, device centre, notes left; 720px: chips above, notes below; phone: chips, device, notes */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f1f1f1);--mut:light-dark(#5d5d5d,#a4a4a4);--line:light-dark(#e2e2e2,#2b2b2b);--soft:light-dark(#f4f4f3,#171717);--soft2:light-dark(#ebebea,#1f1f1f);--red:light-dark(#e4002b,#ff3b5c);--ok:light-dark(#0a7a3d,#3fd283);--warn:light-dark(#a85a00,#f3a73d);--pri:light-dark(#111,#f1f1f1);--onpri:light-dark(#fff,#111);--card:light-dark(#fff,#141414)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header.band{border-top:8px solid var(--ink);padding-bottom:18px}
+.hd{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:end;justify-content:space-between;max-width:1480px;margin:auto}
+h1{font-weight:900;font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mut);margin:8px 0 0;max-width:62ch}
+.figs{display:flex;gap:28px;flex-wrap:wrap}
+.figs div{font-size:14px;color:var(--mut)}.figs b{display:block;font-size:40px;font-weight:900;color:var(--ink);line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;max-width:1480px;margin:16px auto 0;font-size:14px;color:var(--mut)}
+.atlas{display:grid;gap:24px;max-width:1480px;margin:auto;grid-template-columns:240px minmax(0,1fr) 300px;align-items:start}
+nav.list{position:sticky;top:12px;border-top:3px solid var(--ink)}
+.grp{font-weight:800;font-size:14px;padding:12px 0 4px;display:flex;justify-content:space-between}
+.grp span{color:var(--mut);font-weight:500}
+.it{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid var(--line);padding:7px 8px;font-size:15px}
+.it:hover{background:var(--soft)}.it[aria-current=true]{background:var(--ink);color:var(--bg)}
+.it small{color:inherit;opacity:.6;white-space:nowrap}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+.stage-h{width:100%;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.stage-h h2{font-size:clamp(24px,3vw,34px);font-weight:900;margin:0;letter-spacing:-.02em;line-height:1.1}
+.stage-h .who{color:var(--mut);font-size:15px}
+.arrows{display:flex;gap:6px}.arrows button{border:1px solid var(--line);background:var(--card);border-radius:10px;min-width:44px;min-height:40px}
+.notes{border-top:3px solid var(--ink);font-size:15px}
+.notes h3{font-size:15px;font-weight:800;margin:16px 0 6px}
+.notes ul{margin:0;padding:0 18px 0 0}.notes li{margin:4px 0}
+.clk{font-size:56px;font-weight:900;line-height:1;margin-top:10px}.clk small{font-size:15px;font-weight:500;color:var(--mut);margin-inline-start:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.t-auto{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.t-ai{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.t-open{background:var(--soft2);color:var(--mut)}
+/* device frames */
+.dev{border:10px solid #1b1b1b;border-radius:22px;background:#1b1b1b;box-shadow:0 1px 0 #333 inset;width:100%;overflow:hidden}
+.dev.desk{border-width:0;border-radius:12px;border:1px solid var(--line);max-width:1000px}
+.dev.desk .bar{background:var(--soft2);display:flex;gap:6px;align-items:center;padding:8px 12px;font-size:13px;color:var(--mut)}
+.dev.desk .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.dev.desk .bar span{background:var(--card);border-radius:6px;padding:2px 12px;margin-inline-start:12px;direction:ltr}
+.dev.tab{max-width:820px;border-radius:26px;border-width:14px}
+.dev.ph{max-width:360px;border-radius:40px;border-width:12px}
+.dev.kds{max-width:1000px;border-radius:8px;border-width:14px;border-bottom-width:26px}
+.scr{height:600px;overflow:auto;background:var(--bg);position:relative}
+.ph .scr{height:640px}.tab .scr{height:540px}
+.sb{display:flex;justify-content:space-between;font-size:12px;font-weight:700;padding:6px 18px 2px}
+/* product ui */
+.app{padding:14px;display:flex;flex-direction:column;gap:12px}
+.ab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ab h4{margin:0;font-size:20px;font-weight:800}
+.mut{color:var(--mut)}.sm{font-size:13px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;font-size:15px}
+.btn.p{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.btn.r{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.g{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.big{min-height:60px;font-size:18px;border-radius:14px;width:100%}
+.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--soft2);white-space:nowrap}
+.pill.r{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.pill.g{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.pill.w{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.pill.k{background:var(--ink);color:var(--bg)}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:8px}
+.kp div{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+.kp b{display:block;font-size:24px;font-weight:900;color:var(--ink);line-height:1.1;white-space:nowrap}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start}
+.rows{display:flex;flex-direction:column}
+.rw{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.rw:last-child{border-bottom:0}
+.meter{height:8px;border-radius:9px;background:var(--soft2);overflow:hidden}.meter i{display:block;height:100%;background:var(--ink)}
+.meter.g i{background:var(--ok)}
+.scroll{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+.t th{text-align:right;font-size:12px;color:var(--mut);font-weight:700;padding:6px;border-bottom:2px solid var(--ink);white-space:nowrap}
+.t td{padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+input.in,select.in{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);color:var(--ink);width:100%}
+.halls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.hall{border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px;background:var(--card);text-align:right}
+.hall.off{background:var(--soft);color:var(--mut)}
+.hall.al{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.hall b{font-size:13px}
+.kan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(190px,1fr);gap:10px;overflow-x:auto;padding-bottom:6px}
+.col{background:var(--soft);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:8px;min-height:320px}
+.col h5{margin:2px 4px;font-size:14px;display:flex;justify-content:space-between}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;font-size:13px;display:flex;flex-direction:column;gap:4px;text-align:right}
+.lc b{font-size:15px}
+.cal td,.cal th{text-align:center}
+.cal td button{width:100%;min-height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:12px}
+.cal .bk{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cal .hd{background:repeating-linear-gradient(-45deg,var(--soft2) 0 6px,var(--card) 6px 12px)}
+.tl{border-inline-start:2px solid var(--line);margin-inline-start:6px;padding-inline-start:14px;display:flex;flex-direction:column;gap:10px}
+.tl div{position:relative;font-size:14px}.tl div::before{content:"";position:absolute;inset-inline-start:-20px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.tl .a::before{background:var(--ok)}
+.steps{display:flex;gap:4px;flex-wrap:wrap}
+.steps button{flex:1;min-width:84px;border:0;border-radius:8px;padding:8px 6px;font-size:13px;font-weight:700;background:var(--soft2)}
+.steps .on{background:var(--ink);color:var(--bg)}
+.sw{width:48px;height:28px;border-radius:99px;background:var(--soft2);border:0;position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;inset-inline-end:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0004;transition:.15s}
+.sw.on{background:var(--ok)}.sw.on::after{inset-inline-end:23px}
+.auto{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 2px;border-bottom:1px solid var(--line)}
+.sent b{font-weight:800}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;min-height:38px}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:300px;margin:auto}
+.pad button{min-height:64px;font-size:26px;font-weight:800;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.dots{display:flex;gap:14px;justify-content:center;margin:10px 0}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}.dots i.f{background:var(--ink)}
+.banner{border-radius:12px;padding:10px 14px;font-weight:700}
+.banner.g{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.banner.r{background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--red)}
+.banner.w{background:color-mix(in srgb,var(--warn) 14%,transparent);color:var(--warn)}
+/* dark operational screens */
+.dark{--bg:#0f1114;--ink:#eef0f3;--mut:#9aa1ad;--line:#262a31;--soft:#171a1f;--soft2:#20242b;--card:#171a1f;--pri:#eef0f3;--onpri:#0f1114;--red:#ff4d66;--ok:#3fd283;--warn:#f3a73d;color:var(--ink);background:var(--bg);color-scheme:dark}
+.tk{border-radius:12px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ok);padding:10px;display:flex;flex-direction:column;gap:6px;text-align:right;width:100%}
+.tk.late{border-top-color:var(--red)}.tk.mid{border-top-color:var(--warn)}.tk.done{opacity:.35}
+.tk h6{margin:0;font-size:16px;display:flex;justify-content:space-between}
+.tk ul{margin:0;padding:0 16px 0 0;font-size:15px}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.qr{width:170px;height:170px;margin:auto;display:block;background:#fff;padding:8px;border-radius:12px}
+section.scen{border-top:3px solid var(--ink);max-width:1480px;margin:auto}
+.scen h2{font-size:clamp(24px,3vw,34px);font-weight:900;margin:16px 0 4px;letter-spacing:-.02em}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0 28px;margin-top:12px}
+.sg div{display:grid;grid-template-columns:2.2em 1fr;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sg b{font-size:28px;font-weight:900;line-height:1;grid-row:span 2}
+.sg span{color:var(--mut);font-size:14px}
+.chips-nav{display:none}
+@media(max-width:1180px){.atlas{grid-template-columns:minmax(0,1fr)}nav.list{display:none}.chips-nav{display:flex;flex-direction:column;gap:6px}.notes{order:3}}
+.chips-nav .r{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;align-items:center}
+.chips-nav .r b{font-size:13px;white-space:nowrap;min-width:6.5em}
+.chips-nav .chip{white-space:nowrap;flex:none}
+.notes ul{list-style:none;padding:0}
+@media(max-width:600px){.scr{height:560px}.ph .scr{height:600px}.clk{font-size:44px}}
+</style>
+
+<div dir="rtl" lang="he">
+<header class="band">
+  <div class="hd">
+    <div>
+      <h1>Event Voca · כל המסכים</h1>
+      <p class="sub">כל מסך במתחם של 16 האולמות, לפי מי שמשתמש בו. בחרו מסך ולחצו בתוכו כמו במכשיר האמיתי. התוכן לדוגמה בלבד.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+  <div class="legend">
+    <span class="tag t-auto">● קורה לבד</span>
+    <span class="tag t-ai">● AI מציע, אתה מאשר</span>
+    <span class="tag t-open">● החלטה פתוחה</span>
+    <span>המספר הגדול = לחיצות שהעובד צריך</span>
+  </div>
+</header>
+
+<div class="band" style="padding-top:8px">
+  <div class="atlas">
+    <nav class="list" id="nav" aria-label="מסכים"></nav>
+    <div class="stage">
+      <div class="chips-nav" id="chips" style="width:100%"></div>
+      <div class="stage-h"><div><h2 id="sname"></h2><div class="who" id="swho"></div></div>
+        <div class="arrows"><button data-step="-1" aria-label="מסך קודם">→</button><button data-step="1" aria-label="מסך הבא">←</button></div></div>
+      <div id="device" style="width:100%;display:flex;justify-content:center"></div>
+    </div>
+    <aside class="notes" id="notes"></aside>
+  </div>
+</div>
+
+<div class="band">
+<section class="scen">
+  <h2>תרחישים שנעבור עליהם אחד אחד</h2>
+  <p class="mut" style="margin:0">אחרי שתאשר את מפת המסכים, נעבור כל תרחיש מתחילתו ועד סופו, לחיצה אחר לחיצה.</p>
+  <div class="sg" id="scen"></div>
+</section>
+</div>
+</div>
+
+<script>
+{
+const S={cur:'today',inbox:[
+ {k:'ai',t:'תשובת אורח בוואטסאפ',d:'משפחת אזולאי (חתונה לוי–כהן): "נגיע 3 ולא 2, אחד צמחוני". לעדכן ל-3 אורחים ולסמן מנה צמחונית?'},
+ {k:'ai',t:'ייבוא רשימת מוזמנים',d:'קובץ אקסל מהלקוחה: 342 שורות. זוהו 336 אורחים, 6 כפולים סומנו. לאשר את הרשימה?'},
+ {k:'req',t:'הנחה מעל המותר',d:'המוכרת רוני מבקשת הנחה 12% לבר מצווה אדרי (מעל 8% מותר לה).'},
+ {k:'ai',t:'אלרגיה בהערה',d:'בהערה של שולחן 7 כתוב "צליאקית, בלי פירורים". לסמן ללא גלוטן למטבח?'}],
+ autos:{},lead:0,pin:'',dev:0,role:'',host:{q:'',scan:null,walk:false,added:[]},kds:{},chk:{main5:'held',plates:0,out:{}},rsvp:{ans:null,n:2},quote:{pkg:1,g:320,x:{bar:true,sushi:false,light:false},st:0},clean:{},leads:null};
+const halls=[
+ ['חתונה · לוי–כהן',350,286,'עיקרית','',1],['בר מצווה · אדרי',220,198,'ראשונה','',2],['כנס · נוף הגליל',180,171,'קינוח','',3],['ברית · ביטון',90,64,'קבלת פנים','',4],
+ ['חתונה · פרץ–מזרחי',420,355,'מוחזקת · עיכוב','late',5],['בת מצווה · שלום',160,151,'עיקרית','',6],['',0,0,'','',7],['ערב חברה · אורבן',240,120,'קבלת פנים','',8],
+ ['חתונה · חדד–עמר',380,301,'ראשונה','print',9],['',0,0,'','',10],['יום הולדת 60 · גבאי',110,96,'עיקרית','',11],['אירוסין · סויסה',140,88,'קבלת פנים','',12],
+ ['',0,0,'','',13],['חתונה · אוחיון',300,22,'לפני פתיחה','',14],['בר מצווה · דהן',200,174,'קינוח','',15],['',0,0,'','',16]];
+const stages=['חדש','נוצר קשר','סיור נקבע','הצעה נשלחה','נחתם · מקדמה'];
+const leadsSeed=[
+ {n:'מורן ואלעד',e:'חתונה',d:'14.05.27',g:380,src:'פייסבוק',v:142000,st:0,nx:'מענה אוטומטי נשלח · להתקשר',ov:false,ph:'050-555-0142'},
+ {n:'משפחת כהן',e:'בר מצווה',d:'02.03.27',g:220,src:'טופס באתר',v:68000,st:0,nx:'להתקשר עד 12:00',ov:true,ph:'052-555-0198'},
+ {n:'חברת אלפא',e:'כנס',d:'20.01.27',g:150,src:'גוגל',v:39000,st:1,nx:'לשלוח מצגת',ov:false,ph:'03-555-0110'},
+ {n:'שירן ותומר',e:'חתונה',d:'09.09.27',g:450,src:'אינסטגרם',v:171000,st:2,nx:'סיור ביום ה׳ 18:00',ov:false,ph:'054-555-0177'},
+ {n:'משפחת לוי',e:'ברית',d:'28.12.26',g:80,src:'טלפון',v:16000,st:1,nx:'לחזור עם תאריך',ov:true,ph:'050-555-0123'},
+ {n:'נועה וגיא',e:'חתונה',d:'11.06.27',g:300,src:'המלצה',v:114000,st:3,nx:'ההצעה נצפתה 3 פעמים',ov:false,ph:'058-555-0166'},
+ {n:'משפחת דאהר',e:'בת מצווה',d:'17.04.27',g:180,src:'וואטסאפ',v:52000,st:3,nx:'תזכורת אוטומטית מחר',ov:false,ph:'052-555-0131'},
+ {n:'רותם ודניאל',e:'חתונה',d:'25.10.27',g:400,src:'פייסבוק',v:158000,st:4,nx:'מקדמה 20% שולמה ✓',ov:false,ph:'050-555-0189'}];
+S.leads=leadsSeed.map(x=>({...x}));
+const autos=[
+ ['מכירות','ליד חדש נכנס (פייסבוק, אתר, גוגל, וואטסאפ)','שולח הודעת פתיחה תוך דקה + משימה למוכר',1,'412 החודש'],
+ ['מכירות','ליד לא טופל 2 שעות','התראה למנהל המכירות',1,'9 החודש'],
+ ['מכירות','ההצעה נצפתה ולא נחתמה 3 ימים','תזכורת עדינה ללקוח',1,'31 החודש'],
+ ['מכירות','חוזה נחתם','חוסם את התאריך ביומן, שולח קישור למקדמה, פותח אירוע',1,'14 החודש'],
+ ['מכירות','אופציה על תאריך פגה','משחרר את התאריך ומודיע למוכר',1,'6 החודש'],
+ ['אורחים','30 יום לפני האירוע','שולח אישורי הגעה לכל המוזמנים',1,'2,840 הודעות'],
+ ['אורחים','לא ענו 7 ימים ו-3 ימים לפני','תזכורת וואטסאפ, ואם לא נמסר: SMS',1,'1,105 הודעות'],
+ ['אורחים','יומיים לפני האירוע','ספירה סופית למטבח, למשרד וללקוח',1,'18 אירועים'],
+ ['אורחים','יום אחרי האירוע','הודעת תודה + בקשת חוות דעת',0,'כבוי'],
+ ['יום האירוע','אורחים הגיעו לפי סף המחלקה','בון למטבח בכמות שהגיעה, ובון השלמה',1,'פעיל'],
+ ['יום האירוע','האירוע מאחר מעל 15 דקות','מסמן עיכוב ומחזיק שליחה למטבח',1,'פעיל'],
+ ['יום האירוע','לוח האירועים של מחר','יוצר משימות הכנה וניקיון לכל אולם',1,'פעיל'],
+ ['כסף','שבוע לפני האירוע ויש יתרה','שולח ללקוח קישור לתשלום היתרה',1,'11 החודש'],
+ ['כסף','תשלום במזומן מעל התקרה','התראה וחסימה עד אישור מנהל',1,'פעיל'],
+ ['כסף','סוף יום','דוח הכנסות והתאמת קופה לבעלים',1,'פעיל'],
+ ['תקלות','מדפסת לא עונה','מעביר לחלופית ומתריע',1,'פעיל'],
+ ['תקלות','מכשיר התנתק או סוללה מתחת 15%','התראה למנהל המשמרת',1,'פעיל']];
+autos.forEach((a,i)=>S.autos[i]=!!a[3]);
+const integ=[
+ ['וואטסאפ עסקי (API רשמי)','אישורי הגעה, תשובות אורחים, הודעות ללידים','מחובר','g','עלות לפי שיחה. אגיד לך מה לרכוש לפני'],
+ ['SMS','גיבוי כשוואטסאפ לא נמסר','מחובר','g','לפי הודעה'],
+ ['אימייל','הצעות מחיר, חוזים, קבלות','מחובר','g','חינם עד מכסה'],
+ ['טפסי לידים בפייסבוק ואינסטגרם','לידים נכנסים ישר לעמודת "חדש"','מחובר','g',''],
+ ['לידים מגוגל (טופס מודעה)','לידים נכנסים ישר לעמודת "חדש"','לא מחובר','',''],
+ ['טופס באתר שלך','קוד קצר להדבקה באתר, הליד נכנס לבד','מחובר','g',''],
+ ['מרכזייה / שיחות נכנסות','שיחה ממספר לא מוכר פותחת ליד','לא מחובר','','תלוי בספק הטלפוניה'],
+ ['יומן גוגל','אירועים, סיורים ומשמרות ביומן של המוכרים','מחובר','g',''],
+ ['תוכנת חשבוניות','קבלות וחשבוניות, מספר הקצאה','החלטה פתוחה','w','לבחור: מובנה במערכת או חיבור לתוכנה קיימת'],
+ ['ספק סליקה ומסופים','חיוב במסוף, קישורי תשלום למקדמות','החלטה פתוחה','w','ממתין לשם הספק'],
+ ['הנהלת חשבונות','ייצוא חודשי לרו"ח, מבנה אחיד','ייצוא קובץ','',''],
+ ['גוגל שיטס / אקסל','ייצוא כל טבלה בלחיצה','זמין','g',''],
+ ['API ו-Webhooks','חיבור כל מערכת אחרת','זמין','g','']];
+const fmt=n=>'₪'+Math.round(n).toLocaleString('he-IL');
+const pill=(t,c='')=>`<span class="pill ${c}">${t}</span>`;
+const kp=a=>`<div class="kp">${a.map(([l,v])=>`<div><b>${v}</b>${l}</div>`).join('')}</div>`;
+const meter=(p,c='')=>`<div class="meter ${c}"><i style="width:${Math.min(100,p)}%"></i></div>`;
+function qr(seed){let s=seed,c='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){s=s*16807%2147483647;const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);const on=f?((x%14<7&&y%14<7)&&(x%14==0||x%14==6||y%14==0||y%14==6||(x%14>1&&x%14<5&&y%14>1&&y%14<5))):s%2;if(on)c+=`<rect x="${x}" y="${y}" width="1" height="1"/>`}return `<svg class="qr" viewBox="0 0 21 21" fill="#111" aria-label="קוד QR לדוגמה">${c}</svg>`}
+
+const R={};
+R.pair=()=>`<div class="app" style="text-align:center;padding-top:30px"><h4>צימוד מכשיר</h4><p class="mut">סרקו את הקוד שהמנהל הציג, או הקלידו 6 ספרות</p>
+ <div style="width:220px;height:220px;margin:10px auto;border-radius:20px;border:3px dashed var(--line);display:grid;place-items:center" class="mut">מצלמה</div>
+ <div style="font-size:30px;font-weight:900;letter-spacing:.3em;direction:ltr">418 · 205</div>
+ <button class="btn big p" data-go="pin">צמד</button><p class="sm mut">אחרי הצימוד המכשיר נפתח ישר בעמדה שלו. אין תפריט ואין הגדרות.</p></div>`;
+R.pin=()=>{const n=S.pin.length;return `<div class="app" style="padding-top:24px;text-align:center"><div class="mut sm">עמדת מארחת · כניסה ראשית</div><h4>הקלידו קוד אישי</h4>
+ <div class="dots">${[0,1,2,3].map(i=>`<i class="${i<n?'f':''}"></i>`).join('')}</div>
+ ${n>=4?`<div class="banner g">שלום דנה · נכנסת כמארחת</div>`:''}
+ <div class="pad">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':`<button data-a="pin" data-v="${k}">${k}</button>`).join('')}</div>
+ <p class="sm mut">בלי לבחור שם. הקוד ייחודי במתחם. ננעל לבד אחרי 2 דקות ללא פעילות.</p></div>`};
+R.today=()=>{const live=halls.filter(h=>h[0]);const inv=live.reduce((a,h)=>a+h[1],0),arr=live.reduce((a,h)=>a+h[2],0);
+ return `<div class="app"><div class="ab"><h4>היום במתחם · יום שני 30.11</h4><span class="mut sm">מתעדכן חי</span></div>
+ ${kp([['אורחים הגיעו',arr.toLocaleString('he-IL')+' / '+inv.toLocaleString('he-IL')],['אירועים פעילים',live.length+' מתוך 16'],['ממתין לאישורך',S.inbox.length],['התראות','2'],['הכנסות היום',fmt(486300)]])}
+ <div class="g2" style="grid-template-columns:minmax(0,2.2fr) minmax(220px,1fr)">
+ <div class="halls">${halls.map(h=>h[0]?`<button class="hall ${h[4]?'al':''}" data-go="event"><div style="display:flex;justify-content:space-between"><b>אולם ${h[5]}</b>${h[4]=='late'?pill('עיכוב','r'):h[4]=='print'?pill('מדפסת','w'):''}</div><div class="sm">${h[0]}</div>${meter(h[2]/h[1]*100,'g')}<div class="sm mut">${h[2]}/${h[1]} הגיעו · ${h[3]}</div></button>`:`<div class="hall off"><b>אולם ${h[5]}</b><span class="sm">פנוי היום</span></div>`).join('')}</div>
+ <div class="box"><b>דורש תשומת לב</b><div class="rows sm">
+  <div class="rw"><span>אולם 5 מאחר 22 דק׳. השליחה למטבח מוחזקת לבד</span>${pill('אוטומטי','g')}</div>
+  <div class="rw"><span>מדפסת מטבח קר נפלה. עבר לחלופית</span>${pill('טופל','g')}</div>
+  <div class="rw"><span>עומס: עיקרית ב-1, 6, 11 תוך 10 דק׳</span>${pill('צ׳קר','w')}</div>
+  <div class="rw"><span>${S.inbox.length} פריטים ממתינים לאישורך</span><button class="btn" data-go="inbox">פתח</button></div></div></div></div></div>`};
+R.inbox=()=>`<div class="app"><div class="ab"><h4>ממתין לאישור</h4>${pill(S.inbox.length,'k')}</div>
+ ${S.inbox.length?S.inbox.map((x,i)=>`<div class="box" style="display:flex;flex-direction:column;gap:8px"><div>${x.k=='ai'?pill('הצעת AI','r'):pill('בקשת עובד')} <b>${x.t}</b></div><div class="sm">${x.d}</div>
+  <div style="display:flex;gap:6px"><button class="btn g" style="flex:1" data-a="ib" data-v="${i}">אשר</button><button class="btn" data-a="ib" data-v="${i}">תקן</button><button class="btn" data-a="ib" data-v="${i}">דחה</button></div></div>`).join(''):`<div class="banner g">הכל מאושר. אין מה לעשות כרגע.</div>`}
+ <p class="sm mut">אם לא תאשר, לא קורה כלום. אם ה-AI לא זמין, פשוט לא מגיעות הצעות.</p></div>`;
+R.ask=()=>`<div class="app"><div class="ab"><h4>שאל את המערכת</h4>${pill('קריאה בלבד')}</div>
+ <div class="box sm" style="align-self:flex-start;background:var(--soft)">כמה הגיעו לאולם 5, ומה עם המטבח שם?</div>
+ <div class="box sm">באולם 5 (חתונה פרץ–מזרחי) הגיעו <b>355 מתוך 420</b>. האירוע מאחר ב-22 דק׳, ולכן המנה העיקרית מוחזקת. המטבח החם מוכן ל-355 מנות.</div>
+ <div class="box sm" style="align-self:flex-start;background:var(--soft)">מה ההכנסות החודש לעומת נובמבר שעבר?</div>
+ <div class="box sm">נובמבר 2026: <b>₪4.82 מיליון</b>, עלייה של 11%. רוב העלייה מחתונות באולמות 5 ו-9.</div>
+ <div style="display:flex;gap:6px;margin-top:auto"><input class="in" id="askq" placeholder="שאלה בעברית…"><button class="btn p">שאל</button></div></div>`;
+R.leads=()=>{const L=S.leads;return `<div class="app"><div class="ab"><h4>לידים</h4><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="chip on">הכל</button><button class="chip">שלי</button><button class="chip">באיחור</button><button class="btn p">+ ליד</button></div></div>
+ ${kp([['לידים החודש','64'],['זמן תגובה ממוצע','4 דק׳'],['המרה לחוזה','22%'],['בצנרת',fmt(L.filter(l=>l.st<4).reduce((a,l)=>a+l.v,0))]])}
+ <div class="kan">${stages.map((s,si)=>{const c=L.map((l,i)=>[l,i]).filter(([l])=>l.st==si);return `<div class="col"><h5>${s}<span class="mut">${c.length}</span></h5>${c.map(([l,i])=>`<div class="lc"><button style="all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px" data-a="lead" data-v="${i}"><b>${l.n}</b><span>${l.e} · ${l.d} · ${l.g} אורחים</span><span>${pill(l.src)} ${fmt(l.v)}</span><span style="color:${l.ov?'var(--red)':'var(--mut)'}">${l.nx}</span></button>${si<4?`<button class="btn" style="min-height:34px;font-size:13px" data-a="adv" data-v="${i}">העבר ל"${stages[si+1]}" ←</button>`:''}</div>`).join('')}</div>`}).join('')}</div></div>`};
+R.lead=()=>{const l=S.leads[S.lead];return `<div class="app"><div class="ab"><div><h4>${l.n}</h4><span class="mut sm">${l.e} · ${l.d} · ${l.g} אורחים · <span dir="ltr">${l.ph}</span></span></div><div style="display:flex;gap:6px"><button class="btn">חייג</button><button class="btn">וואטסאפ</button><button class="btn p" data-go="quote">צור הצעה</button></div></div>
+ <div class="steps">${stages.map((s,i)=>`<button class="${i<=l.st?'on':''}" data-a="setst" data-v="${i}">${s}</button>`).join('')}</div>
+ <div class="g2"><div class="box"><b>היסטוריה</b><div class="tl" style="margin-top:10px">
+  <div class="a">ליד נכנס מ${l.src} <span class="mut sm">· היום 09:12</span></div>
+  <div class="a">הודעת פתיחה נשלחה בוואטסאפ עם קישור לסיור וירטואלי <span class="mut sm">· 09:13 · אוטומטי</span></div>
+  <div>שיחה עם רוני (מוכרת), 6 דק׳: מעדיפים אולם גדול, כשר למהדרין <span class="mut sm">· 09:40</span></div>
+  <div class="a">הלקוח פתח את הקישור לסיור 2 פעמים <span class="mut sm">· 10:05</span></div></div></div>
+ <div style="display:flex;flex-direction:column;gap:12px"><div class="box"><b>הצעד הבא</b><p class="sm" style="margin:6px 0">${l.nx}</p><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn p">קבע סיור</button><button class="btn">תזכורת לעוד יומיים</button></div></div>
+ <div class="box"><b>אולמות פנויים ב-${l.d}</b><div class="rows sm"><div class="rw"><span>אולם 5 · עד 450</span>${pill('פנוי','g')}</div><div class="rw"><span>אולם 9 · עד 400</span>${pill('אופציה של ליד אחר עד מחר','w')}</div><div class="rw"><span>אולם 14 · עד 320</span>${pill('תפוס','r')}</div></div></div>
+ <div class="box"><span class="tag t-ai">הצעת AI</span><p class="sm" style="margin:6px 0">טיוטת תשובה לשאלה שלהם בוואטסאפ על כשרות וחנייה. נשלח רק אם תאשר.</p><button class="btn">הצג טיוטה</button></div></div></div></div>`};
+R.calendar=()=>{const d0=new Date(2026,11,6);const days=[...Array(7)].map((_,i)=>new Date(d0.getTime()+i*864e5));const dn=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+ const cell=(h,i)=>{const s=(h*7+i*3)%11;return s<4?`<button class="bk">${['חתונה','בר מצווה','כנס','חתונה'][s]}</button>`:s<6?`<button class="hd">אופציה</button>`:`<button data-go="quote">פנוי</button>`};
+ return `<div class="app"><div class="ab"><h4>יומן אולמות · 6–12 בדצמבר</h4><div style="display:flex;gap:6px"><button class="btn">→</button><button class="btn">היום</button><button class="btn">←</button></div></div>
+ <div class="sm mut">שחור = סגור בחוזה · מפוספס = אופציה זמנית (פגה לבד) · לחיצה על "פנוי" פותחת הצעת מחיר לתאריך ולאולם</div>
+ <div class="scroll"><table class="t cal"><thead><tr><th>אולם</th>${days.map(d=>`<th>${dn[d.getDay()]} ${d.getDate()}.12</th>`).join('')}</tr></thead><tbody>${[...Array(16)].map((_,h)=>`<tr><td><b>${h+1}</b></td>${days.map((d,i)=>`<td>${cell(h,i)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`};
+R.quote=()=>{const q=S.quote;const pk=[['כסף',265],['זהב',320],['פלטינום',395]];const ex=[['bar','בר אלכוהול פתוח',38],['sushi','עמדת סושי',24],['light','עיצוב ותאורה מורחב',9]];
+ const per=pk[q.pkg][1]+ex.filter(e=>q.x[e[0]]).reduce((a,e)=>a+e[2],0);const net=per*q.g,vat=net*.18,tot=net+vat;const st=['טיוטה','נשלח ללקוח','נצפה','נחתם','מקדמה שולמה'];
+ return `<div class="app"><div class="ab"><h4>הצעת מחיר · מורן ואלעד · אולם 5 · 14.05.27</h4>${pill(st[q.st],q.st>=3?'g':'')}</div>
+ <div class="g2"><div class="box" style="display:flex;flex-direction:column;gap:10px"><b>חבילה</b><div style="display:flex;gap:6px">${pk.map((p,i)=>`<button class="chip ${q.pkg==i?'on':''}" data-a="pkg" data-v="${i}">${p[0]} · ₪${p[1]} לאורח</button>`).join('')}</div>
+  <label class="sm" for="qg">מספר אורחים</label><input class="in" id="qg" type="number" value="${q.g}" data-a="qg">
+  <b>תוספות</b>${ex.map(e=>`<label class="rw sm"><span><input type="checkbox" data-a="qx" data-v="${e[0]}" ${q.x[e[0]]?'checked':''}> ${e[1]}</span><span>₪${e[2]} לאורח</span></label>`).join('')}</div>
+ <div class="box"><div class="rows"><div class="rw"><span>${q.g} אורחים × ₪${per}</span><b>${fmt(net)}</b></div><div class="rw"><span>מע״מ 18%</span><span>${fmt(vat)}</span></div><div class="rw"><span>סה״כ</span><b style="font-size:26px">${fmt(tot)}</b></div><div class="rw"><span>מקדמה 20% בחתימה</span><b>${fmt(tot*.2)}</b></div></div>
+  <div class="steps" style="margin:10px 0">${st.map((s,i)=>`<button class="${i<=q.st?'on':''}">${s}</button>`).join('')}</div>
+  <button class="btn big p" data-a="qsend">${q.st==0?'שלח ללקוח: הצעה + חוזה + קישור למקדמה':q.st<4?'הדגם: הלקוח מתקדם צעד':'נסגר ✓ האירוע נפתח לבד'}</button>
+  <p class="sm mut">הלקוח מקבל קישור אחד: רואה את ההצעה, חותם בטלפון ומשלם מקדמה. מינימום הנחה אוטומטית לפי הרשאת המוכר.</p></div></div></div>`};
+R.portal=()=>`<div class="app"><div class="mut sm">אזור הלקוח · מורן ואלעד</div><h4>החתונה שלכם · 14.05.27</h4><div class="sm mut">אולם 5 · 380 אורחים · עוד 165 ימים</div>
+ <div class="rows">${[['החוזה','נחתם ✓','g'],['מקדמה','שולמה ✓','g'],['רשימת מוזמנים','העלו קובץ או הוסיפו','w'],['אישורי הגעה','212 מגיעים · 38 לא ענו',''],['בחירת תפריט','טעימה ב-12.03','w'],['תשלום יתרה','שבוע לפני האירוע','']].map(r=>`<div class="rw"><span>${r[0]}</span>${pill(r[1],r[2])}</div>`).join('')}</div>
+ <button class="btn big p">העלאת רשימת מוזמנים</button><button class="btn big">שליחת הודעה לרכזת האירוע</button>
+ <p class="sm mut">בלי סיסמה: הלקוח נכנס מקישור אישי ואימות קוד ב-SMS.</p></div>`;
+R.event=()=>`<div class="app"><div class="ab"><div><h4>חתונה · לוי–כהן</h4><span class="sm mut">אולם 1 · היום 19:30 · רכזת: שני · לקוח: משפחת לוי</span></div><div style="display:flex;gap:6px;flex-wrap:wrap">${['סקירה','תפריט','מוזמנים','הושבה','תשלומים','משימות'].map((t,i)=>`<button class="chip ${i?'':'on'}" ${i==2?'data-go="guests"':''}>${t}</button>`).join('')}</div></div>
+ ${kp([['מאשרים','341'],['הגיעו עכשיו','286'],['יתרה לתשלום',fmt(38400)],['משימות הכנה','14/14']])}
+ <div class="g2"><div class="box"><b>תפריט וכמויות למטבח</b><div class="scroll"><table class="t"><thead><tr><th>מנה</th><th>גודל</th><th>כמות</th><th>מצב</th></tr></thead><tbody>
+ ${[['ראשונה','סלמון צרוב','120 גר׳',341,'הוגשה'],['עיקרית','אנטריקוט','250 גר׳',318,'בהגשה 140/318'],['עיקרית','צמחוני: ניוקי','220 גר׳',23,'בהגשה'],['קינוח','פונדנט + סורבה','—',341,'מוחזק']].map(r=>`<tr><td>${r[0]} · ${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join('')}</tbody></table></div><p class="sm mut">הכמות מחושבת לבד מאישורי ההגעה. ללא גלוטן: 6 · טבעוני: 4</p></div>
+ <div class="box"><b>ציר זמן</b><div class="tl" style="margin-top:10px"><div class="a">18:30 קבלת פנים</div><div class="a">20:15 ראשונה שוחררה (צ׳קר)</div><div class="a">21:05 עיקרית שוחררה</div><div>22:10 קינוח (מתוכנן)</div><div>23:30 סגירה וניקיון</div></div></div></div></div>`;
+R.guests=()=>{const G=[['דנה ואבי כהן',4,'12','מגיע','וואטסאפ'],['משפחת אזולאי',3,'7','מגיע','וואטסאפ'],['יוסי ברק',2,'—','לא ענה','—'],['רינת לוי',1,'15','לא מגיע','קישור'],['משפחת חדד',5,'3','אולי','SMS'],['עומר שושן',2,'9','מגיע','ידני']];
+ return `<div class="app"><div class="ab"><h4>מוזמנים ואישורי הגעה · מורן ואלעד</h4><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn">ייבוא מקובץ <span class="tag t-ai">AI</span></button><button class="btn p">+ אורח</button></div></div>
+ ${kp([['הוזמנו','342 · 640 איש'],['מגיעים','212 · 401 איש'],['לא מגיעים','61'],['אולי','31'],['לא ענו','38']])}
+ <div class="banner w sm">תזכורת אוטומטית ל-38 שלא ענו תצא מחר ב-11:00 בוואטסאפ, ומי שלא נמסר לו יקבל SMS.</div>
+ <div class="scroll"><table class="t"><thead><tr><th>שם</th><th>איש</th><th>שולחן</th><th>סטטוס</th><th>ענה דרך</th></tr></thead><tbody>${G.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td><td>${pill(g[3],g[3]=='מגיע'?'g':g[3]=='לא ענה'?'w':g[3]=='לא מגיע'?'r':'')}</td><td>${g[4]}</td></tr>`).join('')}</tbody></table></div></div>`};
+R.rsvp=()=>{const r=S.rsvp;return `<div class="app" style="text-align:center">
+ <div style="border:1px solid var(--line);border-radius:18px;padding:18px 12px;background:var(--soft)"><div class="sm mut">אתם מוזמנים לחתונה של</div><div style="font-size:30px;font-weight:900;line-height:1.1;margin:6px 0">מורן ואלעד</div><div>יום שישי 14.05.27 · 19:30</div><div class="sm mut">מתחם האירועים · אולם 5, קומה 1 · חנייה בכניסה הצפונית</div></div>
+ ${r.ans==null?`<b>תגיעו?</b><div style="display:flex;gap:8px"><button class="btn big g" data-a="rs" data-v="y">מגיעים</button><button class="btn big" data-a="rs" data-v="n">לא נוכל</button></div><button class="btn" data-a="rs" data-v="m">עוד לא יודעים</button>`:
+ r.ans=='y'?`<b>כמה תהיו?</b><div style="display:flex;gap:10px;justify-content:center;align-items:center"><button class="btn" data-a="rn" data-v="-1">−</button><span style="font-size:34px;font-weight:900;min-width:2ch">${r.n}</span><button class="btn" data-a="rn" data-v="1">+</button></div>
+  <input class="in" id="rnote" placeholder="אלרגיה או מנה מיוחדת (לא חובה)">
+  <div class="banner g">תודה! נתראה בחתונה. זה הקוד שלכם לכניסה:</div>${qr(7)}<div class="sm mut">בכל כניסה במתחם הסריקה מפנה אתכם לאולם 5</div><div style="display:flex;gap:6px"><button class="btn" style="flex:1">הוסף ליומן</button><button class="btn" style="flex:1">ניווט</button></div>`:
+ `<div class="banner ${r.ans=='n'?'r':'w'}">${r.ans=='n'?'תודה שעדכנתם. נשמח לראותכם באירוע הבא.':'נזכיר לכם עוד שבוע.'}</div><button class="btn" data-a="rs" data-v="">שינוי תשובה</button>`}</div>`};
+R.autos=()=>{let g='';return `<div class="app"><div class="ab"><h4>אוטומציות</h4><button class="btn p">+ כלל חדש</button></div>
+ <div class="box sent sm">כלל חדש נבנה כמו משפט: <b>כאשר</b> <select class="in" style="width:auto;display:inline-block;min-height:36px"><option>ליד חדש נכנס</option><option>אורח אישר הגעה</option><option>חוזה נחתם</option></select> <b>ואם</b> <select class="in" style="width:auto;display:inline-block;min-height:36px"><option>סוג אירוע = חתונה</option></select> <b>אז</b> <select class="in" style="width:auto;display:inline-block;min-height:36px"><option>שלח וואטסאפ מתבנית</option><option>צור משימה</option><option>שלח לאישורי</option></select></div>
+ <div class="rows">${autos.map((a,i)=>{const h=a[0]!=g?`<div style="font-weight:800;margin-top:10px">${a[0]}</div>`:'';g=a[0];return h+`<div class="auto"><div><div><b>כאשר</b> ${a[1]}</div><div class="sm"><b>אז</b> ${a[2]}</div><div class="sm mut">${S.autos[i]?a[4]:'כבוי'}</div></div><button class="sw ${S.autos[i]?'on':''}" data-a="sw" data-v="${i}" aria-label="הפעלה"></button></div>`}).join('')}</div>
+ <p class="sm mut">כל האוטומציות כאן קבועות וצפויות, בלי AI. מה שעולה כסף (הודעות) מוצג עם עלות משוערת לפני שמפעילים.</p></div>`};
+R.integ=()=>`<div class="app"><div class="ab"><h4>אינטגרציות</h4><span class="sm mut">חיבור פעם אחת, ומשם הכל זורם לבד</span></div>
+ <div class="g2" style="grid-template-columns:repeat(auto-fill,minmax(230px,1fr))">${integ.map(x=>`<div class="box" style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;gap:6px"><b>${x[0]}</b>${pill(x[2],x[3])}</div><div class="sm">${x[1]}</div>${x[4]?`<div class="sm mut">${x[4]}</div>`:''}<button class="btn" style="margin-top:auto">${x[2]=='לא מחובר'?'חבר':'הגדרות'}</button></div>`).join('')}</div></div>`;
+R.hostess=()=>{const h=S.host;const all=[['דנה ואבי כהן',4,5,'חתונה פרץ–מזרחי',0],['משפחת אזולאי',3,1,'חתונה לוי–כהן',1],['יוסי כהן',2,9,'חתונה חדד–עמר',0],['רחל כהן',1,5,'חתונה פרץ–מזרחי',0],['אבי מזרחי',5,5,'חתונה פרץ–מזרחי',0],...h.added];
+ const q=h.q.trim();const res=q?all.filter(g=>g[0].includes(q)):all.slice(0,5);
+ return `<div class="app"><div class="ab"><h4>קבלת אורחים · כניסה ראשית</h4><div style="display:flex;gap:6px"><button class="chip on">כל המתחם</button><button class="chip">רק אולם 5</button></div></div>
+ <div style="display:flex;gap:8px"><input class="in" id="hq" value="${h.q}" placeholder="חיפוש שם או טלפון בכל אירועי היום" data-a="hq"><button class="btn p" data-a="scan">סריקה</button></div>
+ ${h.scan==1?`<div class="banner g" style="font-size:20px">✓ דנה ואבי כהן · 4 איש · <b>אולם 5</b> · שולחן 12</div>`:h.scan==2?`<div class="banner r" style="font-size:20px">יוסי כהן מוזמן ל<b>אולם 9</b> (חתונה חדד–עמר). הפנו אותו לשם · נרשם כהגיע</div>`:h.scan==3?`<div class="banner w">כבר נכנס לפני 12 דק׳ מעמדת אולם 1. לא נספר פעמיים.</div>`:''}
+ <div class="rows">${res.map(g=>`<div class="rw"><div><b>${g[0]}</b> <span class="sm mut">· ${g[1]} איש · ${g[3]}</span></div><div style="display:flex;gap:6px;align-items:center">${pill('אולם '+g[2],'k')}${g[4]?pill('נכנסו','g'):`<button class="btn g">הכנס</button>`}</div></div>`).join('')||'<div class="mut">לא נמצא ברשימה</div>'}</div>
+ ${h.walk?`<div class="box" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><b style="width:100%">אורח שלא ברשימה</b><input class="in" id="wn" placeholder="שם" style="flex:2"><input class="in" id="wc" type="number" value="2" style="flex:1"><select class="in" id="we" style="flex:2"><option>אולם 5 · פרץ–מזרחי</option><option>אולם 1 · לוי–כהן</option><option>אולם 9 · חדד–עמר</option></select><button class="btn g" data-a="walkadd">הוסף והכנס</button></div>`:`<button class="btn" data-a="walk">+ לא ברשימה</button>`}
+ <div class="sm mut">היום עד עכשיו: אולם 1 · 286/350 · אולם 5 · 355/420 · אולם 9 · 301/380</div></div>`};
+R.waiter=()=>`<div class="app"><div class="banner g sm">אולם 5 · שולחן 12 · עיקרית מוכנה לאיסוף</div><div class="ab"><h4>שולחן 12</h4><span class="sm mut">אולם 5 · 10 איש · 8 הגיעו</span></div>
+ <div class="rows">${[['בקבוק יין אדום',1],['קולה זירו',3],['מנה צמחונית במקום עיקרית',1]].map(r=>`<div class="rw"><span>${r[0]}</span><b>×${r[1]}</b></div>`).join('')}</div>
+ <div class="sm mut">תפריט הבר של האירוע</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${['יין לבן','יין אדום','בירה','מים מוגזים','קולה','קפה'].map(x=>`<button class="btn">${x}</button>`).join('')}</div>
+ <button class="btn big p">שלח לבר ולמטבח</button><p class="sm mut">עובד גם בלי רשת: נשמר ונשלח כשחוזרת.</p></div>`;
+R.kitchen=()=>{const T=[['k1','אולם 5 · שולחן 14','בון חלקי · 6 מתוך 10 הגיעו',['6 × סלט פתיחה','1 × ללא גלוטן ⚠'],'mid','4:10'],['k2','אולם 1 · עיקרית','שוחרר ע״י הצ׳קר',['318 × אנטריקוט 250 גר׳','23 × ניוקי'],'','1:30'],['k3','אולם 5 · שולחן 14','בון השלמה · כולם הגיעו',['4 × סלט פתיחה'],'','0:20'],['k4','אולם 11 · עיקרית','שוחרר',['96 × דג ים בתנור'],'late','12:40'],['k5','אולם 2 · שולחן 3','בון חלקי · 7 מתוך 12',['7 × קרפצ׳יו'],'','2:05']];
+ return `<div class="app"><div class="ab"><h4>מטבח חם</h4><span class="sm mut">לחיצה על כרטיס = מוכן · 5 שניות לביטול</span></div>
+ <div class="banner w sm">עומס: עיקרית באולמות 1, 6, 11 תוך 10 דק׳. סדר מוצע: 1 ← 11 ← 6</div>
+ <div class="kgrid">${T.map(t=>`<button class="tk ${t[4]} ${S.kds[t[0]]?'done':''}" data-a="kd" data-v="${t[0]}"><h6><span>${t[1]}</span><span>${t[5]}</span></h6><span class="sm mut">${t[2]}</span><ul>${t[3].map(x=>`<li>${x}</li>`).join('')}</ul>${S.kds[t[0]]?`<span class="pill g">מוכן · לחצו שוב לביטול</span>`:''}</button>`).join('')}</div></div>`};
+R.checker=()=>{const c=S.chk;const rows=[[1,'לוי–כהן',['ראשונה','הסתיימה'],['עיקרית','בהגשה 140/318'],['קינוח','מוחזקת']],[5,'פרץ–מזרחי',['ראשונה','הסתיימה'],['עיקרית',c.main5=='held'?'מוחזקת · עיכוב':'בהגשה '+c.plates+'/355'],['קינוח','מוחזקת']],[9,'חדד–עמר',['ראשונה','בהגשה 210/301'],['עיקרית','מוחזקת'],['קינוח','מוחזקת']]];
+ return `<div class="app"><div class="ab"><h4>צ׳קר · פס הוצאה</h4><span class="sm mut">כל לחיצה מקבלת מפתח ייחודי, אין שחרור כפול</span></div>
+ <div class="kgrid" style="grid-template-columns:repeat(auto-fill,minmax(270px,1fr))">${rows.map(r=>`<div class="tk" style="border-top-color:var(--ink)"><h6><span>אולם ${r[0]} · ${r[1]}</span></h6>${r.slice(2).map(x=>`<div class="rw sm"><span>${x[0]}</span><span>${x[1]}</span></div>`).join('')}
+ ${r[0]==5?(c.main5=='held'?`<button class="btn big g" data-a="rel">שחרר עיקרית – אולם 5</button>`:`<button class="btn big p" data-a="pl">+10 צלחות</button>`):''}</div>`).join('')}</div>
+ <b>הזמנות מוכנות (בר ו-VIP)</b><div class="kgrid">${[['o1','אולם 2 · שולחן VIP 1','חם ✓ קר ✓ בר ✓'],['o2','אולם 6 · שולחן 4','חם ✓ קר ✓']].map(o=>`<div class="tk ${c.out[o[0]]?'done':''}"><h6>${o[1]}</h6><span class="sm">${o[2]}</span><button class="btn g" data-a="out" data-v="${o[0]}">${c.out[o[0]]?'יצא · המלצר קיבל קריאה':'הוצא'}</button><button class="btn" style="min-height:34px">החזר לתחנה</button></div>`).join('')}</div></div>`};
+R.bar=()=>`<div class="app"><div class="ab"><h4>בר · אולמות 1–8</h4><span class="sm mut">לחיצה = מוכן</span></div>
+ <div class="kgrid">${[['אולם 5 · שולחן 12','בקבוק יין אדום, 3 × קולה זירו','0:40'],['אולם 2 · VIP 1','2 × ויסקי 12, סודה','1:55'],['אולם 1 · שולחן 4','קנקן לימונדה','3:10']].map(t=>`<div class="tk"><h6><span>${t[0]}</span><span>${t[2]}</span></h6><span>${t[1]}</span></div>`).join('')}</div>
+ <div class="box"><b>מלאי בר לאירועים הערב</b><div class="rows sm"><div class="rw"><span>יין אדום · אולם 1</span><span>42 בקבוקים נפתחו מתוך 60</span></div><div class="rw"><span>בירה · אולם 8</span><span>נשארו 2 חביות</span></div></div></div></div>`;
+R.pos=()=>`<div class="app"><div class="ab"><h4>קופה · חשבון אירוע</h4><span class="sm mut">חתונה לוי–כהן · אולם 1</span></div>
+ <div class="g2"><div class="box rows sm">${[['חבילת זהב 341 × ₪320',109120],['בר פתוח 341 × ₪38',12958],['תוספת 6 אורחים בערב',2232],['מע״מ 18%',22094]].map(r=>`<div class="rw"><span>${r[0]}</span><span>${fmt(r[1])}</span></div>`).join('')}<div class="rw"><span>שולם (מקדמה + 2 תשלומים)</span><span>− ${fmt(108004)}</span></div><div class="rw"><b>יתרה</b><b style="font-size:28px">${fmt(38400)}</b></div></div>
+ <div style="display:flex;flex-direction:column;gap:10px"><button class="btn big p">חייב ${fmt(38400)} במסוף</button><button class="btn">מזומן / תשלום חלקי</button>
+ <div class="box" style="background:var(--soft)"><div class="sm mut">מסך הלקוח מולו</div><div style="font-size:30px;font-weight:900">${fmt(38400)}</div><div class="sm">הצמידו כרטיס או טלפון למסוף</div></div></div></div></div>`;
+R.cleaning=()=>{const T=[['c1','אולם 3','פינוי שולחנות אחרי הכנס','22:30'],['c2','אולם 3','הכנה לבוקר: 18 שולחנות עגולים','23:15'],['c3','אולם 15','ניקוי רחבה','23:40'],['c4','אולם 7','הכנה לחתונה מחר: 40 שולחנות, מפות לבנות','07:00']];
+ return `<div class="app"><div class="ab"><h4>משימות הערב</h4><span class="sm mut">נוצרו לבד מלוח האירועים</span></div>
+ <div class="rows">${T.map(t=>`<button class="rw" style="background:none;border-left:0;border-right:0;border-top:0;text-align:right;width:100%" data-a="cl" data-v="${t[0]}"><div><b style="${S.clean[t[0]]?'text-decoration:line-through;opacity:.5':''}">${t[2]}</b><div class="sm mut">${t[1]} · עד ${t[3]}</div></div>${S.clean[t[0]]?pill('בוצע','g'):pill('לסמן')}</button>`).join('')}</div></div>`};
+R.devices=()=>{const D=[['קופה ראשית','קופה','מקוון','92%'],['KDS מטבח חם','מטבח','מקוון','חשמל'],['צ׳קר פס הוצאה','צ׳קר','מקוון','חשמל'],['טאבלט כניסה ראשית','מארחת','מקוון','64%'],['מלצר 07','מלצר','לא מקוון 4 דק׳','12%'],['גשר מקומי 1','גשר','מקוון','חשמל']];
+ const roles=['קופה','מלצר','מטבח','צ׳קר','בר','מארחת','ניקיון','תצוגת לקוח'];
+ return `<div class="app"><div class="ab"><h4>מכשירים</h4><button class="btn p" data-a="dv" data-v="1">+ הוסף מכשיר</button></div>
+ ${S.dev?`<div class="box" style="display:flex;flex-direction:column;gap:10px">${S.dev==1?`<b>1/3 · מה התפקיד?</b><div style="display:flex;flex-wrap:wrap;gap:6px">${roles.map(r=>`<button class="chip" data-a="dvr" data-v="${r}">${r}</button>`).join('')}</div>`:S.dev==2?`<b>2/3 · שאר השדות מולאו לבד</b><div class="sm">${S.role} · מתחם ראשי · מדפסת ומסוף לפי ברירת המחדל של התפקיד · מצב ייעודי</div><button class="btn p" data-a="dv" data-v="3">הצג QR</button>`:`<b>3/3 · סרקו מהמכשיר החדש</b>${qr(31)}<div style="text-align:center;font-size:24px;font-weight:900;direction:ltr">418 · 205</div><div class="sm mut" style="text-align:center">בתוקף 9:42 דק׳</div><button class="btn" data-a="dv" data-v="0">סגור</button>`}</div>`:''}
+ <div class="scroll"><table class="t"><thead><tr><th>שם</th><th>תפקיד</th><th>מצב</th><th>סוללה</th><th></th></tr></thead><tbody>${D.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${pill(d[2],d[2]=='מקוון'?'g':'r')}</td><td>${d[3]}</td><td><button class="btn" style="min-height:32px">⋯</button></td></tr>`).join('')}</tbody></table></div></div>`};
+R.staff=()=>`<div class="app"><div class="ab"><h4>עובדים והרשאות</h4><button class="btn p">+ עובד</button></div>
+ <div class="scroll"><table class="t"><thead><tr><th>שם</th><th>תפקיד</th><th>הנחה עד</th><th>מאשר הצעות AI</th><th>קוד</th></tr></thead><tbody>${[['הראל','בעלים','ללא הגבלה','✓'],['שני','רכזת אירועים','5%','✓'],['רוני','מוכרת','8%',''],['דנה','מארחת','—',''],['משה','שף','—',''],['אלי','צ׳קר','—','']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]?pill('כן','g'):'—'}</td><td><button class="btn" style="min-height:32px">איפוס</button></td></tr>`).join('')}</tbody></table></div>
+ <p class="sm mut">ההרשאות לפי תפקיד, עם חריגים לאדם. מוכר שמבקש הנחה מעל המותר שולח בקשה לאישור, לא נחסם.</p></div>`;
+R.autofire=()=>`<div class="app"><div class="ab"><h4>שליחה למטבח לפי הגעה</h4>${pill('קבוע, בלי AI','g')}</div>
+ <div class="rows">${[['מטבח קר (פתיחה)',60],['מטבח חם (עיקרית לשולחן)',70],['קינוחים',100],['בר',0]].map(d=>`<div class="auto"><div style="flex:1"><b>${d[0]}</b><div class="sm mut">${d[1]?'בון ראשון כשמגיעים '+d[1]+'% מהשולחן, ובון השלמה כשכולם הגיעו':'לא נשלח לפי הגעה, רק לפי הזמנה'}</div>${meter(d[1])}</div><b style="font-size:24px;min-width:3ch">${d[1]}%</b></div>`).join('')}</div>
+ <div class="box sm">דוגמה: שולחן של 10 במטבח קר → בון של 6 מנות כשמגיע ה-6, ובון של 4 כשמגיע ה-10. <b>עיכוב:</b> אירוע שמאחר יותר מ-15 דק׳ מחזיק שליחה לבד, והצ׳קר יכול לסמן עיכוב ידני.</div></div>`;
+R.printing=()=>`<div class="app"><div class="ab"><h4>הדפסות</h4><button class="btn p">+ כלל</button></div>
+ <div class="scroll"><table class="t"><thead><tr><th>מה</th><th>לאן</th><th>חלופית</th><th>מתי</th></tr></thead><tbody>${[['בון מטבח · חם','מדפסת חם','מדפסת קר','אוטומטי'],['בון מטבח · קר','מדפסת קר','מדפסת חם','אוטומטי'],['צ׳יט הוצאה','מדפסת צ׳קר','—','אוטומטי'],['קבלה','קופה ראשית','קופה 2','אוטומטי'],['רשימת אורחים','משרד A4','—','ידני']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</tbody></table></div>
+ <div class="rows sm">${[['מדפסת חם','תקין','g'],['מדפסת קר','לא עונה · עבר לחלופית','r'],['מדפסת צ׳קר','תקין','g'],['קופה ראשית','נייר עומד להיגמר','w']].map(p=>`<div class="rw"><span>${p[0]}</span>${pill(p[1],p[2])}</div>`).join('')}</div></div>`;
+
+const SC=[
+ ['כניסה','pair','צימוד מכשיר','ph','כל מכשיר חדש','סריקה',[ 'המכשיר נפתח ישר בעמדה שלו'],[],[]],
+ ['כניסה','pin','כניסת עובד','tab','כל העובדים',4,['נעילה לבד אחרי חוסר פעילות'],[],[]],
+ ['בעלים ומנהל','today','היום במתחם','desk','בעלים, מנהל משמרת',0,['16 האולמות מתעדכנים חי','עיכוב ומדפסת שנפלה מטופלים לבד ומדווחים'],[],[]],
+ ['בעלים ומנהל','inbox','ממתין לאישור','ph','בעלים ומי שתבחר',1,['התראה לטלפון כשיש משהו חדש'],['תשובות אורחים, ייבוא רשימות, אלרגיות'],['מי עוד מאשר מלבדך?']],
+ ['בעלים ומנהל','ask','שאל את המערכת','ph','בעלים',0,[],['עונה בעברית על נתונים, לא משנה כלום'],['להכניס בשלב ראשון?']],
+ ['CRM ומכירות','leads','לידים','desk','מוכרים, מנהל מכירות',1,['ליד מכל מקור נכנס לבד לעמודת "חדש"','הודעת פתיחה תוך דקה','התראה אם לא טופל שעתיים'],[],[]],
+ ['CRM ומכירות','lead','כרטיס ליד','desk','מוכרים','1–2',['כל שיחה, הודעה וצפייה בהצעה נרשמות לבד','בדיקת זמינות אולמות לתאריך'],['טיוטת תשובה לוואטסאפ של הלקוח'],[]],
+ ['CRM ומכירות','calendar','יומן אולמות','desk','מוכרים, רכזות',1,['אופציה זמנית פגה ומשתחררת לבד','חתימה חוסמת את התאריך'],[],[]],
+ ['CRM ומכירות','quote','הצעת מחיר וחוזה','desk','מוכרים',3,['חישוב מחיר ומע״מ','קישור אחד ללקוח: הצעה, חתימה ומקדמה','אחרי מקדמה: נפתח אירוע לבד'],[],['ספק הסליקה לקישורי תשלום']],
+ ['CRM ומכירות','portal','אזור הלקוח','ph','הלקוח (בעל השמחה)',0,['תזכורות לתשלום יתרה ולהעלאת רשימה'],[],[]],
+ ['אירוע ואורחים','event','כרטיס אירוע','desk','רכזת אירועים',0,['כמויות למטבח מחושבות מאישורי ההגעה'],[],[]],
+ ['אירוע ואורחים','guests','מוזמנים ואישורי הגעה','desk','רכזת, הלקוח',0,['שליחת אישורים ותזכורות','גיבוי SMS כשוואטסאפ לא נמסר'],['ייבוא רשימה מקובץ מבולגן'],['וואטסאפ, SMS או שניהם?']],
+ ['אירוע ואורחים','rsvp','דף אישור הגעה','ph','האורח',2,['הרשימה, המארחת והמטבח מתעדכנים לבד','QR שמפנה לאולם הנכון'],[],[]],
+ ['אוטומציות ואינטגרציות','autos','אוטומציות','desk','בעלים, מנהל',1,['כל הכללים כאן רצים לבד'],[],['אילו להשאיר דלוקים בהתחלה?']],
+ ['אוטומציות ואינטגרציות','integ','אינטגרציות','desk','בעלים',0,['לידים, הודעות, יומן וקבלות זורמים לבד'],[],['תוכנת חשבוניות: מובנה או חיבור?','ספק סליקה']],
+ ['יום האירוע','hostess','קבלת אורחים','tab','מארחת','0–1',['חיפוש בכל אירועי המתחם','אולם לא נכון מוצג מיד','אין צ׳ק-אין כפול בין עמדות'],[],['אורח לא ברשימה: המארחת לבד או באישור?','כניסה משותפת או לכל אולם?']],
+ ['יום האירוע','waiter','מלצר','ph','מלצרים','פריטים + 1',['קריאת איסוף מהצ׳קר מגיעה לבד','עובד בלי רשת'],[],[]],
+ ['יום האירוע','kitchen','מסך מטבח','kds','תחנות מטבח',1,['בונים לפי הגעה, חלקי והשלמה','אזהרת עומס בין אולמות'],[],[]],
+ ['יום האירוע','checker','צ׳קר','kds','צ׳קר בפס ההוצאה',1,['קריאת איסוף למלצרים','עיכוב מחזיק שחרור'],[],[]],
+ ['יום האירוע','bar','בר','tab','ברמנים',1,['הזמנות מהמלצרים מגיעות לבד'],[],[]],
+ ['יום האירוע','pos','קופה ותצוגת לקוח','tab','קופאי',1,['הסכום עובר למסוף לבד','קבלה נשלחת ומודפסת לבד'],[],['ספק סליקה']],
+ ['יום האירוע','cleaning','ניקיון והכנה','ph','צוות ניקיון',1,['משימות נוצרות מלוח האירועים'],[],[]],
+ ['הגדרות','devices','מכשירים','desk','בעלים, מנהל',3,['התראה על ניתוק וסוללה חלשה'],[],[]],
+ ['הגדרות','staff','עובדים והרשאות','desk','בעלים',0,[],[],['מי מאשר הצעות AI?']],
+ ['הגדרות','autofire','שליחה לפי הגעה','desk','שף ראשי, מנהל',0,['הכל לפי הסף שהוגדר פעם אחת'],[],[]],
+ ['הגדרות','printing','הדפסות','desk','מנהל',0,['מעבר לחלופית כשמדפסת נופלת'],[],[]]];
+const scen=[['ליד מפייסבוק עד מקדמה','ליד נכנס, הודעת פתיחה, סיור, הצעה, חתימה ותשלום מהטלפון'],['פתיחת אירוע','תפריט, כמויות, רכזת, ספירה למטבח'],['מוזמנים ואישורי הגעה','ייבוא רשימה, שליחה, תזכורות, תשובות בוואטסאפ'],['ערב אירוע מקצה לקצה','הגעה, בון לפי הגעה, מטבח, צ׳קר, מלצר'],['16 אולמות במקביל','עומס במטבח, סדר שחרור, אולם שמאחר'],['כניסה למתחם','אולם לא נכון, אורח לא ברשימה, אורח שנכנס פעמיים'],['תשלום יתרה וסגירת חשבון','קישור תשלום, קופה, קבלה, התאמה'],['תקלות','אינטרנט נופל, מדפסת, מסוף שלא עונה, סוללה'],['הקמת המתחם','מכשירים, עובדים, תחנות, מדפסות, אוטומציות'],['סוף ערב ולמחרת','סיכום לבעלים, ניקיון, תודה לאורחים, ביקורת'],['יום של מוכר','לידים באיחור, אופציות שפגות, הנחה שדורשת אישור'],['יום של בעלים מהטלפון','מבט על המתחם, אישורים, שאלות']];
+const groups=[...new Set(SC.map(s=>s[0]))];
+const idx=id=>SC.findIndex(s=>s[1]==id);
+const $=id=>document.getElementById(id);
+$('figs').innerHTML=`<div><b>${SC.length}</b>מסכים</div><div><b>${groups.length}</b>אזורים</div><div><b>${autos.length}</b>אוטומציות</div><div><b>${integ.length}</b>אינטגרציות</div>`;
+$('scen').innerHTML=scen.map((s,i)=>`<div><b>${i+1}</b><strong>${s[0]}</strong><span>${s[1]}</span></div>`).join('');
+function nav(){$('nav').innerHTML=groups.map(g=>{const it=SC.filter(s=>s[0]==g);return `<div class="grp">${g}<span>${it.length}</span></div>`+it.map(s=>`<button class="it" data-go="${s[1]}" aria-current="${s[1]==S.cur}"><span>${s[2]}</span><small>${s[5]===0?'0':s[5]}</small></button>`).join('')}).join('');
+ $('chips').innerHTML=groups.map(g=>`<div class="r"><b>${g}</b>${SC.filter(s=>s[0]==g).map(s=>`<button class="chip ${s[1]==S.cur?'on':''}" data-go="${s[1]}">${s[2]}</button>`).join('')}</div>`).join('')}
+function render(){const s=SC[idx(S.cur)];if(!s)return;
+ $('sname').textContent=s[2];$('swho').textContent=s[0]+' · '+s[4];
+ const body=R[s[1]]();const dk=['kitchen','checker'].includes(s[1]);
+ $('device').innerHTML=s[3]=='desk'?`<div class="dev desk"><div class="bar"><i></i><i></i><i></i><span>app.eventvoca.co.il</span></div><div class="scr">${body}</div></div>`:
+  `<div class="dev ${s[3]}"><div class="scr ${dk?'dark':''}">${s[3]=='ph'?'<div class="sb"><span>19:42</span><span>●●● 5G</span></div>':''}${body}</div></div>`;
+ $('notes').innerHTML=`<div class="clk">${s[5]}<small>${typeof s[5]=='number'&&s[5]==0?'לחיצות · הכל קורה לבד':'לחיצות לעובד'}</small></div>
+ ${s[6].length?`<h3>קורה לבד</h3><ul>${s[6].map(x=>`<li><span class="tag t-auto">●</span> ${x}</li>`).join('')}</ul>`:''}
+ ${s[7].length?`<h3>AI מציע, אתה מאשר</h3><ul>${s[7].map(x=>`<li><span class="tag t-ai">●</span> ${x}</li>`).join('')}</ul>`:''}
+ ${s[8].length?`<h3>החלטה פתוחה</h3><ul>${s[8].map(x=>`<li><span class="tag t-open">●</span> ${x}</li>`).join('')}</ul>`:''}
+ <h3>מכשיר</h3><p style="margin:0" class="mut">${{desk:'מחשב או טאבלט, כל דפדפן',ph:'טלפון',tab:'טאבלט בעמדה ייעודית',kds:'מסך מטבח 22" עם מגע'}[s[3]]}</p>`;
+ nav();try{history.replaceState(null,'','#'+s[1])}catch(e){}}
+function go(id){if(idx(id)<0)return;S.cur=id;render();}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
+ const st=e.target.closest('[data-step]');if(st){const i=(idx(S.cur)+ +st.dataset.step+SC.length)%SC.length;go(SC[i][1]);return}
+ const a=e.target.closest('[data-a]');if(!a)return;const v=a.dataset.v;
+ switch(a.dataset.a){
+  case'pin':if(v=='⌫')S.pin=S.pin.slice(0,-1);else if(S.pin.length<4)S.pin+=v;else S.pin=v;break;
+  case'ib':S.inbox.splice(+v,1);break;
+  case'lead':S.lead=+v;S.cur='lead';break;
+  case'adv':S.leads[+v].st=Math.min(4,S.leads[+v].st+1);break;
+  case'setst':S.leads[S.lead].st=+v;break;
+  case'pkg':S.quote.pkg=+v;break;
+  case'qx':S.quote.x[v]=a.checked;break;
+  case'qsend':S.quote.st=S.quote.st<4?S.quote.st+1:0;break;
+  case'rs':S.rsvp.ans=v||null;break;
+  case'rn':S.rsvp.n=Math.max(1,Math.min(12,S.rsvp.n+ +v));break;
+  case'sw':S.autos[v]=!S.autos[v];break;
+  case'scan':S.host.scan=(S.host.scan||0)%3+1;break;
+  case'walk':S.host.walk=true;break;
+  case'walkadd':{const n=$('wn').value.trim()||'אורח ללא שם';const c=+$('wc').value||1;const ev=$('we').value;S.host.added.unshift([n+' (לא היה ברשימה)',c,+ev.match(/\d+/)[0],ev.split('· ')[1],1]);S.host.walk=false;S.host.q='';break}
+  case'kd':S.kds[v]=!S.kds[v];break;
+  case'rel':S.chk.main5='out';break;
+  case'pl':S.chk.plates=Math.min(355,S.chk.plates+10);break;
+  case'out':S.chk.out[v]=true;break;
+  case'cl':S.clean[v]=!S.clean[v];break;
+  case'dv':S.dev=+v;break;
+  case'dvr':S.role=v;S.dev=2;break;
+  default:return}
+ render()});
+document.addEventListener('input',e=>{const a=e.target.dataset.a;if(a=='qg'){S.quote.g=Math.max(0,+e.target.value||0);const p=e.target.selectionStart;render();const el=$('qg');el.focus();try{el.setSelectionRange(p,p)}catch(x){}}
+ if(a=='hq'){S.host.q=e.target.value;S.host.scan=null;render();const el=$('hq');el.focus();el.setSelectionRange(el.value.length,el.value.length)}});
+const h=(location.hash||'').slice(1);if(idx(h)>=0)S.cur=h;
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(idx(k)>=0&&k!=S.cur)go(k)});
+render();
+}
+</script>
