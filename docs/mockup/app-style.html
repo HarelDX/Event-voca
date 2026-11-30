@@ -101,12 +101,29 @@ h2 small{font:500 15px Rubik;color:var(--mut);letter-spacing:0}
 .cf{position:absolute;width:9px;height:13px;border-radius:3px;pointer-events:none;z-index:5;animation:cf 1s cubic-bezier(.2,.7,.4,1) forwards}
 @keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
 @media(prefers-reduced-motion:reduce){.cf{display:none}.tc,.hc,.hc .cv svg.big{transition:none}}
+.brand{display:inline-flex;align-items:center;gap:.4em;direction:ltr;color:var(--ink)}
+.brand .mk{width:1.55em;height:1.55em;border-radius:.48em;background:var(--pri);display:grid;place-items:center;box-shadow:0 .25em .5em -.25em var(--pri);flex:none}
+.brand .mk svg{width:1em;height:1em}
+.brand .wm{display:flex;flex-direction:column;line-height:.9;align-items:flex-start}
+.brand .wm small{font:700 .32em Rubik;letter-spacing:.72em;color:var(--mut);margin:0 0 .28em .1em}
+.brand .wm b{font:800 1em Rubik;letter-spacing:.01em;display:flex;align-items:center}
+.brand .o{width:.7em;height:.7em;border-radius:50%;border:.16em solid var(--pri);margin:0 .04em;position:relative;display:inline-block;box-sizing:border-box}
+.brand .o::after{content:"";position:absolute;width:.2em;height:.2em;border-radius:50%;background:#f6c544;top:-.22em;right:-.2em}
+.brand.inv{color:#fff}.brand.inv .wm small{color:#ffffffb0}.brand.inv .mk{background:#fff;box-shadow:none}.brand.inv .mk svg path{stroke:var(--pri)}.brand.inv .o{border-color:#fff}
+.logos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:22px}
+.logos>div{border-radius:22px;display:grid;place-items:center;min-height:150px;padding:20px}
+.logos .l1{background:#fff;overflow:hidden}.logos .l2{background:var(--pri)}.logos .l3{background:var(--ink)}
+.logos .l3 .brand{color:#fff}.logos .l3 .brand .wm small{color:#ffffff99}
+.app-icon{width:96px;height:96px;border-radius:26px;background:var(--pri);display:grid;place-items:center;box-shadow:0 14px 28px -14px var(--pri)}
+.app-icon svg{width:58px;height:58px}
+@media(max-width:700px){.logos{grid-template-columns:1fr 1fr}.logos .l1{grid-column:span 2}}
 </style>
 
 <div dir="rtl" lang="he">
 <header class="band" style="padding-bottom:0"><div class="wrap">
  <h1>בסגנון אפליקציות צרכניות</h1>
- <p class="lead">בהשראת אפליקציות כמו Wolt ו-Tabit, אבל עם זהות משלנו: לבן נקי, כחול אחד מזוהה, כותרות גדולות ומודגשות, וכרטיסי אולם עם "תמונת שער" מאוירת לכל אירוע, כמו כרטיס של מסעדה באפליקציה. לחצו "לעדכן" או "לאשר".</p>
+ <div class="logos" id="logos"></div>
+ <p class="lead" style="margin-top:20px">בהשראת אפליקציות כמו Wolt ו-Tabit, אבל עם זהות משלנו: לבן נקי, כחול אחד מזוהה, כותרות גדולות ומודגשות, וכרטיסי אולם עם "תמונת שער" מאוירת לכל אירוע, כמו כרטיס של מסעדה באפליקציה. לחצו "לעדכן" או "לאשר".</p>
 </div></header>
 <main class="band"><div class="wrap">
  <div class="boards">
@@ -138,15 +155,15 @@ const todos=[['msg','rose','משפחת אזולאי · חתונה לוי–כה�
 const tc=(t,i)=>S.done[i]?`<div class="tc ok"><div class="cv">${sv('check','mint')}</div><div class="tx">${t[6]}</div></div>`:`<div class="tc"><div class="cv" style="background:var(--${t[1]})">${sv(t[0],t[1])}</div><div class="tx"><div class="w">${t[2]}</div><p>${t[3]}</p><div class="bt"><span class="btn p" data-ok="${i}">${t[4]}</span><span class="btn" data-ok="${i}">${t[5]}</span></div></div></div>`;
 const chips=(n)=>[['wed','rose','חתונות'],['bar','lemon','בר/בת מצווה'],['conf','sky','כנסים'],['bday','peach','ימי הולדת'],['brit','mint','בריתות']].slice(0,n).map(c=>`<div class="chip"><span class="ci" style="background:var(--${c[1]})">${sv(c[0],c[1])}</span>${c[2]}</div>`).join('');
 const left=()=>S.done.filter(x=>!x).length;
-const logo=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.6-4.2 3.8 1.2 5.6L12 15.2 7 18l1.2-5.6L4 8.6 9.6 8z"/></svg>`;
-function desk(){return `<div class="d"><div class="tb"><div class="lg"><i>${logo}</i>Event Voca</div><div class="sr">${ln('search')}חיפוש אורח, אירוע או ליד</div><div class="loc">${ln('pin')}מתחם ראשי · היום</div><div class="av">ה<b>${left()+1}</b></div></div>
+const LOGO=(fs,inv)=>`<div class="brand ${inv?'inv':''}" style="font-size:${fs}px" aria-label="Event Voca"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.5l5 6L19 5.5" stroke="#fff" stroke-width="3.2"/><circle cx="19.5" cy="14.5" r="1.6" fill="#f6c544"/></svg></span><span class="wm"><small>EVENT</small><b>V<i class="o"></i>CA</b></span></div>`;
+function desk(){return `<div class="d"><div class="tb">${LOGO(26)}<div class="sr">${ln('search')}חיפוש אורח, אירוע או ליד</div><div class="loc">${ln('pin')}מתחם ראשי · היום</div><div class="av">ה<b>${left()+1}</b></div></div>
  <div class="body"><div class="chips"><div class="chip on"><span class="ci">${sv('cal','sky')}</span>כל האירועים · 12</div>${chips(5)}</div>
  <div class="sh"><h2>מחכה לך <small>${left()>1?left()+' החלטות קטנות':left()?'החלטה קטנה אחת':'הכל מטופל, תהנה מהערב'}</small></h2></div>
  <div class="rail">${todos.map(tc).join('')}<div class="auto"><b>3</b>טופלו לבד הערב<span>עיכוב באולם 5 הוחזק · מדפסת הוחלפה · תזכורת נשלחה</span></div></div>
  <div class="sh"><h2>האולמות הערב <small>2,026 אורחים · 12 אירועים · 4 אולמות נחים</small></h2><a>הצג את כל ה-16</a></div>
  <div class="grid">${H.slice(0,8).map(card).join('')}</div></div></div>`}
 function mob(){const i=S.done[0]?(S.done[1]?null:1):0;return `<div class="m"><div class="sb"><span>21:07</span><span>5G ▮▮▮</span></div><div class="in2">
- <div class="top"><div class="lg" style="font-size:19px"><i style="width:32px;height:32px">${logo}</i>Event Voca</div><div class="loc">${ln('pin')}מתחם ראשי</div></div>
+ <div class="top">${LOGO(21)}<div class="loc">${ln('pin')}מתחם ראשי</div></div>
  <div class="sr">${ln('search')}חיפוש אורח, אירוע או ליד</div>
  <div class="chips">${chips(3)}</div>
  <h2>מחכה לך</h2><div class="rail">${i==null?`<div class="auto"><b>✓</b>הכל מטופל, תהנה מהערב</div>`:tc(todos[i],i)}</div>
@@ -159,5 +176,7 @@ function confetti(host,x,y){const cols=['--roseI','--lemonM','--pri','--mintI','
 const ro=new ResizeObserver(fit);ro.observe($('fd'));ro.observe($('fm'));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ok]');if(!b)return;const art=b.closest('.art');const sc=art.getBoundingClientRect().width/art.firstElementChild.offsetWidth;const r=b.getBoundingClientRect(),h=art.getBoundingClientRect();const x=(r.left+r.width/2-h.left)/sc,y=(r.top+r.height/2-h.top)/sc;S.done[+b.dataset.ok]=true;draw();if(b.classList.contains('p'))confetti(art.firstElementChild,x,y)});
 draw();
+const mk='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.5l5 6L19 5.5" stroke="#fff" stroke-width="3.2"/><circle cx="19.5" cy="14.5" r="1.6" fill="#f6c544"/></svg>';
+$('logos').innerHTML=`<div class="l1">${LOGO(64)}</div><div class="l2">${LOGO(34,1)}</div><div class="l3"><div class="app-icon">${mk}</div></div>`;
 }
 </script>
