@@ -242,6 +242,12 @@ section.scen{max-width:1480px;margin:auto}
 .agr:hover{background:var(--surf)}
 .agt{width:52px;font-weight:700;color:var(--mut);font-size:13px;text-align:center}
 .agi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}
+.ln6{position:absolute;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 1px;overflow:hidden;font-size:10.5px;color:var(--ink);box-shadow:0 6px 12px -10px #0006;z-index:1;transition:transform .12s}
+.ln6:hover{transform:scale(1.06);z-index:3}
+.ln6 i{font-style:normal;color:#fff;font:700 11px/18px Rubik;min-width:18px;height:18px;border-radius:9px;text-align:center}
+.ln6 span{font-size:11px;text-align:center;line-height:1.2}
+.peak{position:absolute;left:0;right:0;background:repeating-linear-gradient(-45deg,#ffe2a8 0 6px,#fff3d6 6px 12px);border-top:2px solid var(--warn);border-bottom:2px solid var(--warn);z-index:0}
+.peak span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--warn);color:#fff;font:700 11px Rubik;border-radius:99px;padding:2px 8px;white-space:nowrap}
 </style>
 
 <div dir="rtl" lang="he">
@@ -304,7 +310,7 @@ const S={cur:'today',inbox:[
  {i:'ppl',c:'sky',k:'ai',t:'ייבוא רשימת מוזמנים',d:'342 שורות מאקסל. 336 אורחים, 6 כפולים סומנו.'},
  {i:'tag',c:'lemon',k:'req',t:'הנחה מעל המותר',d:'רוני מבקשת 12% לבר מצווה אדרי (מותר לה עד 8%).'},
  {i:'conf',c:'lilac',k:'ai',t:'אלרגיה בהערה',d:'שולחן 7: "צליאקית, בלי פירורים". לסמן ללא גלוטן?'}],
- done:[false,false],autos:{},lead:0,pin:'',dev:0,role:'',host:{q:'',scan:null,walk:false,added:[]},kds:{},chk:{main5:'held',plates:0,out:{},single:{}},rsvp:{ans:null,n:2},quote:{pkg:1,g:320,x:{bar:true,sushi:false,light:false},st:0},clean:{},calDay:0,calView:'week',wk:'grid',wkHall:1,qd:null,qdPkg:1};
+ done:[false,false],autos:{},lead:0,pin:'',dev:0,role:'',host:{q:'',scan:null,walk:false,added:[]},kds:{},chk:{main5:'held',plates:0,out:{},single:{}},rsvp:{ans:null,n:2},quote:{pkg:1,g:320,x:{bar:true,sushi:false,light:false},st:0},clean:{},calDay:0,calView:'week',wk:'hours',wkHalls:[1,2,3,4,5,6],qd:null,qdPkg:1};
 const H=[[1,'wed','חתונה לוי–כהן',350,286,'עיקרית'],[2,'bar','בר מצווה אדרי',220,198,'ראשונה'],[3,'conf','כנס נוף הגליל',180,171,'קינוח'],[4,'brit','ברית ביטון',90,64,'קבלת פנים'],[5,'wed','חתונה פרץ–מזרחי',420,355,'מאחר 22 דק׳',1],[6,'bat','בת מצווה שלום',160,151,'עיקרית'],[7],[8,'corp','ערב חברה אורבן',240,120,'קבלת פנים'],[9,'wed','חתונה חדד–עמר',380,301,'ראשונה'],[10],[11,'bday','יום הולדת 60 גבאי',110,96,'עיקרית'],[12,'eng','אירוסין סויסה',140,88,'קבלת פנים'],[13],[14,'wed','חתונה אוחיון',300,22,'נפתח 20:00'],[15,'bar','בר מצווה דהן',200,174,'קינוח'],[16]];
 const card=h=>{if(!h[1])return `<div class="hc off"><div class="cv">${sv('sleep','lemon','big')}<span class="cp">אולם ${h[0]}</span></div><div class="inn"><div class="t">נח הערב</div><div class="s">מוכן לאירוע של מחר</div></div></div>`;
  const att=h[6],b=TY[h[1]];return `<button class="hc ${att?'att':''}" data-go="event"><div class="cv">${pattern(att?'lemon':b,h[0])}${sv(att?'clock':h[1],att?'warn':b,'big')}<span class="cp">אולם ${h[0]}</span><span class="cp st ${att?'late':''}">${att?h[5]:'<i></i>'+h[5]}</span></div><div class="inn"><div class="t">${h[2]}</div><div class="s"><b>${h[4]}</b> מתוך ${h[3]} הגיעו</div>${pb(h[4]/h[3]*100)}</div></button>`};
@@ -404,7 +410,7 @@ R.calendar=()=>{const H0=8,H1=26,HP=46,top=t=>(t-H0)*HP;const t2=t=>{const h=Mat
  const ev={1:[[9,12.5,'brit','ברית לוי',1,1,80],[19,25,'wed','חתונה לוי–כהן',3,1.5,350]],2:[[18,23.5,'bar','בר מצווה אדרי',2,1,220]],3:[[8.5,16,'conf','כנס נוף הגליל',.5,1,180]],4:[[10,13,'brit','ברית ביטון',1,1,90]],5:[[19.5,26,'wed','חתונה פרץ–מזרחי',3,0,420]],6:[[18,23,'bat','בת מצווה שלום',2,1,160]],7:[],8:[[19,24,'corp','ערב חברה אורבן',2,1,240]],9:[[19.5,25.5,'wed','חתונה חדד–עמר',3,.5,380]],10:[[12,15,'bday','בראנץ׳ יום הולדת',1,1,60]],11:[[18.5,23,'bday','יום הולדת 60',2,1,110]],12:[[19,23,'eng','אירוסין סויסה',2,1,140]],13:[],14:[[20,26,'wed','חתונה אוחיון',3,0,300]],15:[[17.5,22.5,'bar','בר מצווה דהן',2,1,200]],16:[[9,11.5,'brit','ברית אברהם',1,1,70]]};
  const views=`<div class="seg2">${[['day','יום'],['week','שבוע'],['month','חודש']].map(v=>`<button class="${S.calView==v[0]?'on':''}" data-a="cview" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>`;
  if(S.calView=='week'){const DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],DD=[6,7,8,9,10,11,12];const fam=['כהן','לוי','מזרחי','פרץ','ביטון','אברהם','דהן','אזולאי','חדד','עמר','גבאי','שלום','אוחיון','סויסה'];const LB={wed:'חתונה',bar:'בר מצווה',bat:'בת מצווה',eng:'אירוסין',corp:'ערב חברה',brit:'ברית',conf:'כנס',bday:'יום הולדת'};
-  const gen=(d,h)=>{if(d==0)return (ev[h]||[]).map(e=>[e[0],e[1],e[2],e[3],e[6]]);const r=[];const x=(h*37+d*53+h*d*7)%100;const pe=d==4||d==6?82:d==5?18:48;
+  const gen=(d,h)=>{if(d==0)return (ev[h]||[]).map(e=>[e[0],e[1],e[2],e[3],e[6]]);if(d==4&&h<=6){const T=[['wed','חתונה כהן–לוי',340],['bar','בר מצווה דהן',210],['wed','חתונה אזולאי',380],['bat','בת מצווה חדד',150],['corp','ערב חברה נוף',230],['wed','חתונה ביטון',420]][h-1];const st=[19,19.5,19.5,19,20,19.5][h-1];return [[st,st+5.5,T[0],T[1],T[2]]]}const r=[];const x=(h*37+d*53+h*d*7)%100;const pe=d==4||d==6?82:d==5?18:48;
    if(d==5&&x%3==0)r.push([12,16,'bar','בר מצווה '+fam[(h+d)%14],120+x]);
    if((x*7+3)%100<24&&d!=6)r.push([9,12.5,['brit','conf','bday'][x%3],LB[['brit','conf','bday'][x%3]]+' '+fam[(h*3+d)%14],60+x]);
    if(x<pe&&d!=5){const t=['wed','bar','bat','eng','corp'][(x+h)%5];const st=d==6?20:18.5+(x%3)*.5;r.push([st,st+5.5,t,LB[t]+' '+fam[(h+d*5)%14],120+x*3])}return r};
@@ -415,12 +421,18 @@ R.calendar=()=>{const H0=8,H1=26,HP=46,top=t=>(t-H0)*HP;const t2=t=>{const h=Mat
    <div class="cv2" style="max-height:470px"><table class="wg"><thead><tr><th></th>${DN.map((n,d)=>`<th><button data-a="wday" data-v="${d}"><span>${n}</span><b>${DD[d]}</b><small>${freeEve(d)} פנויים בערב</small></button></th>`).join('')}</tr></thead><tbody>
    ${[...Array(16)].map((_,h)=>`<tr><th><b>אולם ${h+1}</b><span>עד ${caps[h]}</span></th>${DN.map((_,d)=>{const L=gen(d,h+1);const m=L.filter(e=>e[0]<16),e2=L.filter(e=>e[0]>=16);const chip=e=>`<button class="wc" data-go="event" style="background:var(--${TY[e[2]]});color:var(--${TY[e[2]]}I)">${svz(e[2],TY[e[2]],18)}<span><b>${e[3]}</b><small>${t2(e[0])} · ${e[4]} איש</small></span></button>`;const fr=t=>`<button class="wf" data-go="quote">+ ${t}</button>`;
     return `<td class="${d==0?'td0':''}">${m.length?m.map(chip).join(''):fr('בוקר')}${e2.length?e2.map(chip).join(''):fr('ערב')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></div>`}
-  if(S.wk=='hours'){const hl=S.wkHall;const hours=[];for(let t=H0;t<=H1;t+=2)hours.push(t);
-   return `<div class="app">${head}<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">${[...Array(16)].map((_,h)=>`<button class="chip ${hl==h+1?'on':''}" style="flex:none" data-a="wkh" data-v="${h+1}">אולם ${h+1}</button>`).join('')}</div>
-   <div class="cv2"><div class="cg" style="grid-template-columns:58px repeat(7,minmax(90px,1fr))"><div class="corner"></div>${DN.map((n,d)=>`<div class="hh" style="align-items:center"><span>${n}</span><b style="font-size:18px">${DD[d]}</b></div>`).join('')}
+  if(S.wk=='hours'){const HL=S.wkHalls,N=HL.length||1;const hours=[];for(let t=H0;t<=H1;t+=2)hours.push(t);const lc=['#1f8fe8','#c2506a','#2f8558','#a8820a','#7652b8','#c06a2c'];
+   const conc=d=>{let best=[0,0];for(let t=H0;t<H1;t+=.5){const n=HL.filter(h=>gen(d,h).some(e=>e[0]<=t&&e[1]>t)).length;if(n>best[0])best=[n,t]}return best};
+   const thu=conc(4);const guests=HL.reduce((a,h)=>a+gen(4,h).reduce((x,e)=>x+e[4],0),0);
+   return `<div class="app">${head}
+   <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;align-items:center"><span class="sm mut" style="white-space:nowrap">אולמות בתצוגה (עד 6):</span>${[...Array(16)].map((_,h)=>{const k=HL.indexOf(h+1);return `<button class="chip" style="flex:none;${k>=0?`background:${lc[k]};color:#fff`:''}" data-a="wkh" data-v="${h+1}">אולם ${h+1}</button>`}).join('')}</div>
+   <div class="banner w" style="align-items:flex-start">${svz('clock','warn',30)}<div><b>תרחיש: חמישי 10.12 · ${thu[0]} אולמות פעילים יחד ב-${t2(thu[1])}</b><div class="sm" style="font-weight:400;color:var(--ink)">${guests.toLocaleString('he-IL')} אורחים באותו ערב. המערכת מדרגת לבד את קבלות הפנים (19:00–20:00), ממליצה לצ׳קר סדר שחרור עיקריות, מתגברת משמרות מטבח ומלצרים, ופותחת שתי עמדות מארחות בכניסה הראשית.</div></div></div>
+   <div class="cv2" style="max-height:440px"><div class="cg" style="grid-template-columns:58px repeat(7,minmax(${N>3?168:110}px,1fr))"><div class="corner"></div>${DN.map((n,d)=>{const c=conc(d);return `<div class="hh" style="align-items:center;${d==4?'background:var(--warnSoft)':''}"><span>${n}</span><b style="font-size:18px">${DD[d]}</b><span style="font-size:11px;${c[0]>=5?'color:var(--warn);font-weight:700':''}">${c[0]?`שיא ${c[0]} במקביל`:'פנוי'}</span></div>`}).join('')}
    <div class="tc" style="height:${(H1-H0)*HP}px">${hours.map(t=>`<span style="top:${top(t)}px">${t2(t)}</span>`).join('')}</div>
-   ${DN.map((_,d)=>{const L=gen(d,hl);let x=H0,gaps=[];L.forEach(e=>{if(e[0]-x>=3)gaps.push([x,e[0]]);x=e[1]});if(H1-x>=3)gaps.push([x,H1]);return `<div class="colx" style="${d==0?'background-color:#f7fbff':''}">${L.map(e=>`<button class="ev2" data-go="event" style="top:${top(e[0])}px;height:${(e[1]-e[0])*HP-3}px;background:var(--${TY[e[2]]});color:var(--${TY[e[2]]}I)"><span style="display:flex;gap:5px;align-items:center">${svz(e[2],TY[e[2]],20)}<b>${e[3]}</b></span><span>${t2(e[0])}–${t2(e[1])}</span><span style="opacity:.8">${e[4]} אורחים</span></button>`).join('')}${gaps.map(g=>`<button class="free2" data-go="quote" style="top:${top(g[0])+3}px;height:${(g[1]-g[0])*HP-6}px"><span>${ln('plus')}<br>פנוי</span></button>`).join('')}${d==0?`<div class="nowl" style="top:${top(21.12)}px"></div>`:''}</div>`}).join('')}</div></div>
-   <div class="sm mut">שבוע של אולם אחד, כמו יומן טלפון. בוחרים אולם בשבבים למעלה.</div></div>`}
+   ${DN.map((_,d)=>{const c=conc(d);return `<div class="colx" style="${d==4?'background-color:#fffaf0':''}">${d==4?`<div class="peak" style="top:${top(19)}px;height:${HP*1.5}px"><span>${c[0]} אולמות במקביל</span></div>`:''}
+    ${HL.map((h,k)=>gen(d,h).map(e=>`<button class="ln6" data-go="event" title="אולם ${h} · ${e[3]} · ${t2(e[0])}–${t2(e[1])} · ${e[4]} אורחים" style="top:${top(e[0])}px;height:${(e[1]-e[0])*HP-3}px;right:calc(${k*100/N}% + 2px);width:calc(${100/N}% - 4px);background:var(--${TY[e[2]]});border-top:4px solid ${lc[k]}"><i style="background:${lc[k]}">${h}</i>${svz(e[2],TY[e[2]],N>4?18:22)}${N<=3?`<span>${e[3]}<br>${t2(e[0])}</span>`:`<small>${t2(e[0])}</small>`}</button>`).join('')).join('')}
+    ${d==0?`<div class="nowl" style="top:${top(21.12)}px"></div>`:''}</div>`}).join('')}</div></div>
+   <div class="sm mut">כל אולם בפס צבע משלו בתוך היום, כך שרואים מיד אילו אולמות פעילים יחד. מעבר עם העכבר מציג פרטים, לחיצה פותחת את האירוע. אפשר לבחור כל שילוב של עד 6 אולמות.</div></div>`}
   return `<div class="app">${head}<div class="sm mut">השבוע כרשימה, יום אחרי יום לפי שעות. הכי נוח בטלפון ולסקירה מהירה.</div>
   <div class="cv2" style="max-height:480px;padding:4px 12px">${DN.map((n,d)=>{const all=[];for(let h=1;h<=16;h++)gen(d,h).forEach(e=>all.push([...e,h]));all.sort((a,b)=>a[0]-b[0]||a[5]-b[5]);const fe=[...Array(16)].map((_,h)=>h+1).filter(h=>!gen(d,h).some(e=>e[0]>=16));
    return `<div class="ag"><div class="agh"><span class="agd"><small>${n}</small><b>${DD[d]}</b></span><span><b>${all.length} אירועים</b><br><span class="mut sm">פנויים בערב: ${fe.length?fe.map(x=>'אולם '+x).join(', '):'אין'}</span></span>${fe.length?`<button class="btn" style="margin-inline-start:auto;min-height:36px" data-go="quote">${ln('plus')}הצע תאריך</button>`:''}</div>
@@ -595,7 +607,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
   case'day':S.calDay=+v;break;
   case'cview':S.calView=v;break;
   case'wk':S.wk=v;break;
-  case'wkh':S.wkHall=+v;break;
+  case'wkh':{const k=S.wkHalls.indexOf(+v);if(k>=0){if(S.wkHalls.length>1)S.wkHalls.splice(k,1)}else if(S.wkHalls.length<6)S.wkHalls.push(+v);else{S.wkHalls.shift();S.wkHalls.push(+v)}break}
   case'wday':S.calView='day';S.calDay=+v;break;
   case'mday':S.calView='day';S.calDay=Math.max(0,Math.min(6,+v-6));break;
   case'pkg':S.quote.pkg=+v;break;
