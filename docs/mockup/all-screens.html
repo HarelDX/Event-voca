@@ -221,6 +221,27 @@ section.scen{max-width:1480px;margin:auto}
 .md .dn{font:800 17px Rubik}.md .ic4{display:flex;gap:1px;min-height:18px}.md .sm{font-size:11.5px;color:var(--mut)}.md .sm b{color:var(--ink)}
 .md.today{box-shadow:inset 0 0 0 2px var(--pri)}.md.sel{background:var(--pri);color:#fff}.md.sel .sm,.md.sel .sm b{color:#fff}
 @media(max-width:600px){.md .ic4{display:none}.md{min-height:64px}}
+.wg{border-collapse:separate;border-spacing:0;font-size:12px;min-width:980px;width:100%}
+.wg thead th{position:sticky;top:0;z-index:5;background:#fff;padding:6px 4px;border-bottom:1px solid var(--line)}
+.wg thead th button{width:100%;border-radius:14px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;color:var(--mut)}
+.wg thead th button:hover{background:var(--priSoft)}
+.wg thead th b{font:800 18px/1.1 Rubik;color:var(--ink)}.wg thead th small{font-size:11px}
+.wg tbody th{position:sticky;right:0;z-index:4;background:#fff;text-align:right;padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap;display:table-cell}
+.wg tbody th b{display:block;font-size:13px}.wg tbody th span{font-size:11px;color:var(--mut);font-weight:400}
+.wg td{padding:4px;border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);vertical-align:top;width:128px}
+.wg td.td0{background:#f7fbff}
+.wc{display:flex;gap:5px;align-items:center;width:100%;border-radius:10px;padding:4px 6px;margin-bottom:3px;text-align:right;transition:transform .12s}
+.wc:hover{transform:scale(1.03)}
+.wc span{display:flex;flex-direction:column;min-width:0;line-height:1.2}.wc b{font-size:11.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wc small{font-size:10.5px}
+.wf{display:block;width:100%;border-radius:10px;border:1px dashed var(--surf2);color:#9db3c8;font-size:11px;padding:5px;margin-bottom:3px}
+.wf:hover{border-color:var(--pri);color:var(--pri);background:var(--priSoft)}
+.ag{padding:10px 0;border-bottom:1px solid var(--line)}
+.agh{display:flex;gap:12px;align-items:center;margin-bottom:6px;font-size:14px}
+.agd{width:52px;height:52px;border-radius:16px;background:var(--pri);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}.agd b{font:800 20px Rubik}.agd small{font-size:11px}
+.agr{display:flex;gap:10px;align-items:center;width:100%;padding:6px 4px;border-radius:14px}
+.agr:hover{background:var(--surf)}
+.agt{width:52px;font-weight:700;color:var(--mut);font-size:13px;text-align:center}
+.agi{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:none}
 </style>
 
 <div dir="rtl" lang="he">
@@ -283,7 +304,7 @@ const S={cur:'today',inbox:[
  {i:'ppl',c:'sky',k:'ai',t:'ייבוא רשימת מוזמנים',d:'342 שורות מאקסל. 336 אורחים, 6 כפולים סומנו.'},
  {i:'tag',c:'lemon',k:'req',t:'הנחה מעל המותר',d:'רוני מבקשת 12% לבר מצווה אדרי (מותר לה עד 8%).'},
  {i:'conf',c:'lilac',k:'ai',t:'אלרגיה בהערה',d:'שולחן 7: "צליאקית, בלי פירורים". לסמן ללא גלוטן?'}],
- done:[false,false],autos:{},lead:0,pin:'',dev:0,role:'',host:{q:'',scan:null,walk:false,added:[]},kds:{},chk:{main5:'held',plates:0,out:{},single:{}},rsvp:{ans:null,n:2},quote:{pkg:1,g:320,x:{bar:true,sushi:false,light:false},st:0},clean:{},calDay:0,calView:'day',qd:null,qdPkg:1};
+ done:[false,false],autos:{},lead:0,pin:'',dev:0,role:'',host:{q:'',scan:null,walk:false,added:[]},kds:{},chk:{main5:'held',plates:0,out:{},single:{}},rsvp:{ans:null,n:2},quote:{pkg:1,g:320,x:{bar:true,sushi:false,light:false},st:0},clean:{},calDay:0,calView:'week',wk:'grid',wkHall:1,qd:null,qdPkg:1};
 const H=[[1,'wed','חתונה לוי–כהן',350,286,'עיקרית'],[2,'bar','בר מצווה אדרי',220,198,'ראשונה'],[3,'conf','כנס נוף הגליל',180,171,'קינוח'],[4,'brit','ברית ביטון',90,64,'קבלת פנים'],[5,'wed','חתונה פרץ–מזרחי',420,355,'מאחר 22 דק׳',1],[6,'bat','בת מצווה שלום',160,151,'עיקרית'],[7],[8,'corp','ערב חברה אורבן',240,120,'קבלת פנים'],[9,'wed','חתונה חדד–עמר',380,301,'ראשונה'],[10],[11,'bday','יום הולדת 60 גבאי',110,96,'עיקרית'],[12,'eng','אירוסין סויסה',140,88,'קבלת פנים'],[13],[14,'wed','חתונה אוחיון',300,22,'נפתח 20:00'],[15,'bar','בר מצווה דהן',200,174,'קינוח'],[16]];
 const card=h=>{if(!h[1])return `<div class="hc off"><div class="cv">${sv('sleep','lemon','big')}<span class="cp">אולם ${h[0]}</span></div><div class="inn"><div class="t">נח הערב</div><div class="s">מוכן לאירוע של מחר</div></div></div>`;
  const att=h[6],b=TY[h[1]];return `<button class="hc ${att?'att':''}" data-go="event"><div class="cv">${pattern(att?'lemon':b,h[0])}${sv(att?'clock':h[1],att?'warn':b,'big')}<span class="cp">אולם ${h[0]}</span><span class="cp st ${att?'late':''}">${att?h[5]:'<i></i>'+h[5]}</span></div><div class="inn"><div class="t">${h[2]}</div><div class="s"><b>${h[4]}</b> מתוך ${h[3]} הגיעו</div>${pb(h[4]/h[3]*100)}</div></button>`};
@@ -381,7 +402,29 @@ R.lead=()=>{const l=leads[S.lead];const b=TY[l.e];return `<div class="app"><div 
 R.calendar=()=>{const H0=8,H1=26,HP=46,top=t=>(t-H0)*HP;const t2=t=>{const h=Math.floor(t)%24,m=Math.round((t%1)*60);return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`};
  const caps=[350,220,180,120,450,160,200,240,400,160,110,140,180,320,200,120];
  const ev={1:[[9,12.5,'brit','ברית לוי',1,1,80],[19,25,'wed','חתונה לוי–כהן',3,1.5,350]],2:[[18,23.5,'bar','בר מצווה אדרי',2,1,220]],3:[[8.5,16,'conf','כנס נוף הגליל',.5,1,180]],4:[[10,13,'brit','ברית ביטון',1,1,90]],5:[[19.5,26,'wed','חתונה פרץ–מזרחי',3,0,420]],6:[[18,23,'bat','בת מצווה שלום',2,1,160]],7:[],8:[[19,24,'corp','ערב חברה אורבן',2,1,240]],9:[[19.5,25.5,'wed','חתונה חדד–עמר',3,.5,380]],10:[[12,15,'bday','בראנץ׳ יום הולדת',1,1,60]],11:[[18.5,23,'bday','יום הולדת 60',2,1,110]],12:[[19,23,'eng','אירוסין סויסה',2,1,140]],13:[],14:[[20,26,'wed','חתונה אוחיון',3,0,300]],15:[[17.5,22.5,'bar','בר מצווה דהן',2,1,200]],16:[[9,11.5,'brit','ברית אברהם',1,1,70]]};
- const views=`<div class="seg2">${[['day','יום'],['month','חודש']].map(v=>`<button class="${S.calView==v[0]?'on':''}" data-a="cview" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>`;
+ const views=`<div class="seg2">${[['day','יום'],['week','שבוע'],['month','חודש']].map(v=>`<button class="${S.calView==v[0]?'on':''}" data-a="cview" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>`;
+ if(S.calView=='week'){const DN=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'],DD=[6,7,8,9,10,11,12];const fam=['כהן','לוי','מזרחי','פרץ','ביטון','אברהם','דהן','אזולאי','חדד','עמר','גבאי','שלום','אוחיון','סויסה'];const LB={wed:'חתונה',bar:'בר מצווה',bat:'בת מצווה',eng:'אירוסין',corp:'ערב חברה',brit:'ברית',conf:'כנס',bday:'יום הולדת'};
+  const gen=(d,h)=>{if(d==0)return (ev[h]||[]).map(e=>[e[0],e[1],e[2],e[3],e[6]]);const r=[];const x=(h*37+d*53+h*d*7)%100;const pe=d==4||d==6?82:d==5?18:48;
+   if(d==5&&x%3==0)r.push([12,16,'bar','בר מצווה '+fam[(h+d)%14],120+x]);
+   if((x*7+3)%100<24&&d!=6)r.push([9,12.5,['brit','conf','bday'][x%3],LB[['brit','conf','bday'][x%3]]+' '+fam[(h*3+d)%14],60+x]);
+   if(x<pe&&d!=5){const t=['wed','bar','bat','eng','corp'][(x+h)%5];const st=d==6?20:18.5+(x%3)*.5;r.push([st,st+5.5,t,LB[t]+' '+fam[(h+d*5)%14],120+x*3])}return r};
+  const style=`<div class="seg2" style="background:var(--priSoft)">${[['grid','א · טבלה'],['hours','ב · שעות'],['list','ג · רשימה']].map(v=>`<button class="${S.wk==v[0]?'on':''}" data-a="wk" data-v="${v[0]}">${v[1]}</button>`).join('')}</div>`;
+  const head=`<div class="ab"><h4>יומן אולמות · שבוע 6–12 בדצמבר</h4><div style="display:flex;gap:8px;flex-wrap:wrap">${style}${views}</div></div>`;
+  const freeEve=d=>[...Array(16)].filter((_,h)=>!gen(d,h+1).some(e=>e[0]>=16)).length;
+  if(S.wk=='grid'){return `<div class="app">${head}<div class="sm mut">כל השבוע בטבלה אחת: שורה לכל אולם, עמודה לכל יום. בוקר למעלה, ערב למטה. "+" = פנוי, לחיצה פותחת הצעה. לחיצה על יום פותחת אותו לפי שעות.</div>
+   <div class="cv2" style="max-height:470px"><table class="wg"><thead><tr><th></th>${DN.map((n,d)=>`<th><button data-a="wday" data-v="${d}"><span>${n}</span><b>${DD[d]}</b><small>${freeEve(d)} פנויים בערב</small></button></th>`).join('')}</tr></thead><tbody>
+   ${[...Array(16)].map((_,h)=>`<tr><th><b>אולם ${h+1}</b><span>עד ${caps[h]}</span></th>${DN.map((_,d)=>{const L=gen(d,h+1);const m=L.filter(e=>e[0]<16),e2=L.filter(e=>e[0]>=16);const chip=e=>`<button class="wc" data-go="event" style="background:var(--${TY[e[2]]});color:var(--${TY[e[2]]}I)">${svz(e[2],TY[e[2]],18)}<span><b>${e[3]}</b><small>${t2(e[0])} · ${e[4]} איש</small></span></button>`;const fr=t=>`<button class="wf" data-go="quote">+ ${t}</button>`;
+    return `<td class="${d==0?'td0':''}">${m.length?m.map(chip).join(''):fr('בוקר')}${e2.length?e2.map(chip).join(''):fr('ערב')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></div>`}
+  if(S.wk=='hours'){const hl=S.wkHall;const hours=[];for(let t=H0;t<=H1;t+=2)hours.push(t);
+   return `<div class="app">${head}<div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px">${[...Array(16)].map((_,h)=>`<button class="chip ${hl==h+1?'on':''}" style="flex:none" data-a="wkh" data-v="${h+1}">אולם ${h+1}</button>`).join('')}</div>
+   <div class="cv2"><div class="cg" style="grid-template-columns:58px repeat(7,minmax(90px,1fr))"><div class="corner"></div>${DN.map((n,d)=>`<div class="hh" style="align-items:center"><span>${n}</span><b style="font-size:18px">${DD[d]}</b></div>`).join('')}
+   <div class="tc" style="height:${(H1-H0)*HP}px">${hours.map(t=>`<span style="top:${top(t)}px">${t2(t)}</span>`).join('')}</div>
+   ${DN.map((_,d)=>{const L=gen(d,hl);let x=H0,gaps=[];L.forEach(e=>{if(e[0]-x>=3)gaps.push([x,e[0]]);x=e[1]});if(H1-x>=3)gaps.push([x,H1]);return `<div class="colx" style="${d==0?'background-color:#f7fbff':''}">${L.map(e=>`<button class="ev2" data-go="event" style="top:${top(e[0])}px;height:${(e[1]-e[0])*HP-3}px;background:var(--${TY[e[2]]});color:var(--${TY[e[2]]}I)"><span style="display:flex;gap:5px;align-items:center">${svz(e[2],TY[e[2]],20)}<b>${e[3]}</b></span><span>${t2(e[0])}–${t2(e[1])}</span><span style="opacity:.8">${e[4]} אורחים</span></button>`).join('')}${gaps.map(g=>`<button class="free2" data-go="quote" style="top:${top(g[0])+3}px;height:${(g[1]-g[0])*HP-6}px"><span>${ln('plus')}<br>פנוי</span></button>`).join('')}${d==0?`<div class="nowl" style="top:${top(21.12)}px"></div>`:''}</div>`}).join('')}</div></div>
+   <div class="sm mut">שבוע של אולם אחד, כמו יומן טלפון. בוחרים אולם בשבבים למעלה.</div></div>`}
+  return `<div class="app">${head}<div class="sm mut">השבוע כרשימה, יום אחרי יום לפי שעות. הכי נוח בטלפון ולסקירה מהירה.</div>
+  <div class="cv2" style="max-height:480px;padding:4px 12px">${DN.map((n,d)=>{const all=[];for(let h=1;h<=16;h++)gen(d,h).forEach(e=>all.push([...e,h]));all.sort((a,b)=>a[0]-b[0]||a[5]-b[5]);const fe=[...Array(16)].map((_,h)=>h+1).filter(h=>!gen(d,h).some(e=>e[0]>=16));
+   return `<div class="ag"><div class="agh"><span class="agd"><small>${n}</small><b>${DD[d]}</b></span><span><b>${all.length} אירועים</b><br><span class="mut sm">פנויים בערב: ${fe.length?fe.map(x=>'אולם '+x).join(', '):'אין'}</span></span>${fe.length?`<button class="btn" style="margin-inline-start:auto;min-height:36px" data-go="quote">${ln('plus')}הצע תאריך</button>`:''}</div>
+   ${all.map(e=>`<button class="agr" data-go="event"><span class="agt">${t2(e[0])}</span><span class="agi" style="background:var(--${TY[e[2]]})">${svz(e[2],TY[e[2]],24)}</span><span style="flex:1;text-align:right"><b>${e[3]}</b><br><span class="sm mut">${t2(e[0])}–${t2(e[1])} · ${e[4]} אורחים</span></span>${pill('אולם '+e[5],'k')}</button>`).join('')}</div>`}).join('')}</div></div>`}
  if(S.calView=='month'){const names=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];let cells='<i></i><i></i>';const types=['wed','bar','bat','conf','brit','bday','eng'];
   for(let d=1;d<=31;d++){const wd=(d+1)%7;let n=wd==4?11+d%3:wd==6?12+d%4:wd==5?5+d%3:3+(d*7)%5;if(d==30)n=12;const busy=n/16;const ty=[0,1,2,3].map(k=>types[(d+k*3)%7]).slice(0,Math.min(4,Math.ceil(n/4)));
    cells+=`<button class="md ${d==6?'sel':''} ${d==30?'today':''}" data-a="mday" data-v="${d}"><span class="dn">${d}</span><span class="ic4">${ty.map(t=>svz(t,TY[t],18)).join('')}</span><span class="sm"><b>${16-n}</b> פנויים</span><span class="pb"><i style="width:${busy*100}%;background:${busy>.7?'var(--warn)':'var(--pri)'}"></i></span></button>`}
@@ -551,6 +594,9 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
   case'setst':leads[S.lead].st=+v;break;
   case'day':S.calDay=+v;break;
   case'cview':S.calView=v;break;
+  case'wk':S.wk=v;break;
+  case'wkh':S.wkHall=+v;break;
+  case'wday':S.calView='day';S.calDay=+v;break;
   case'mday':S.calView='day';S.calDay=Math.max(0,Math.min(6,+v-6));break;
   case'pkg':S.quote.pkg=+v;break;
   case'qx':S.quote.x[v]=a.checked;break;
