@@ -245,7 +245,7 @@ section.scen{max-width:1480px;margin:auto}
 .ln6{position:absolute;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 1px;overflow:hidden;font-size:10.5px;color:var(--ink);box-shadow:0 6px 12px -10px #0006;z-index:1;transition:transform .12s}
 .ln6:hover{transform:scale(1.06);z-index:3}
 .ln6 i{font-style:normal;color:#fff;font:700 10px/17px Rubik;height:17px;border-radius:9px;text-align:center;padding:0 3px;max-width:100%;overflow:hidden;white-space:nowrap}
-.ln6 span{font-size:11px;text-align:center;line-height:1.2}
+.ln6 span{font-size:11px;text-align:center;line-height:1.25;padding:0 2px}.ln6 span b{font-size:11.5px}
 .peak{position:absolute;left:0;right:0;background:repeating-linear-gradient(-45deg,#ffe2a8 0 6px,#fff3d6 6px 12px);border-top:2px solid var(--warn);border-bottom:2px solid var(--warn);z-index:0}
 .peak span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--warn);color:#fff;font:700 11px Rubik;border-radius:99px;padding:2px 8px;white-space:nowrap}
 .snap{background:var(--surf);border-radius:20px;padding:12px}
@@ -307,6 +307,17 @@ section.scen{max-width:1480px;margin:auto}
 .plus.one{width:46px;background:#2a3542}
 .oi{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;background:#0f141a;border-radius:10px;padding:7px 10px;font-size:13.5px;text-align:right}
 .oi.rd{background:#173a29;color:#bff0d4}.oi.gone{opacity:.4}
+.crows{display:flex;flex-direction:column;gap:4px}
+.cgh{font-size:12.5px;font-weight:700;color:var(--mut);margin-top:4px}.cgh.late{color:var(--bad)}.cgh.serve{color:#7fb8ff}
+.crw{display:grid;grid-template-columns:minmax(0,1.5fr) 64px minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--surf);border-radius:12px;padding:6px 8px}
+.crw.late{box-shadow:inset 3px 0 0 var(--bad)}.crw.serve{box-shadow:inset 3px 0 0 var(--pri)}
+.cn{display:flex;gap:8px;align-items:center;text-align:right;min-width:0}.cn svg{background:#fff;border-radius:8px;padding:2px;flex:none}
+.cn span{display:flex;flex-direction:column;min-width:0;line-height:1.2}.cn b{font-size:14px}.cn small{font-size:11.5px;color:var(--mut);white-space:nowrap}
+.cd{display:flex;gap:3px}.cd i{flex:1;height:8px;border-radius:4px;background:#0f141a}.cd .dn{background:#2f7d55}.cd .now{background:var(--pri)}.cd .hold{background:#b8730f}
+.rs{display:flex;flex-direction:column;gap:3px;line-height:1.1}.rs b{font:800 17px Rubik}.rs b small{font-size:11px;color:var(--mut)}.rs small{font-size:11px;color:var(--mut)}.rs .lt{color:var(--bad);font-weight:700}
+.rs .pb{height:5px}
+.ca{display:flex;gap:4px}.ca .plus{height:38px;width:48px;font-size:15px}.ca .plus.one{width:40px}.ca .rel{height:38px;font-size:13px}
+.cx{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}.cx span{font-size:11.5px;background:#0f141a;border-radius:7px;padding:2px 8px;color:var(--mut)}.cx .ok{color:#8ee6b4}
 </style>
 
 <div dir="rtl" lang="he">
@@ -371,7 +382,7 @@ const S={cur:'today',inbox:[
  {i:'ppl',c:'sky',k:'ai',t:'ייבוא רשימת מוזמנים',d:'342 שורות מאקסל. 336 אורחים, 6 כפולים סומנו.'},
  {i:'tag',c:'lemon',k:'req',t:'הנחה מעל המותר',d:'רוני מבקשת 12% לבר מצווה אדרי (מותר לה עד 8%).'},
  {i:'conf',c:'lilac',k:'ai',t:'אלרגיה בהערה',d:'שולחן 7: "צליאקית, בלי פירורים". לסמן ללא גלוטן?'}],
- done:[false,false],autos:{},lead:0,pin:'',dev:0,role:'',host:{q:'',scan:null,walk:false,added:[]},kds:{},chk:{main5:'held',plates:0,out:{},single:{}},chk2:{rel:{},plates:{},single:{},item:{}},rsvp:{ans:null,n:2},quote:{pkg:1,g:320,x:{bar:true,sushi:false,light:false},st:0},clean:{},calView:'day',calDay:4,wk:'hours',wkHalls:[1,2,3,4,5,6],qd:null,qdPkg:1};
+ done:[false,false],autos:{},lead:0,pin:'',dev:0,role:'',host:{q:'',scan:null,walk:false,added:[]},kds:{},chk:{main5:'held',plates:0,out:{},single:{}},chk2:{rel:{},plates:{},single:{},item:{}},chkZone:'all',chkOpen:0,rsvp:{ans:null,n:2},quote:{pkg:1,g:320,x:{bar:true,sushi:false,light:false},st:0},clean:{},calView:'day',calDay:4,wk:'hours',wkHalls:[1,2,3,4,5,6],qd:null,qdPkg:1};
 const H=[[1,'wed','חתונה לוי–כהן',350,286,'עיקרית'],[2,'bar','בר מצווה אדרי',220,198,'ראשונה'],[3,'conf','כנס נוף הגליל',180,171,'קינוח'],[4,'brit','ברית ביטון',90,64,'קבלת פנים'],[5,'wed','חתונה פרץ–מזרחי',420,355,'מאחר 22 דק׳',1],[6,'bat','בת מצווה שלום',160,151,'עיקרית'],[7],[8,'corp','ערב חברה אורבן',240,120,'קבלת פנים'],[9,'wed','חתונה חדד–עמר',380,301,'ראשונה'],[10],[11,'bday','יום הולדת 60 גבאי',110,96,'עיקרית'],[12,'eng','אירוסין סויסה',140,88,'קבלת פנים'],[13],[14,'wed','חתונה אוחיון',300,22,'נפתח 20:00'],[15,'bar','בר מצווה דהן',200,174,'קינוח'],[16]];
 const card=h=>{if(!h[1])return `<div class="hc off"><div class="cv">${sv('sleep','lemon','big')}<span class="cp">אולם ${h[0]}</span></div><div class="inn"><div class="t">נח הערב</div><div class="s">מוכן לאירוע של מחר</div></div></div>`;
  const att=h[6],b=TY[h[1]];return `<button class="hc ${att?'att':''}" data-go="event"><div class="cv">${pattern(att?'lemon':b,h[0])}${sv(att?'clock':h[1],att?'warn':b,'big')}<span class="cp">אולם ${h[0]}</span><span class="cp st ${att?'late':''}">${att?h[5]:'<i></i>'+h[5]}</span></div><div class="inn"><div class="t">${h[2]}</div><div class="s"><b>${h[4]}</b> מתוך ${h[3]} הגיעו</div>${pb(h[4]/h[3]*100)}</div></button>`};
@@ -482,16 +493,16 @@ R.calendar=()=>{const H0=8,H1=26,HP=46,top=t=>(t-H0)*HP;const t2=t=>{const h=Mat
    <div class="cv2" style="max-height:470px"><table class="wg"><thead><tr><th></th>${DN.map((n,d)=>`<th><button data-a="wday" data-v="${d}"><span>${n}</span><b>${DD[d]}</b><small>${freeEve(d)} פנויים בערב</small></button></th>`).join('')}</tr></thead><tbody>
    ${[...Array(16)].map((_,h)=>`<tr><th><b>אולם ${h+1}</b><span>עד ${caps[h]}</span></th>${DN.map((_,d)=>{const L=gen(d,h+1);const m=L.filter(e=>e[0]<16),e2=L.filter(e=>e[0]>=16);const chip=e=>`<button class="wc" data-go="event" style="background:var(--${TY[e[2]]});color:var(--${TY[e[2]]}I)">${svz(e[2],TY[e[2]],18)}<span><b>${e[3]}</b><small>${t2(e[0])} · ${e[4]} איש</small></span></button>`;const fr=t=>`<button class="wf" data-go="quote">+ ${t}</button>`;
     return `<td class="${d==0?'td0':''}">${m.length?m.map(chip).join(''):fr('בוקר')}${e2.length?e2.map(chip).join(''):fr('ערב')}</td>`}).join('')}</tr>`).join('')}</tbody></table></div></div>`}
-  if(S.wk=='hours'){const HL=S.wkHalls,N=HL.length||1;const hours=[];for(let t=H0;t<=H1;t+=2)hours.push(t);const lc=['#1f8fe8','#c2506a','#2f8558','#a8820a','#7652b8','#c06a2c'];
+  if(S.wk=='hours'){const HL=S.wkHalls,N=HL.length||1;const hours=[];for(let t=H0;t<=H1;t+=2)hours.push(t);const lc=Array(6).fill('var(--pri)');
    const conc=d=>{let best=[0,0];for(let t=H0;t<H1;t+=.5){const n=HL.filter(h=>gen(d,h).some(e=>e[0]<=t&&e[1]>t)).length;if(n>best[0])best=[n,t]}return best};
    const thu=conc(4);const guests=HL.reduce((a,h)=>a+gen(4,h).reduce((x,e)=>x+e[4],0),0);
    return `<div class="app">${head}
-   <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;align-items:center"><span class="sm mut" style="white-space:nowrap">אולמות בתצוגה (עד 6):</span>${[...Array(16)].map((_,h)=>{const k=HL.indexOf(h+1);return `<button class="chip" style="flex:none;${k>=0?`background:${lc[k]};color:#fff`:''}" data-a="wkh" data-v="${h+1}">אולם ${h+1}</button>`}).join('')}</div>
-   <div class="banner w" style="align-items:flex-start">${svz('clock','warn',30)}<div><b>תרחיש: חמישי 10.12 · ${thu[0]} אולמות מתחילים באותה שעה, 19:30</b><div class="sm" style="font-weight:400;color:var(--ink)">${guests.toLocaleString('he-IL')} אורחים מגיעים יחד. המערכת פותחת 3 עמדות מארחות בכניסה, מדרגת לבד את הגשת הראשונות (20:15, 20:25, 20:35…), ממליצה לצ׳קר סדר שחרור עיקריות ומתגברת משמרות מטבח ומלצרים מ-18:30.</div></div></div>
-   <div class="cv2" style="max-height:440px"><div class="cg" style="grid-template-columns:58px repeat(7,minmax(${N>3?168:110}px,1fr))"><div class="corner"></div>${DN.map((n,d)=>{const c=conc(d);return `<div class="hh" style="align-items:center;${d==4?'background:var(--warnSoft)':''}"><span>${n}</span><b style="font-size:18px">${DD[d]}</b><span style="font-size:11px;${c[0]>=5?'color:var(--warn);font-weight:700':''}">${c[0]?`שיא ${c[0]} במקביל`:'פנוי'}</span><span class="lstrip">${HL.map((h,k)=>`<i style="background:${lc[k]}" title="אולם ${h}"></i>`).join('')}</span></div>`}).join('')}
+   <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;align-items:center"><span class="sm mut" style="white-space:nowrap">אולמות בתצוגה (עד 6):</span>${[...Array(16)].map((_,h)=>{const k=HL.indexOf(h+1);return `<button class="chip" style="flex:none;${k>=0?`background:var(--pri);color:#fff`:''}" data-a="wkh" data-v="${h+1}">אולם ${h+1}</button>`}).join('')}</div>
+   <div class="banner b" style="align-items:flex-start">${svz('clock','sky',30)}<div><b>תרחיש: חמישי 10.12 · ${thu[0]} אולמות מתחילים באותה שעה, 19:30</b><div class="sm" style="font-weight:400;color:var(--ink)">${guests.toLocaleString('he-IL')} אורחים מגיעים יחד. המערכת פותחת 3 עמדות מארחות בכניסה, מדרגת לבד את הגשת הראשונות (20:15, 20:25, 20:35…), ממליצה לצ׳קר סדר שחרור עיקריות ומתגברת משמרות מטבח ומלצרים מ-18:30.</div></div></div>
+   <div class="cv2" style="max-height:440px"><div class="cg" style="grid-template-columns:58px ${DN.map((_,d)=>conc(d)[0]>=4?'minmax(440px,3.4fr)':'minmax(110px,1fr)').join(' ')}"><div class="corner"></div>${DN.map((n,d)=>{const c=conc(d);return `<div class="hh" style="align-items:center;${d==4?'background:var(--priSoft)':''}"><span>${n}</span><b style="font-size:18px">${DD[d]}</b><span style="font-size:11px;${c[0]>=5?'color:var(--pri);font-weight:700':''}">${c[0]?`שיא ${c[0]} במקביל`:'פנוי'}</span><span class="lstrip">${HL.map((h,k)=>`<i style="background:${lc[k]}" title="אולם ${h}"></i>`).join('')}</span></div>`}).join('')}
    <div class="tc" style="height:${(H1-H0)*HP}px">${hours.map(t=>`<span style="top:${top(t)}px">${t2(t)}</span>`).join('')}</div>
-   ${DN.map((_,d)=>{const c=conc(d);return `<div class="colx lanes" style="--n:${N};${d==4?'background-color:#fffaf0':''}">${d==4?`<div class="same" style="top:${top(19.5)}px"><span>19:30 · 6 יחד</span></div>`:''}
-    ${HL.map((h,k)=>gen(d,h).map(e=>`<button class="ln6" data-go="event" title="אולם ${h} · ${e[3]} · ${t2(e[0])}–${t2(e[1])} · ${e[4]} אורחים" style="top:${top(e[0])}px;height:${(e[1]-e[0])*HP-3}px;right:calc(${k*100/N}% + 2px);width:calc(${100/N}% - 4px);background:var(--${TY[e[2]]});border-top:4px solid ${lc[k]}"><i style="background:${lc[k]}">${HN[h-1]}</i>${svz(e[2],TY[e[2]],N>4?18:22)}${N<=3?`<span>${e[3]}<br>${t2(e[0])}</span>`:`<small>${t2(e[0])}</small>`}</button>`).join('')).join('')}
+   ${DN.map((_,d)=>{const c=conc(d);return `<div class="colx lanes" style="--n:${N};${d==4?'background-color:#f7fbff':''}">${d==4?`<div class="same" style="top:${top(19.5)}px"><span>19:30 · 6 יחד</span></div>`:''}
+    ${HL.map((h,k)=>gen(d,h).map(e=>`<button class="ln6" data-go="event" title="אולם ${h} · ${e[3]} · ${t2(e[0])}–${t2(e[1])} · ${e[4]} אורחים" style="top:${top(e[0])}px;height:${(e[1]-e[0])*HP-3}px;right:calc(${k*100/N}% + 2px);width:calc(${100/N}% - 4px);background:var(--priSoft);border-top:3px solid var(--pri)"><i style="background:var(--pri)">${HN[h-1]}</i>${svz(e[2],TY[e[2]],N>4?18:22)}${(N<=3||conc(d)[0]>=4)?`<span><b>${e[3]}</b><br>${t2(e[0])}–${t2(e[1])}<br>${e[4]} איש</span>`:`<small>${t2(e[0])}</small>`}</button>`).join('')).join('')}
     ${d==0?`<div class="nowl" style="top:${top(21.12)}px"></div>`:''}</div>`}).join('')}</div></div>
    <div class="snap"><div class="snh"><b>חמישי 10.12 · 19:30</b><span class="mut sm">מה קורה ברגע הזה בכל אחד מהאולמות</span></div><div class="sng">${HL.map((h,k)=>{const e=gen(4,h)[0];if(!e)return `<div class="sn off"><span class="snn" style="background:${lc[k]}">${HN[h-1]}</span><div class="sm mut">פנוי בשעה הזו</div></div>`;const b=TY[e[2]];return `<button class="sn" data-go="event"><div class="cv">${pattern(b,h+40)}${svz(e[2],b,40)}<span class="snn" style="background:${lc[k]}">אולם ${HN[h-1]}</span></div><b>${e[3]}</b><span class="sm mut">${e[4]} אורחים · קבלת פנים</span></button>`}).join('')}</div></div>
    <div class="sm mut">כל אולם בפס צבע משלו בתוך היום, כך שרואים מיד אילו אולמות פעילים יחד. מעבר עם העכבר מציג פרטים, לחיצה פותחת את האירוע. אפשר לבחור כל שילוב של עד 6 אולמות.</div></div>`}
@@ -505,7 +516,7 @@ R.calendar=()=>{const H0=8,H1=26,HP=46,top=t=>(t-H0)*HP;const t2=t=>{const h=Mat
   return `<div class="app"><div class="ab"><h4>יומן אולמות · דצמבר 2026</h4>${views}</div><div class="sm mut">כמה אולמות פנויים בכל יום. לחיצה על יום פותחת אותו לפי שעות. פס כתום = יום כמעט מלא.</div>
   <div class="mgrid">${names.map(n=>`<b>${n}</b>`).join('')}${cells}</div></div>`}
  const days=[['א׳',6,9],['ב׳',7,4],['ג׳',8,5],['ד׳',9,7],['ה׳',10,13],['ו׳',11,8],['ש׳',12,14]];
- if(S.calDay==4){const A=18,B=25.5,P=72,y=t=>(t-A)*P;const lc=['#1f8fe8','#c2506a','#2f8558','#a8820a','#7652b8','#c06a2c'];
+ if(S.calDay==4){const A=18,B=25.5,P=72,y=t=>(t-A)*P;const lc=Array(6).fill('var(--pri)');
   const SCN=[['wed','חתונה כהן–לוי',340],['bar','בר מצווה דהן',210],['wed','חתונה אזולאי',380],['bat','בת מצווה חדד',150],['corp','ערב חברה נוף',230],['wed','חתונה ביטון',420]];
   const ticks=[];for(let t=A;t<=B;t+=.25)ticks.push(t);
   const stg=k=>{const f=20.25+k*.25,m=f+1.25,d=m+1.25;return [[19.5,f,'קבלת פנים'],[f,f+.5,'ראשונה'],[f+.5,m,'ריקודים'],[m,m+.5,'עיקרית'],[m+.5,d,'ריקודים'],[d,d+.5,'קינוח'],[d+.5,25,'סיום']]};
@@ -516,7 +527,7 @@ R.calendar=()=>{const H0=8,H1=26,HP=46,top=t=>(t-H0)*HP;const t2=t=>{const h=Mat
   ${SCN.map((e,k)=>`<div class="hh" style="border-top:4px solid ${lc[k]}"><span style="display:flex;gap:6px;align-items:center">${svz(e[0],TY[e[0]],22)}<b>אולם ${HN[k]}</b></span><span>${e[1]} · ${e[2]} איש</span></div>`).join('')}
   <div class="tc" style="height:${(B-A)*P}px">${ticks.filter(t=>t%.5==0).map(t=>`<span style="top:${y(t)}px;${t%1?'font-size:10.5px;opacity:.75':'font-weight:700;color:var(--ink)'}">${t2(t)}</span>`).join('')}</div>
   ${SCN.map((e,k)=>{const b=TY[e[0]];return `<div class="colq" style="height:${(B-A)*P}px">
-   <div class="same" style="top:${y(19.5)}px">${k==0?'<span>19:30 · כל 6 האולמות פותחים יחד</span>':''}</div><div class="blkq" style="top:${y(19.5)}px;height:${(25-19.5)*P-3}px;background:var(--${b})">${stg(k).map(g=>`<div class="sg2 ${['ראשונה','עיקרית','קינוח'].includes(g[2])?'fire':''}" style="top:${(g[0]-19.5)*P}px;height:${(g[1]-g[0])*P}px;${['ראשונה','עיקרית','קינוח'].includes(g[2])?`--c:${lc[k]}`:''}"><b>${t2(g[0])}</b> ${g[2]}</div>`).join('')}</div></div>`}).join('')}
+   <div class="same" style="top:${y(19.5)}px">${k==0?'<span>19:30 · כל 6 האולמות פותחים יחד</span>':''}</div><div class="blkq" style="top:${y(19.5)}px;height:${(25-19.5)*P-3}px;background:var(--priSoft)">${stg(k).map(g=>`<div class="sg2 ${['ראשונה','עיקרית','קינוח'].includes(g[2])?'fire':''}" style="top:${(g[0]-19.5)*P}px;height:${(g[1]-g[0])*P}px;${['ראשונה','עיקרית','קינוח'].includes(g[2])?`--c:${lc[k]}`:''}"><b>${t2(g[0])}</b> ${g[2]}</div>`).join('')}</div></div>`}).join('')}
   </div></div>
   <div class="sm mut">הקווים כל 15 דקות: קו מלא בשעה עגולה, מקווקו בחצי שעה ועדין ברבע. כל שעה ביומן נקבעת ברבעי שעה בלבד (:00, :15, :30, :45).</div></div>`}
 
@@ -600,22 +611,31 @@ R.kitchen=()=>{const T=[
  <aside class="kside"><h5>סיכום להכנה עכשיו</h5><div class="ksum">${Object.entries(tot).sort((a,b)=>b[1]-a[1]).map(([n,q])=>`<div><b>${q}</b><span>${n}</span></div>`).join('')||'<div class="mut">הכל מוכן</div>'}</div>
  <h5>יוצא בשעה הקרובה</h5><div class="kup">${up.map(u=>`<div><span class="tt">${u[0]}</span><span><b>${u[1]}</b><br><small>${u[2]} · ${u[3]} מנות</small></span></div>`).join('')}</div>
  <h5>עומס</h5><div class="kload"><div class="pb" style="height:10px;background:#232d39"><i style="width:78%;background:var(--warn)"></i></div><small>3 עיקריות תוך 30 דק׳. הצ׳קר מדרג ב-15 דק׳.</small></div></aside></div>`};
-R.checker=()=>{const c=S.chk2;const lc=['#1f8fe8','#c2506a','#2f8558','#a8820a','#7652b8','#c06a2c'];
- const HLS=[[1,'wed','חתונה כהן–לוי',340,'עיקרית',140,null],[2,'bar','בר מצווה דהן',210,'עיקרית',0,'21:25'],[3,'wed','חתונה אזולאי',380,'ראשונה',200,null],[4,'bat','בת מצווה חדד',150,'ראשונה',0,'20:45'],[5,'corp','ערב חברה נוף',230,'ראשונה',0,'21:00'],[6,'wed','חתונה ביטון',420,'ראשונה',0,'21:15']];
- const crs=['קבלת פנים','ראשונה','עיקרית','קינוח'];
- const queue=HLS.filter(h=>h[6]&&!c.rel[h[0]]).sort((a,b)=>a[6].localeCompare(b[6]));
+R.checker=()=>{const c=S.chk2;const T=['wed','bar','wed','bat','corp','wed','bday','eng','wed','bar','conf','bat','wed','brit','corp','wed'];
+ const G=[340,210,380,150,420,230,110,140,300,200,180,160,360,90,240,400];
+ const t2=t=>{const h=Math.floor(t)%24,m=Math.round((t%1)*60);return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`};
+ const crs=['קבלה','ראשונה','עיקרית','קינוח'];
+ const H=[...Array(16)].map((_,i)=>{const n=i+1,w=Math.floor(i/4),f=20.25+w*.25,late=n==5;const base=[150,0,40,8][w];
+  let ci,state,at,pl;if(late){ci=0;state='late';at=21.5}else if(w<=1){ci=1;state=c.rel[n]?'serve':'held';at=f+1.25;pl=c.rel[n]?(c.plates[n]??0):null}else{ci=1;state='serve';pl=c.plates[n]??Math.min(G[i],base+(i%4)*12)}
+  if(w<=1&&!c.rel[n]){ci=2}const zone=n<=8?'a':'b';return {n,i,t:T[i],g:G[i],w,ci,state,at,pl,zone,f}});
+ const Z=S.chkZone;const vis=H.filter(h=>Z=='all'||h.zone==Z);
+ const grp=[['late','באיחור · מוחזק לבד',vis.filter(h=>h.state=='late')],['serve','בהגשה עכשיו',vis.filter(h=>h.state=='serve')],['held','הבא בתור · לפי שעה',vis.filter(h=>h.state=='held').sort((a,b)=>a.at-b.at)]];
+ const row=h=>{const name=`אולם ${h.n}`;const cur=h.state=='serve'?crs[h.ci]:crs[h.ci];const open=S.chkOpen==h.n;
+  const status=h.state=='serve'?`<div class="rs"><b>${h.pl}<small>/${h.g}</small></b><div class="pb" style="background:#232d39"><i style="width:${h.pl/h.g*100}%"></i></div></div>`:h.state=='held'?`<div class="rs"><small>${cur} מתוכננת</small><b>${t2(h.at)}</b></div>`:`<div class="rs"><small class="lt">מאחר 22 דק׳</small><b>${t2(h.at)}</b></div>`;
+  const act=h.state=='serve'?`<button class="plus one" dir="ltr" data-a="cpl" data-n="1" data-v="${h.n}">+1</button><button class="plus" dir="ltr" data-a="cpl" data-n="10" data-v="${h.n}">+10</button>`:`<button class="rel" data-a="crel" data-v="${h.n}">שחרר</button>`;
+  return `<div class="crw ${h.state}"><button class="cn" data-a="copen" data-v="${h.n}">${svz(h.t,TY[h.t],26)}<span><b>${name}</b><small>${h.g} איש · ${cur}</small></span></button>
+  <div class="cd">${crs.map((x,k)=>`<i class="${k<h.ci?'dn':k==h.ci?(h.state=='serve'?'now':'hold'):''}" title="${x}"></i>`).join('')}</div>${status}<div class="ca">${act}</div>
+  ${open?`<div class="cx"><span class="ok">חם ✓</span><span class="ok">קר ✓</span><span>קינוחים …</span><span>מלצרים: 12 באולם</span></div>`:''}</div>`};
+ const waves=[0,1,2,3].map(w=>({w,t:20.25+w*.25+1.25,halls:H.filter(h=>h.w==w&&h.state=='held')}));
  const singles=[['s1',1,'1 × אנטריקוט M','חזרה: "היה קר"'],['s2',5,'1 × עיקרית + ראשונה','אורח מאוחר'],['s3',3,'1 × ניוקי ללא גלוטן','⚠ אלרגיה']];
- return `<div class="kd2"><div class="kmain"><div class="ktop"><div><b>צ׳קר · פס הוצאה</b><span>21:07</span></div><div class="kst"><span class="kpi"><b>${HLS.length}</b>אולמות פעילים</span><span class="kpi"><b>1,730</b>אורחים</span></div></div>
- <div class="chg">${HLS.map((h,k)=>{const rel=c.rel[h[0]];const held=h[6]&&!rel;const pl=(c.plates[h[0]]??h[5]);const ci=crs.indexOf(h[4]);return `<div class="chc" style="border-top:5px solid ${lc[k]}">
-  <div class="chh">${svz(h[1],TY[h[1]],28)}<div><b>אולם ${h[0]}</b><small>${h[2]} · ${h[3]} איש</small></div></div>
-  <div class="crs">${crs.map((x,i)=>`<span class="${i<ci?'dn':i==ci?(held?'hold':'now'):''}">${x}</span>`).join('')}</div>
-  ${held?`<div class="chb"><div><small>${h[4]} מוחזקת · מתוכנן</small><b class="big">${h[6]}</b></div><button class="rel" data-a="crel" data-v="${h[0]}">שחרר ${h[4]}</button></div>`:
-  `<div class="chb"><div style="flex:1"><small>${h[4]} · יצאו</small><b class="big">${pl}<span>/${h[3]}</span></b><div class="pb" style="background:#232d39;margin-top:6px"><i style="width:${pl/h[3]*100}%;background:${lc[k]}"></i></div></div><span style="display:flex;gap:4px"><button class="plus one" dir="ltr" data-a="cpl" data-n="1" data-v="${h[0]}">+1</button><button class="plus" dir="ltr" data-a="cpl" data-n="10" data-v="${h[0]}">+10</button></span></div>`}
-  <div class="stn"><span class="ok">חם ✓</span><span class="ok">קר ✓</span><span class="${h[4]=='עיקרית'?'':'ok'}">קינוחים ${h[4]=='עיקרית'?'…':'✓'}</span></div></div>`}).join('')}</div></div>
- <aside class="kside"><h5>סדר יציאה · מדורג ב-15 דק׳</h5><div class="kup">${queue.map((h,i)=>`<div class="${i==0?'nx':''}"><span class="tt">${h[6]}</span><span style="flex:1"><b>אולם ${h[0]}</b><br><small>${h[4]} · ${h[3]} מנות</small></span>${i==0?`<button class="rel sm2" data-a="crel" data-v="${h[0]}">שחרר</button>`:''}</div>`).join('')||'<div class="mut">אין מנות מוחזקות</div>'}</div>
- <h5>הזמנת שולחן · כל מנה בנפרד</h5><div class="kup" style="gap:4px"><div style="display:block;background:none;padding:0 2px"><b>אולם 2 · שולחן VIP 1</b> <small>לחיצה על מנה = היא מוכנה</small></div>${[['v1','2 × סטייק פילה'],['v2','1 × דג לברק'],['v3','1 × ריזוטו (טבעוני)']].map(x=>{const st=c.item[x[0]];return `<button class="oi ${st==1?'rd':st==2?'gone':''}" data-a="citem" data-v="${x[0]}"><span>${x[1]}</span><b>${st==1?'מוכן ✓ · הוצא':st==2?'יצא':'בהכנה'}</b></button>`}).join('')}</div>
- <h5>מנות בודדות</h5><div class="kup">${singles.map(x=>`<div class="${c.single[x[0]]?'gone':''}"><span style="flex:1"><b>אולם ${x[1]}</b> · ${x[2]}<br><small class="${x[3].includes('⚠')?'al':''}">${x[3]}</small></span><button class="rel sm2" data-a="csingle" data-v="${x[0]}">${c.single[x[0]]?'✓':'הוצא'}</button></div>`).join('')}</div>
- <h5>קריאות למלצרים</h5><div class="ksum"><div><b>${12+Object.keys(c.single).length}</b><span>נשלחו הערב · כולן נאספו</span></div></div></aside></div>`};
+ return `<div class="kd2"><div class="kmain"><div class="ktop"><div><b>צ׳קר · פס הוצאה</b><span>21:07</span></div><div class="kst"><span class="kpi"><b>16</b>אולמות</span><span class="kpi"><b>3,970</b>אורחים</span><span class="kpi r"><b>1</b>באיחור</span></div></div>
+ <div class="seg2" style="background:#18202a;align-self:flex-start">${[['all','כל 16'],['a','פס א׳ · גפן–ברוש'],['b','פס ב׳ · ורד–לבנה']].map(z=>`<button class="${Z==z[0]?'on':''}" style="${Z==z[0]?'background:#2a3542;color:#fff':''}" data-a="czone" data-v="${z[0]}">${z[1]}</button>`).join('')}</div>
+ ${grp.filter(g=>g[2].length).map(g=>`<div class="cgh ${g[0]}">${g[1]} · ${g[2].length}</div><div class="crows">${g[2].map(row).join('')}</div>`).join('')}
+ <div class="sm mut">שורה דקה לכל אולם, ממוינת לפי מה שדורש אותך עכשיו. לחיצה על שם האולם פותחת פרטים. במתחם עם 16 אירועים מומלץ שני צ׳קרים, כל אחד על פס משלו.</div></div>
+ <aside class="kside"><h5>גלי יציאה · עיקרית</h5><div class="kup">${waves.filter(w=>w.halls.length).map((w,i)=>`<div class="${i==0?'nx':''}"><span class="tt">${t2(w.t)}</span><span style="flex:1"><b>${w.halls.length} אולמות</b><br><small>${w.halls.map(h=>'אולם '+h.n).join(' · ')}</small></span>${i==0?`<button class="rel sm2" data-a="cwave" data-v="${w.w}">שחרר גל</button>`:''}</div>`).join('')||'<div class="mut">אין מנות מוחזקות</div>'}</div>
+ <div class="sm mut" style="font-size:11.5px">16 אולמות יוצאים ב-4 גלים של 4, כל 15 דק׳, כדי שהמטבח יעמוד בקצב.</div>
+ <h5>הזמנת שולחן · כל מנה בנפרד</h5><div class="kup" style="gap:4px">${[['v1','2 × סטייק פילה'],['v2','1 × דג לברק'],['v3','1 × ריזוטו (טבעוני)']].map(x=>{const st=c.item[x[0]];return `<button class="oi ${st==1?'rd':st==2?'gone':''}" data-a="citem" data-v="${x[0]}"><span>${x[1]}</span><b>${st==1?'מוכן ✓ · הוצא':st==2?'יצא':'בהכנה'}</b></button>`}).join('')}</div>
+ <h5>מנות בודדות</h5><div class="kup">${singles.map(x=>`<div class="${c.single[x[0]]?'gone':''}"><span style="flex:1"><b>אולם ${x[1]}</b> · ${x[2]}<br><small class="${x[3].includes('⚠')?'al':''}">${x[3]}</small></span><button class="rel sm2" data-a="csingle" data-v="${x[0]}">${c.single[x[0]]?'✓':'הוצא'}</button></div>`).join('')}</div></aside></div>`};
 R.bar=()=>`<div class="app"><div class="ab"><h4>בר · אולמות 1–8</h4><span class="sm mut">לחיצה = מוכן</span></div>
  <div class="kgrid">${[['אולם 5 · שולחן 12','בקבוק יין אדום, 3 × קולה זירו','0:40','wed'],['אולם 2 · VIP 1','2 × ויסקי 12, סודה','1:55','bar'],['אולם 1 · שולחן 4','קנקן לימונדה','3:10','wed']].map(t=>`<div class="tk"><h6><span>${sv(t[3],TY[t[3]])}${t[0]}</span><span>${t[2]}</span></h6><span>${t[1]}</span></div>`).join('')}</div>
  <div class="box"><b>מלאי בר לאירועים הערב</b><div class="rows sm"><div class="rw"><span>יין אדום · אולם 1</span><span>42 מתוך 60 בקבוקים</span></div><div class="rw"><span>בירה · אולם 8</span>${pill('נשארו 2 חביות','w')}</div></div></div></div>`;
@@ -722,7 +742,10 @@ document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g
   case'walkadd':{const n=$('wn').value.trim()||'אורח';const c=+$('wc').value||1;const ev=$('we').value;S.host.added.unshift([n+' (לא היה ברשימה)',c,(HN.indexOf((ev.match(/אולם (\S+)/)||[])[1])+1)||5,ev.split('· ')[1],1,'wed']);S.host.walk=false;S.host.q='';break}
   case'kd':S.kds[v]=!S.kds[v];break;
   case'crel':S.chk2.rel[v]=true;party=true;break;
-  case'cpl':{const cap={1:340,3:380,2:210,4:150,5:230,6:420}[v];const cur=S.chk2.plates[v]??({1:140,3:200}[v]||0);S.chk2.plates[v]=Math.min(cap,cur+(+a.dataset.n||10));break}
+  case'czone':S.chkZone=v;break;
+  case'copen':S.chkOpen=S.chkOpen==+v?0:+v;break;
+  case'cwave':[1,2,3,4,5,6,7,8].filter(n=>Math.floor((n-1)/4)==+v&&n!=5).forEach(n=>S.chk2.rel[n]=true);party=true;break;
+  case'cpl':{const cap=[340,210,380,150,420,230,110,140,300,200,180,160,360,90,240,400][v-1];const cur=S.chk2.plates[v]??(+(document.querySelector(`[data-a="cpl"][data-v="${v}"]`)?.closest('.crw')?.querySelector('.rs b')?.firstChild?.textContent)||0);S.chk2.plates[v]=Math.min(cap,cur+(+a.dataset.n||10));break}
   case'csingle':S.chk2.single[v]=true;break;
   case'citem':S.chk2.item[v]=Math.min(2,(S.chk2.item[v]||0)+1);break;
   case'rel':S.chk.main5='out';break;
