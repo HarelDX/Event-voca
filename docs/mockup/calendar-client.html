@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>יומן האולמות</title>
-<meta name="claude:search" content="Hebrew mockup of a venue calendar for a client to try. Two arrangements can be compared: by hour, with the hours as rows and the hall names appearing at the hour they start, and by hall, with a row per hall. On a phone it opens as a large list by hour, with a one-screen picture of all halls and a week one tap away. Columns are days, every event and free slot is written with exact hours, and each hall keeps one colour. A day view puts the hours down the side and the halls across.">
+<meta name="claude:search" content="Hebrew mockup of a venue calendar for a client to try. Two arrangements can be compared: by hour, with the hours as rows and the hall names appearing at the hour they start, and by hall, with a row per hall. On a phone the whole day and the whole week each fit one screen, with hall names written across. Columns are days, every event and free slot is written with exact hours, and each hall keeps one colour. A day view puts the hours down the side and the halls across.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
 <style>
 /* The approved table: a row per hall in its own colour, a column per day, exact hours in every cell */
@@ -84,19 +84,31 @@ header,footer{display:none}
 .pb button{min-height:3.3rem;border-radius:1.1rem;font-weight:700;font-size:1.12rem;color:var(--mut);display:grid;place-items:center;gap:.1rem;align-content:center;line-height:1}.pb svg{width:1.5rem;height:1.5rem}
 .pb [aria-pressed=true]{background:#e3f1fd;color:#0f5595}
 .ls{padding:.6rem .75rem 1.5rem}
-.fb{width:100%;min-height:3rem;border-radius:99px;border:2px dashed #9fb2c4;font-weight:600;font-size:1.1rem;margin-bottom:.4rem}.fb[aria-pressed=true]{border:2px solid var(--pri);background:#e3f1fd;color:#0f5595}
 .hr{display:grid;grid-template-columns:4.1rem minmax(0,1fr);gap:.6rem;padding:.55rem 0;border-top:1px solid var(--line)}.hr h2{margin:0;font:800 1.36rem/1 Rubik;position:sticky;top:.7rem;align-self:start;padding-top:.8rem;font-variant-numeric:tabular-nums}
 .hr div{display:grid;gap:.5rem}
 .q{background:var(--c);color:#fff;border-radius:1.25rem;padding:.75rem 1rem .8rem;width:100%;text-align:start;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.15rem .6rem;line-height:1.15}
 .q strong{font-size:1.85rem;font-weight:800;letter-spacing:-.01em}.q bdi{font-size:1.2rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.q span{grid-column:1/-1;font-size:1.15rem}
 .q.fre{background:#fff;color:var(--c);border:2px dashed var(--c);padding:.6rem .9rem}.q.fre strong{font-size:1.45rem}
 .em{font-size:1.3rem;text-align:center;padding:3rem 0}
-/* the whole day of all halls on one screen */
-.hd2{grid-template-columns:3.1rem repeat(13,minmax(0,1fr));width:100%}.hd2 .ax span{font-size:.95rem;font-weight:700}.hd2 .co>*{left:1px;right:1px}
-.hd2 .k,.hd2 .k.fre{writing-mode:vertical-rl;border-radius:.45rem;padding:0;background:var(--c);color:#fff;justify-content:center;align-items:center}.hd2 .k.fre{background:#fff;color:var(--c);border-width:1.5px}.hd2 .k strong,.hd2 .k.fre strong{background:none;width:auto;padding:0;margin:0;font-size:1.08rem;line-height:1;white-space:nowrap}.hd2 .k.sh{writing-mode:horizontal-tb}.hd2 .k.sh strong{font-size:.84rem;letter-spacing:-.03em}.hd2 .k bdi,.hd2 .k span{display:none}.hd2 .ax span:first-child{transform:translateY(-30%)}
-.hw{--rc:4.3rem;--dc:calc((100vw - 4.3rem)/2)}#v{scroll-snap-type:x proximity}
-.hw .rh{font-size:1.22rem;padding:.8rem 0}.hw .hd{padding:.3rem}.hd button{font-size:1.05rem}.hd b{font-size:1.7rem}
-.hw .k{font-size:1.05rem;border-radius:.95rem}.hw .k strong{font-size:1.4rem;padding:.35rem .7rem}.hw .k bdi,.hw .k span{padding:0 .7rem}.hw .k.fre strong{font-size:1.2rem}
+/* phone day + week: hall names always read across; row height is worked out so the whole view fits the screen */
+.pb{grid-template-columns:repeat(4,1fr)}.pb .tg4[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--pri)}
+.fd{padding:.35rem .5rem .35rem .4rem;display:grid;grid-template-columns:3.35rem minmax(0,1fr);column-gap:.35rem}
+.fd h2{margin:0;font:700 1.12rem/1 Rubik;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);display:flex;align-items:center;height:calc(var(--h) + 5px)}
+.fd>div{border-top:1px solid var(--line);padding:2px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 3px;grid-auto-rows:var(--h)}
+.t{background:var(--c);color:#fff;border-radius:.6rem;padding:0 .5rem;display:flex;align-items:center;justify-content:space-between;gap:.2rem;white-space:nowrap;overflow:hidden;line-height:1.1;text-align:start}
+.t strong{font-size:1.14rem;font-weight:700;flex:none}.t bdi{font-size:max(12px,.86rem);font-variant-numeric:tabular-nums;flex:none}.t .rg,.t span{display:none}
+.t.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.fd.rm .t{flex-direction:column;align-items:flex-start;justify-content:center;gap:.15rem;border-radius:.9rem;padding:0 .4rem 0 .3rem;padding-inline:.45rem .2rem}.fd.rm .t .st{display:none}.fd.rm .t .rg{display:block;font-size:max(12px,.86rem);letter-spacing:-.02em;font-weight:500}.fd.rm .t strong{font-size:1.3rem}
+.fd.xl .t span{display:block;font-size:.95rem;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+/* week: a band per day, hall names flow in hour order; the size that fits the screen is found by measuring */
+.wb{display:flex;flex-direction:column;min-height:100%}
+.wb button{display:grid;grid-template-columns:2.7rem minmax(0,1fr);align-items:center;width:100%;border-bottom:1px solid var(--line);padding:3px .35rem 3px .3rem;text-align:start;flex:1 0 auto}
+.wb .dn{text-align:center;color:var(--mut);font-size:.92rem;line-height:1}.wb .dn b{display:block;font:800 1.5rem/1.1 Rubik;color:var(--ink)}
+.wb .now .dn b{background:var(--ink);color:#fff;border-radius:.6rem;padding:.1rem 0}
+.wb .fl{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font-size:var(--f);line-height:1}
+.wb .fl i{font-style:normal;background:var(--c);color:#fff;border-radius:.36em;height:var(--h);display:flex;align-items:center;padding:0 .3em;font-weight:600;letter-spacing:-.02em}
+.wb .fl u{display:inline-flex;gap:2px;text-decoration:none}
+.wb .fl em{font-style:normal;font-weight:800;height:var(--h);display:flex;align-items:center;padding:0 1px 0 2px;font-variant-numeric:tabular-nums}
 dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:2rem 2rem 0 0;padding:1.5rem 1.25rem 1.5rem}dialog h2{font-size:2.1rem}dialog p{font-size:1.4rem}dialog .tg{font-size:1.4rem}dialog button{font-size:1.35rem;min-height:3.8rem}
 .toast{bottom:5rem;font-size:1.05rem;width:calc(100vw - 1.5rem);justify-content:space-between}}
 </style></head><body>
@@ -106,7 +118,7 @@ dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:2rem 2rem 0 0;pad
 <div class="ph"><div class="pt"><button data-m="-1" aria-label="הקודם">→</button><b id="h2"></b><button data-m="1" aria-label="הבא">←</button></div><div class="ps" id="ps"></div></div>
 <main id="v" tabindex="-1"></main>
 <footer>האירועים לדוגמה. לכל אולם צבע קבוע. מסגרת מקווקוות: שעות פנויות, אחרי זמן פינוי והכנה.</footer>
-<nav class="pb" aria-label="תצוגה"><button data-p="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>רשימה</button><button data-p="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M4 4v9M9.3 9v11M14.7 4v6M14.7 16v4M20 7v10"/></svg>כל האולמות</button><button data-p="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9.5h18M9 9.5V20M15 9.5V20"/></svg>שבוע</button></nav>
+<nav class="pb" aria-label="תצוגה"><button data-p="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M4 10h16M4 15h12M4 20h7"/></svg>יום</button><button data-p="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9.3 10v10M14.7 10v10"/></svg>שבוע</button><button data-p="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4z"/></svg>רשימה</button><button class="tg4" data-fx id="f4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>פנויים</button></nav>
 <dialog id="dg"></dialog><div class="toast" id="ts" role="status" hidden></div>
 <script>
 {
@@ -160,7 +172,7 @@ const $=i=>document.getElementById(i);
 $('logo').innerHTML='<div class="brand" aria-label="Event Voca"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.5l5 6L19 5.5" stroke="#fff" stroke-width="3.2"/><circle cx="19.5" cy="14.5" r="1.6" fill="#f6c544"/></svg></span><span class="wm"><small>EVENT</small><b>V<i class="o"></i>CA</b></span></div>';
 const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-dt(0))/864e5);
 const PH=matchMedia('(max-width:700px)');
-const S={z:'w',o:'h',f:false,n:23,p:'l'};
+const S={z:'w',o:'h',f:false,n:23,p:'d'};
 const kv=(e,n,st='')=>`<button class="k ${e.e-e.s<1.5?'sh':''}" style="--c:${CL[e.r]};${st}" data-e="${e.id}" data-n="${n}" aria-label="${RM[e.r][0]}, ${hh(e.s)} עד ${hh(e.e)}, ${e.nm}"><strong>${RM[e.r][0]}</strong>${rng(e.s,e.e)}<span>${e.nm}</span></button>`;
 const kf=(g,r,n,st='')=>`<button class="k fre" style="--c:${CL[r]};${st}" data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}" aria-label="${RM[r][0]} פנוי, ${hh(g[0])} עד ${hh(g[1])}"><strong>${RM[r][0]} פנוי</strong>${rng(...g)}</button>`;
 const rng=(a,b)=>`<bdi>${hh(a)}–${hh(b)}</bdi>`;
@@ -172,19 +184,28 @@ function week(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a
  if(S.o=='h'){const I=D.map(n=>[...day(n).map(e=>[e.s,e.r,kv(e,n)]),...(S.f?RM.flatMap((_,r)=>usable(n,r).map(g=>[g[0],r,kf(g,r,n)])):[])].sort((p,q)=>p[0]-q[0]||p[1]-q[1])),H=[...new Set(I.flat().map(i=>Math.floor(i[0])))].sort((p,q)=>p-q);
   $('v').innerHTML=`<div class="g hw"><div class="cn"></div>${colHead(D)}${H.map(h=>`<div class="rh">${hh(h)}</div>${I.map(L=>`<div class="ce">${L.filter(i=>Math.floor(i[0])==h).map(i=>i[2]).join('')}</div>`).join('')}`).join('')}</div>`;return}
  $('v').innerHTML=`<div class="g wk"><div class="cn"></div>${colHead(D)}${RM.map((m,r)=>`<div class="rh" style="--c:${CL[r]}"><div><b>${m[0]}</b><span>עד ${m[1]}</span></div></div>${D.map(n=>{const I=[...of(n,r).map(e=>[e.s,ev(e,n)]),...usable(n,r).map(g=>[g[0],fr(g,r,n)])].sort((p,q)=>p[0]-q[0]);return `<div class="ce" style="--c:${CL[r]}">${I.map(i=>i[1]).join('')||'<span class="no">אין זמן פנוי</span>'}</div>`}).join('')}`).join('')}</div>`}
-function dayV(){const n=S.n,d=dt(n),[o,c]=hrs(n),A=Math.floor(o),P=PH.matches?($('v').clientHeight-26)/(c-A):54,y=t=>(t-A)*P+8,H=(c-A)*P+(PH.matches?22:24),T=[];for(let t=A;t<=c;t++)T.push(t);
+function dayV(){const n=S.n,d=dt(n),[o,c]=hrs(n),A=Math.floor(o),P=54,y=t=>(t-A)*P+8,H=(c-A)*P+24,T=[];for(let t=A;t<=c;t++)T.push(t);
  $('h').textContent=`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
  if(S.o=='h'){const b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;$('v').innerHTML=`<div class="g hd2"><div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>`<div class="co" style="--c:${CL[r]};--h:${P}px;background-position:0 8px">${S.f?usable(n,r).map(g=>kf(g,r,n,b(...g))).join(''):''}${of(n,r).map(e=>kv(e,n,b(e.s,e.e))).join('')}</div>`).join('')}</div>`;return}
  $('v').innerHTML=`<div class="g dy"><div class="cn"></div>${RM.map((m,r)=>`<div class="hd" style="--c:${CL[r]}"><div><b>${m[0]}</b>עד ${m[1]}</div></div>`).join('')}<div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>{const [su,cl]=buf(m[1]),L=of(n,r),b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;
   return `<div class="co" style="--c:${CL[r]};--h:${P}px;background-position:0 8px">${usable(n,r).map(g=>fr(g,r,n,b(...g))).join('')}${L.map((e,i)=>{const p=L[i-1],x=L[i+1],s=Math.max(A,p?p.e+cl:A,e.s-su),z=Math.min(c,x?x.s:c,e.e+cl);return `${s<e.s?`<div class="bf" title="הכנה" style="${b(s,e.s)}"></div>`:''}${ev(e,n,b(e.s,e.e))}${z>e.e?`<div class="bf" title="פינוי" style="${b(e.e,z)}"></div>`:''}`}).join('')}</div>`}).join('')}</div>`}
 function listV(){const n=S.n,I=[...day(n).map(e=>[e.s,e.r,`<button class="q" style="--c:${CL[e.r]}" data-e="${e.id}" data-n="${n}"><strong>${RM[e.r][0]}</strong>${rng(e.s,e.e)}<span>${e.nm}${e.g?`, ${e.g} איש`:''}</span></button>`]),...(S.f?RM.flatMap((m,r)=>usable(n,r).map(g=>[g[0],r,`<button class="q fre" style="--c:${CL[r]}" data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}"><strong>${m[0]} פנוי</strong>${rng(...g)}</button>`])):[])].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
- $('v').innerHTML=`<div class="ls"><button class="fb" data-fx aria-pressed="${S.f}">${S.f?'✓ מציג גם אולמות פנויים':'הצג גם אולמות פנויים'}</button>${[...new Set(I.map(i=>Math.floor(i[0])))].map(h=>`<section class="hr"><h2>${hh(h)}</h2><div>${I.filter(i=>Math.floor(i[0])==h).map(i=>i[2]).join('')}</div></section>`).join('')||'<p class="em">אין אירועים ביום הזה</p>'}</div>`}
+ $('v').innerHTML=`<div class="ls">${[...new Set(I.map(i=>Math.floor(i[0])))].map(h=>`<section class="hr"><h2>${hh(h)}</h2><div>${I.filter(i=>Math.floor(i[0])==h).map(i=>i[2]).join('')}</div></section>`).join('')||'<p class="em">אין אירועים ביום הזה</p>'}</div>`}
+// one screen: draw, measure, and take the largest size that needs no scrolling
+const rem=()=>parseFloat(getComputedStyle(document.documentElement).fontSize);
+function fit(el,max,min,set){const v=$('v');let h=Math.round(max);for(;h>min;h--){set(h);if(el.offsetHeight<=v.clientHeight)break}set(Math.max(h,Math.ceil(min)))}
+function dayP(){const n=S.n,I=[...day(n).map(e=>[e.s,e.r,e]),...(S.f?RM.flatMap((_,r)=>usable(n,r).map(g=>[g[0],r,null,g])):[])].sort((a,b)=>a[0]-b[0]||a[1]-b[1]),H=[...new Set(I.map(i=>Math.floor(i[0])))];
+ $('v').innerHTML=H.length?`<div class="fd">${H.map(h=>`<h2>${hh(h)}</h2><div>${I.filter(i=>Math.floor(i[0])==h).map(([s,r,e,w])=>{const g=e?[e.s,e.e]:w;return `<button class="t ${e?'':'fre'}" style="--c:${CL[r]}" data-n="${n}" ${e?`data-e="${e.id}"`:`data-f="${r}" data-a="${g[0]}" data-b="${g[1]}"`} aria-label="${RM[r][0]}${e?'':' פנוי'}, ${hh(g[0])} עד ${hh(g[1])}${e?', '+e.nm:''}"><strong>${RM[r][0]}</strong>${s%1?`<bdi class="st">${hh(s)}</bdi>`:''}<bdi class="rg">${hh(g[0])}–${hh(g[1])}</bdi><span>${e?e.nm:'פנוי'}</span></button>`}).join('')}</div>`).join('')}</div>`:'<p class="em">אין אירועים ביום הזה</p>';
+ const f=document.querySelector('.fd');if(f)fit(f,4.6*rem(),1.42*rem(),h=>{f.style.setProperty('--h',h+'px');f.className='fd'+(h>=2.9*rem()?' rm':'')+(h>=4*rem()?' xl':'')})}
+function weekP(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);
+ $('h').textContent=`${x.getDate()}${x.getMonth()!=y.getMonth()?' ב'+MN[x.getMonth()]:''}–${y.getDate()} ב${MN[y.getMonth()]}`;
+ $('v').innerHTML=`<div class="wb">${D.map(n=>{let l=-1;return `<button data-d="${n}" class="${n==TD?'now':''}" aria-label="${DN[wd(n)]} ${dt(n).getDate()}, ${day(n).length} אירועים"><span class="dn">${'אבגדהוש'[wd(n)]}׳<b>${dt(n).getDate()}</b></span><span class="fl">${[...day(n)].sort((p,q)=>p.s-q.s||p.r-q.r).map(e=>{const c=`<i style="--c:${CL[e.r]}">${RM[e.r][0]}</i>`;return e.s!=l?(l=e.s,`<u><em>${hh(e.s).replace(/^0/,'')}</em>${c}</u>`):c}).join('')||'<em>אין אירועים</em>'}</span></button>`}).join('')}</div>`;
+ const w=document.querySelector('.wb');w.style.minHeight='0';fit(w,2.1*rem(),Math.max(17,1.12*rem()),h=>{w.style.setProperty('--h',h+'px');w.style.setProperty('--f',Math.max(12,h*.68)+'px')});w.style.minHeight=''}
 function phone(keep){const v=$('v'),x=v.scrollLeft,y=v.scrollTop,d=dt(S.n),a=S.n-d.getDay();S.o='h';S.z=S.p=='w'?'w':'d';
  $('ps').parentNode.querySelector('.ps').hidden=S.p=='w';$('ps').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button data-d="${a+i}" class="${a+i==TD?'now':''}" aria-pressed="${a+i==S.n}" aria-label="${DN[i]} ${dt(a+i).getDate()}">${'אבגדהוש'[i]}׳<b>${dt(a+i).getDate()}</b></button>`).join('');
  document.querySelectorAll('.pb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.p));
- S.p=='l'?listV():S.p=='w'?week():dayV();$('h2').textContent=S.p=='w'?$('h').textContent:`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
- const c=v.querySelector('.cn');if(c)v.style.scrollPaddingInlineStart=c.offsetWidth+'px';
- if(keep){v.scrollLeft=x;v.scrollTop=y}else{v.scrollTop=0;v.scrollLeft=0;if(S.p=='w'){const k=v.querySelector(`[data-col="${S.n}"]`);v.scrollLeft=-(v.clientWidth-c.offsetWidth-(k.offsetLeft+k.offsetWidth))}}}
+ $('f4').setAttribute('aria-pressed',S.f);$('f4').style.visibility=S.p=='w'?'hidden':'';S.p=='l'?listV():S.p=='w'?weekP():dayP();$('h2').textContent=S.p=='w'?$('h').textContent:`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
+ v.style.scrollPaddingInlineStart='';if(keep)v.scrollTop=y;else v.scrollTop=0;v.scrollLeft=0}
 function draw(keep){if(PH.matches)return phone(keep);const v=$('v'),x=v.scrollLeft,y=v.scrollTop;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z?b.dataset.z==S.z:b.dataset.o==S.o));$('fx').hidden=S.o!='h';$('fx').setAttribute('aria-pressed',S.f);S.z=='w'?week():dayV();
  v.style.scrollPaddingInlineStart=v.querySelector('.cn,.ax').offsetWidth+'px';
  if(keep){v.scrollLeft=x;v.scrollTop=y}else{v.scrollTop=0;v.scrollLeft=0;if(S.z=='w'){const c=v.querySelector(`[data-col="${S.n}"]`),w=v.querySelector('.cn').offsetWidth;v.scrollLeft=-(v.clientWidth-w-(c.offsetLeft+c.offsetWidth))}}}
@@ -196,12 +217,12 @@ document.addEventListener('click',x=>{const f=s=>x.target.closest(s);let b;
  if(b=f('[data-o]')){S.o=b.dataset.o;return draw()}
  if(b=f('[data-p]')){S.p=b.dataset.p;return draw()}
  if(f('#fx,[data-fx]')){S.f=!S.f;return draw(1)}
- if(b=f('[data-d]')){S.n=+b.dataset.d;S.z='d';if(S.p=='w')S.p='l';return draw()}
+ if(b=f('[data-d]')){S.n=+b.dataset.d;S.z='d';if(S.p=='w')S.p='d';return draw()}
  if(b=f('[data-m]')){S.n+=b.dataset.m*(S.z=='w'?7:1);return draw()}
  if(b=f('[data-e]')){const n=+b.dataset.n,e=day(n).find(v=>v.id==b.dataset.e),d=dt(n);return pop(e.r,`<h2>${e.nm}</h2><p>${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}</p><p><b>${rng(e.s,e.e)}</b>${e.g?`, ${e.g} איש`:''}</p><div class="bt"><button data-x>סגור</button></div>`)}
  if(b=f('[data-f]')){const r=+b.dataset.f,n=+b.dataset.n,g=[+b.dataset.a,+b.dataset.b],d=dt(n);pop(r,`<h2>פנוי ${rng(...g)}</h2><p>${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}, עד ${RM[r][1]} איש</p><div class="bt"><button class="p" id="sv">שמור לי את השעות</button><button data-x>סגור</button></div>`);
   $('sv').onclick=()=>{const [su,cl]=buf(RM[r][1]),[o,c]=hrs(n),e={id:'o'+Date.now(),r,s:g[0]+(g[0]>o?su:0),e:g[1]-(g[1]<c?cl:0),nm:'שמור',g:0,opt:1};day(n).push(e);$('dg').close();draw(1);toast(`${RM[r][0]} נשמר ל-${hh(e.s)}–${hh(e.e)}`,()=>EV[n]=EV[n].filter(v=>v!==e))}}});
-PH.addEventListener('change',()=>draw());let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>PH.matches&&S.p=='a'&&draw(1),120)});
+PH.addEventListener('change',()=>draw());let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>PH.matches&&draw(1),120)});
 draw();
 }
 </script></body></html>
