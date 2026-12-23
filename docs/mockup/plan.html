@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOCA, תכנון כל חלק</title>
+<meta name="claude:search" content="Hebrew planning page for an event venue system. A dome of sound waves shows six building stages, from the base outward. Below it every part of the system has a card: who uses it, what the agent says and does there, which fixed rules run it, and what is still needed from the owner. A separate section explains how drink packages work, limited and unlimited. White and soft blue-grey, with a dark version, for reading and deciding, on a phone or a desktop.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f161d);--ink:light-dark(#141a20,#f4f7fa);--mut:light-dark(#5b6673,#a9b6c3);--card:light-dark(#f1f5f9,#1b2631);--red:light-dark(#0f5fa8,#8cc4f7);--line:light-dark(#d5dee7,#36475a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto;padding:0 18px}
+.top{background:#101a26;color:#fff;padding:34px 0 0;overflow:hidden}.top .in{display:grid;gap:20px}
+h1{font:800 clamp(32px,6vw,52px)/1.05 Rubik;margin:0}.top p{max-width:34rem;margin:12px 0 0;color:#c5d2de}.lg svg{width:150px;display:block;margin-bottom:22px}
+.dome{width:100%;max-width:680px;margin:auto;display:block}.dome text{font:700 13.5px Rubik;text-anchor:middle}
+@media(min-width:860px){.top .in{grid-template-columns:1fr 1.25fr;align-items:center}}
+h2{font:800 clamp(26px,4vw,36px)/1.1 Rubik;margin:52px 0 6px}h2+p{margin:0 0 20px;color:var(--mut);max-width:42rem}
+.st{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.st a{display:block;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:16px 18px;line-height:1.35}.st a b{display:block;font-size:21px}.st a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.pt{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
+.p{background:var(--card);border-radius:24px;overflow:hidden}.p h3{margin:0;background:var(--c);color:#fff;padding:13px 18px;font:700 21px/1.2 Rubik}.p h3 small{display:block;font:500 15px/1.3 Rubik;margin-top:2px}
+.p dl{margin:0;padding:12px 18px 16px}.p dt{font-weight:700;margin-top:10px}.p dt:first-child{margin-top:0}.p dd{margin:1px 0 0}.p ul{margin:0;padding-inline-start:20px}.p .nd{color:var(--red);font-weight:500}
+.pk{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.pk div.k{background:var(--card);border-radius:24px;padding:18px}.pk b.t{font-size:21px;display:block}
+.pk .l{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-weight:500}.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--c)}
+ol.q{margin:0;padding-inline-start:26px;max-width:46rem}ol.q li{margin:0 0 12px;padding-inline-start:6px}ol.q li::marker{font-weight:800;color:var(--red)}
+footer{padding:44px 0 34px;text-align:center;color:var(--mut)}footer svg{width:130px;display:block;margin:14px auto 0;color:var(--ink)}
+</style></head><body>
+<header class="top"><div class="in"><div><div class="lg" id="lg"></div><h1>כל המערכת, חלק אחרי חלק</h1><p>בונים מבפנים החוצה: כל גל נשען על הגל שלפניו, ובסוף כל גל יש משהו שעובד ואפשר לנסות. ווקה לומדת בכל גל את הפעולות שלו.</p></div><svg class="dome" id="dome" viewBox="0 0 420 222" role="img" aria-label="שישה גלים, מהבסיס החוצה"></svg></div></header>
+<main class="in">
+<h2>סדר הבנייה</h2><p>לחיצה על שלב מובילה לחלקים שלו.</p><div class="st" id="st"></div>
+<div id="parts"></div>
+<h2>חבילות: מוגבל וחופשי באותה שיטה</h2><p>חבילה היא רשימה של דברים. ליד כל דבר יש מספר, או המילה חופשי. זה הכל, ולכן אין צורך בסוגים שונים של חבילות.</p>
+<div class="pk">
+<div class="k" style="--c:#2a6fb0"><b class="t">חופשי</b>מוגבל רק בזמן, למשל 3 שעות.<div class="l"><span>בירה ויין</span><span>יצאו 9</span></div><div class="l"><span>שתייה קלה</span><span>יצאו 3</span></div></div>
+<div class="k" style="--c:#b4532a"><b class="t">מוגבל לכל החשבון</b>כמות אחת לכל השולחן או החדר.<div class="l"><span>בירה</span><span>14 מתוך 20</span></div><div class="bar"><i style="width:70%"></i></div><div class="l"><span>פיצה</span><span>1 מתוך 2</span></div><div class="bar"><i style="width:50%"></i></div></div>
+<div class="k" style="--c:#7a4fb0"><b class="t">מוגבל לכל אדם</b>הכמות גדלה עם מספר האנשים.<div class="l"><span>3 וויסקי לאדם, 4 אנשים</span><span>5 מתוך 12</span></div><div class="bar"><i style="width:42%"></i></div></div>
+<div class="k"><b class="t">מה קורה כשנגמר</b>הפריט הבא נרשם לבד במחיר רגיל, והמלצר רואה את זה לפני שהוא שולח. ווקה מזהירה 15 דקות לפני שזמן החבילה נגמר.</div>
+</div>
+<h2>מה חסר לי ממך</h2><p>אלה ההחלטות שרק לך יש. המספרים במוקאפ הם דוגמה עד שתענה.</p>
+<ol class="q">
+<li>המוקאפ הכללי: מאושר, או מה לשנות?</li>
+<li>הגל: זה האזור שנקרא גלקסי? כמה שולחנות, ואילו חבילות נמכרות שם באמת?</li>
+<li>19 חדרי הקריוקי: שמות, גודל, מחיר לשעה וזמן ניקיון בין הזמנות.</li>
+<li>אילו עסקים נכנסים לעץ, ומי רואה כל אחד.</li>
+<li>טיפים: מי משתתף, ואיך מחלקים. את חישוב השכר צריך לאשר עם רואה החשבון.</li>
+<li>חוזים: הנוסח שלך או של עורך הדין לכל אחד מארבעת הסוגים. הנוסח במוקאפ הוא דוגמה בלבד.</li>
+<li>איך שולחים הזמנות לאורחים: וואטסאפ, הודעה רגילה או שניהם.</li>
+<li>עם איזו חברת סליקה ואיזו תוכנת חשבוניות עובדים היום. לפני כל רכישה אגיד מה לקנות ובכמה.</li>
+<li>בינה מלאכותית לשאלות חופשיות של המנהל: כן או לא. בלי זה ווקה עדיין עובדת, לפי כללים קבועים.</li>
+</ol></main>
+<footer>השמות והמספרים כאן הם דוגמה.<span id="bt"></span></footer>
+<script src="system/brand.js"></script>
+<script>{
+const S=[['בסיס','כניסה, תפקידים, עסקים ומכשירים','#2f5f9e'],['מכירות','יומן, לקוחות, הצעות וחוזים','#8a6100'],['הערב','אורחים, מטבח, בר וניקיון','#1f7d4b'],['חשבונות','גל, חדרים, חבילות וקופה','#7a4fb0'],['צוות והופעות','כרטיסים, משמרות, טיפים ושכר','#b01c3a'],['ווקה המלאה','שאלות חופשיות, דוחות וערב ניסיון','#006f7d']];
+// [stage, name, who, what Voca does, fixed rules, what is needed]
+const P=[
+[0,'כניסה ותפקידים','כל העובדים','אומרת שלום בשם, ומציגה רק מה ששייך לתפקיד.',['קוד אישי לכל עובד.','מצב בהיר או כהה, לבחירת כל עובד.','מלצר לא רואה הכנסות, ומטבח לא נותן הנחה.','כל פעולה נרשמת עם שם ושעה.'],'רשימת התפקידים שיש אצלך באמת.'],
+[0,'עץ העסקים','בעלים ומנהלים','״מה מחכה לי בכל העסקים?״ עונה ברשימה אחת.',['אותו אדם יכול להיות מנהל בעסק אחד ובלי גישה בשני.','לכל עסק צבע, חוזים, תפריט וצוות משלו.','מעבר בין עסקים בלחיצה אחת.'],'אילו עסקים נכנסים.'],
+[0,'מכשירים ומדפסות','מנהל','מודיעה כשמכשיר התנתק או שהסוללה נגמרת.',['חיבור בסריקת קוד, ניתוק מיידי מרחוק.','המשך עבודה גם כשהאינטרנט נופל.','הזמנה לא נשלחת פעמיים.'],''],
+[1,'יומן וכרטיס אירוע','מנהל, מכירות','״תשמור את תמר ל-29.12״ בודקת ומציעה אולם פנוי אם תמר תפוס.',['לא ייתכנו שני אירועים באותו אולם באותה שעה.','זמן הכנה ופינוי נשמר לבד.','שינוי שעה, אולם או כמות מגיע מיד למטבח ולצוות.'],'זמני הכנה ופינוי לכל אולם.'],
+[1,'לקוחות והצעות','מכירות','מציגה לקוח אחד בכל פעם, עם הפעולה הבאה.',['בהצעה מופיעים רק תאריכים ואולמות פנויים.','מוכר מוגבל באחוז הנחה, ומעבר לזה מחכים לאישור.'],'מחירון ותקרת הנחה.'],
+[1,'חוזים','מכירות, לקוח','״הסכם לחדר הד״ פותחת חוזה מלא בפרטים.',['ארבעה סוגים: אירוע, חדר קריוקי, קבוצה להופעה, אמן.','שינוי אחרי חתימה יוצר נספח, ולא מוחק את המקור.','ביטול מחשב לבד כמה חוזר ללקוח.'],'נוסח משפטי.'],
+[2,'אורחים וכניסה','מארחת','״משפחת חדד הגיעו״ מסמנת ומראה את השולחן.',['מי שאישר בקישור נכנס לבד לרשימת המארחת.','אורח בלי הזמנה נוסף בכניסה, ומיד יוצא בון השלמה למטבח.'],'ערוץ שליחת ההזמנות.'],
+[2,'מטבח, צ׳קר ובר','מטבח, בר','״לדחות את העיקרית בגפן ב-15 דקות״ מעדכנת את כל התחנות.',['המנה נשלחת להכנה לפי אחוז האורחים שהגיעו.','לכל מחלקה סף משלה.','הצ׳קר יכול לשחרר גם מנה בודדת.'],'הסף לכל מחלקה.'],
+[2,'הערב לפי שעות','מלצר, מארחת, כולם','״מה הלאה?״ פותחת את כל הערב לפי שעות, גם על מסך מלא בקיר.',['כל שעה מראה מה מתחיל, מה יוצא מהמטבח ומה נגמר.','לחיצה על חדר או אולם פותחת כפתורים מהירים: לנקות, נשבר משהו, לקרוא למנהל.','דיווח מופיע מיד אצל מי שמטפל, ונשאר עד שסימנו שטופל.'],'מי מקבל הודעה כשמשהו נשבר.'],
+[2,'ניקיון והכנה','ניקיון','אומרת איזה אולם מתפנה ראשון ומתי.',['חדר או אולם שנגמר עובר לבד לרשימת הניקיון.','חדר לא נפתח שוב לפני שסימנו שהוא נקי.','האולם מסומן מוכן רק כשהכל סומן.'],''],
+[3,'חשבונות: גל, שולחן, מהירה','מלצר, בר, קופה','״תפתח שולחן 5 בגל ל-6 אנשים עם חבילת חופשי״.',['חשבון לא חייב חדר: שולחן בגל, שולחן בתוך אולם, חדר או הזמנה מהירה.','אפשר להעביר מקום בלי לאבד הזמנות.','ביטול פריט דורש סיבה.'],'החבילות האמיתיות.'],
+[3,'חדרי קריוקי','מארחת, קופה','״תאריך את חדר הד״ בודקת קודם אם יש הזמנה אחריו.',['פותחים עכשיו או מזמינים לשעה.','הארכה מוסיפה לבד את המחיר.'],'פרטי 19 החדרים.'],
+[3,'קופה וזיכויים','קופה, מנהל','״זיכוי 200 שקל לגפן״ מכינה, והקופה מאשרת.',['אי אפשר לחייב פעמיים, גם אם המסוף התנתק.','זיכוי לא עובר את מה ששולם, וחוזר באותה דרך.','תשלום משותף: שווה בשווה או סכום אחר לכל אחד, ויחד תמיד בדיוק הסכום שנשאר.','תשלום מאוחר יותר נרשם עם תאריך, ומי שלא מנהל צריך אישור. אחרי התאריך הוא מופיע ברשימת האיחורים.'],'חברת סליקה וחשבוניות, ומי רשאי לדחות תשלום ולכמה זמן.'],
+[4,'הופעות','קופה, מארחת','אומרת כמה כרטיסים נמכרו ומי עוד לא חתם.',['לא נמכרים יותר כרטיסים ממקומות.','קבוצה עם ארוחה מופיעה מראש במטבח.'],'מספר המקומות וסוגי הכרטיסים.'],
+[4,'צוות ומשמרות','מנהל','״לזמן מחליפים״ מציגה מי פנוי.',['כמה עובדים צריך מחושב לפי האורחים.','תיקון שעות נשמר עם מי, מתי ולמה.'],'כמה אורחים לכל מלצר.'],
+[4,'טיפים ושכר','מנהל, מלצר','״כמה עדי הרוויח לשעה?״ עונה מיד.',['הסכומים של כולם ביחד שווים בדיוק לקופת הטיפים.','מזומן שכבר התקבל יורד מהתשלום.','מי שיצא מתחת למינימום מקבל השלמה.','מנהל יכול להחזיר טיפ ללקוח, והחלוקה מתעדכנת.'],'שיטת החלוקה, באישור רואה חשבון.'],
+[5,'ווקה, הסוכנת','כולם','בוקר טוב לפי תפקיד, תשובות ופעולות. קודם מראה מה הבינה, ורק אחרי לחיצה מבצעת.',['הפעולות עובדות לפי משפטים קבועים, גם בלי אינטרנט.','אין הרשאה? היא אומרת מי כן יכול.','כמעט כל פעולה אפשר לבטל.','בינה מלאכותית, אם תאשר, רק לשאלות חופשיות של מנהל ובלי לשנות דבר.'],'כן או לא לבינה מלאכותית.'],
+[5,'סיכום יום ודוחות','בעלים, קופה','״לסגור את היום״ בודקת שלא נשאר חשבון פתוח.',['ההכנסות נספרות פעם אחת, גם כשיש כמה עסקים.','הפרש בקופה עוצר את הסגירה.'],'אילו דוחות רואה החשבון מבקש.']];
+const R=[46,78,109,140,171,202];
+dome.innerHTML=S.map((s,i)=>[s,R[i]]).reverse().map(([s,r])=>`<path d="M${210-r} 222a${r} ${r} 0 0 1 ${2*r} 0z" fill="${s[2]}" stroke="#101a26" stroke-width="2.500"/><text x="210" y="${222-r+20}" fill="#fff">${s[0]}</text>`).join('');
+st.innerHTML=S.map((s,i)=>`<a href="#s${i}" style="--c:${s[2]}"><b>${s[0]}</b>${s[1]}</a>`).join('');
+parts.innerHTML=S.map((s,i)=>`<h2 id="s${i}">${s[0]}</h2><p>${s[1]}</p><div class="pt">${P.filter(p=>p[0]==i).map(p=>`<article class="p" style="--c:${s[2]}"><h3>${p[1]}<small>${p[2]}</small></h3><dl><dt>ווקה</dt><dd>${p[3]}</dd><dt>הכללים</dt><dd><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul></dd>${p[5]?`<dt>חסר ממך</dt><dd class="nd">${p[5]}</dd>`:''}</dl></article>`).join('')}</div>`).join('');
+bt.innerHTML=boton('var(--bg)');lg.innerHTML=voca();
+}</script></body></html>
