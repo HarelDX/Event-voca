@@ -46,7 +46,7 @@ h1{font:800 26px/1.1 Rubik;letter-spacing:-.01em;margin:0}
 .hw .rh{border-bottom:2px solid var(--line);padding:12px 4px;text-align:center;font:800 23px/1 Rubik;font-variant-numeric:tabular-nums}
 .hw .ce{border-bottom:2px solid var(--line)}
 .k{width:100%;border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--c) 14%,#fff);text-align:start;padding:0 0 6px;font-size:15px;line-height:1.3}
-.k strong{display:block;background:var(--c);color:#fff;font-size:18px;font-weight:800;padding:5px 10px;margin-bottom:4px}.k .til{font-weight:700;font-variant-numeric:tabular-nums}.k span{padding:0 10px}.k span{display:block}
+.k strong{display:block;background:var(--c);color:#fff;font-size:18px;font-weight:800;padding:5px 10px;margin-bottom:4px}.til u{text-decoration:none}.k .til{font-weight:700;font-variant-numeric:tabular-nums}.k span{padding:0 10px}.k span{display:block}
 .k:hover{box-shadow:0 0 0 2px var(--c)}
 .k.fre{background:#fff;border:2px dashed var(--c);padding:4px 0}.k.fre strong{background:none;color:var(--c);padding:0 8px;margin:0;font-size:17px}.k.fre .til{padding:0 8px;font-weight:500}
 .hd2{grid-template-columns:64px repeat(13,minmax(84px,1fr))}.hd2 .co{border-inline-start:1px solid #eef2f6}.hd2 .co>*{left:2px;right:2px}
@@ -68,7 +68,7 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .ph,.pb{display:none}
 /* tablet and phone on its side: all 13 halls still fit the width */
 @media(min-width:701px) and (max-width:1150px){header{gap:8px 12px}header .brand{font-size:19px}h1{font-size:22px}.seg button{padding:0 13px;font-size:16px}
-.hd2{grid-template-columns:54px repeat(13,minmax(0,1fr));width:100%}.hd2 .k strong{font-size:clamp(13px,1.75vw,17px);padding:5px 3px;text-align:center}.hd2 .k span{display:none}.hd2 .k .til{display:block;text-align:center;padding:0 1px;font-size:13px;line-height:1.15}.hd2 .ax span{font-size:14px}}
+.hd2{grid-template-columns:54px repeat(13,minmax(0,1fr));width:100%}.hd2 .k strong{font-size:clamp(13px,1.75vw,17px);padding:5px 3px;text-align:center}.hd2 .k span{display:none}.hd2 .k.sh u{display:none}.hd2 .k.sh strong{padding:3px}.hd2 .k .til{display:block;text-align:center;padding:0 1px;font-size:13px;line-height:1.15}.hd2 .ax span{font-size:14px}}
 @media(min-width:701px) and (max-width:900px){header .brand{display:none}}
 @media(max-height:520px) and (min-width:701px){footer,header .brand{display:none}header{padding:6px 12px}.seg button,.fx{min-height:38px}.arr button{width:40px;height:40px}}
 /* phone: every size is in rem and rem follows the screen width, so 320 and 430 keep the same proportions */
@@ -174,7 +174,7 @@ const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDat
 const PH=matchMedia('(max-width:700px)');
 const S={z:'w',o:'h',f:false,n:23,p:'d'};
 // the row already says when it starts, so cards only say when it ends
-const til=t=>`<span class="til">עד <bdi>${hh(t)}</bdi></span>`;
+const til=t=>`<span class="til"><u>עד </u><bdi>${hh(t)}</bdi></span>`;
 const kv=(e,n,st='')=>`<button class="k ${e.e-e.s<1.5?'sh':''}" style="--c:${CL[e.r]};${st}" data-e="${e.id}" data-n="${n}" aria-label="${RM[e.r][0]}, ${hh(e.s)} עד ${hh(e.e)}, ${e.nm}"><strong>${RM[e.r][0]}</strong>${til(e.e)}<span>${e.nm}</span></button>`;
 const kf=(g,r,n,st='')=>`<button class="k fre" style="--c:${CL[r]};${st}" data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}" aria-label="${RM[r][0]} פנוי, ${hh(g[0])} עד ${hh(g[1])}"><strong>${RM[r][0]} פנוי</strong>${til(g[1])}</button>`;
 const rng=(a,b)=>`<bdi>${hh(a)}–${hh(b)}</bdi>`;
