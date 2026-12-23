@@ -8,7 +8,8 @@
 ## Every screen, every device (from the first draft)
 - Design each screen per device from the start: small phone (320), phone (390-430), phone on its side, tablet, desktop, kitchen screen.
   Never ship a desktop layout squeezed onto a phone; give the phone its own layout.
-- Sizes scale with the screen so proportions stay the same between devices. Phone: large text (17px or more), 44px+ touch targets,
+- Sizes scale with the screen so proportions stay the same between devices. Keep text calm, never huge: body about 15px, titles up to 24px,
+  one main number per screen up to 38px (only kitchen, checker and full-screen views go larger). Phone: 44px+ touch targets,
   main actions at the bottom, minimal header. No sideways page scroll.
 - Check screenshots at all these sizes before showing the user.
 

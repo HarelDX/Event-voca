@@ -7,19 +7,19 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f161d);--ink:light-dark(#141a20,#f4f7fa);--mut:light-dark(#5b6673,#a9b6c3);--card:light-dark(#f1f5f9,#1b2631);--red:light-dark(#0f5fa8,#8cc4f7);--line:light-dark(#d5dee7,#36475a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
 .in{max-width:1180px;margin:auto;padding:0 18px}
 .top{background:#101a26;color:#fff;padding:34px 0 0;overflow:hidden}.top .in{display:grid;gap:20px}
-h1{font:800 clamp(32px,6vw,52px)/1.05 Rubik;margin:0}.top p{max-width:34rem;margin:12px 0 0;color:#c5d2de}.lg svg{width:150px;display:block;margin-bottom:22px}
+h1{font:800 clamp(26px,4.4vw,40px)/1.05 Rubik;margin:0}.top p{max-width:34rem;margin:12px 0 0;color:#c5d2de}.lg svg{width:150px;display:block;margin-bottom:22px}
 .dome{width:100%;max-width:680px;margin:auto;display:block}.dome text{font:700 13.5px Rubik;text-anchor:middle}
 @media(min-width:860px){.top .in{grid-template-columns:1fr 1.25fr;align-items:center}}
-h2{font:800 clamp(26px,4vw,36px)/1.1 Rubik;margin:52px 0 6px}h2+p{margin:0 0 20px;color:var(--mut);max-width:42rem}
+h2{font:800 clamp(21px,3vw,28px)/1.1 Rubik;margin:52px 0 6px}h2+p{margin:0 0 20px;color:var(--mut);max-width:42rem}
 .st{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.st a{display:block;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:16px 18px;line-height:1.35}.st a b{display:block;font-size:21px}.st a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.st a{display:block;text-decoration:none;color:#fff;background:var(--c);border-radius:22px;padding:16px 18px;line-height:1.35}.st a b{display:block;font-size:18px}.st a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .pt{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start}
-.p{background:var(--card);border-radius:24px;overflow:hidden}.p h3{margin:0;background:var(--c);color:#fff;padding:13px 18px;font:700 21px/1.2 Rubik}.p h3 small{display:block;font:500 15px/1.3 Rubik;margin-top:2px}
+.p{background:var(--card);border-radius:24px;overflow:hidden}.p h3{margin:0;background:var(--c);color:#fff;padding:13px 18px;font:700 18px/1.2 Rubik}.p h3 small{display:block;font:500 15px/1.3 Rubik;margin-top:2px}
 .p dl{margin:0;padding:12px 18px 16px}.p dt{font-weight:700;margin-top:10px}.p dt:first-child{margin-top:0}.p dd{margin:1px 0 0}.p ul{margin:0;padding-inline-start:20px}.p .nd{color:var(--red);font-weight:500}
-.pk{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.pk div.k{background:var(--card);border-radius:24px;padding:18px}.pk b.t{font-size:21px;display:block}
+.pk{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.pk div.k{background:var(--card);border-radius:24px;padding:18px}.pk b.t{font-size:18px;display:block}
 .pk .l{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-weight:500}.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--c)}
 ol.q{margin:0;padding-inline-start:26px;max-width:46rem}ol.q li{margin:0 0 12px;padding-inline-start:6px}ol.q li::marker{font-weight:800;color:var(--red)}
 footer{padding:44px 0 34px;text-align:center;color:var(--mut)}footer svg{width:130px;display:block;margin:14px auto 0;color:var(--ink)}
@@ -65,7 +65,7 @@ const P=[
 [2,'ניקיון והכנה','ניקיון','אומרת איזה אולם מתפנה ראשון ומתי.',['חדר או אולם שנגמר עובר לבד לרשימת הניקיון.','חדר לא נפתח שוב לפני שסימנו שהוא נקי.','האולם מסומן מוכן רק כשהכל סומן.'],''],
 [3,'חשבונות: גל, שולחן, מהירה','מלצר, בר, קופה','״תפתח שולחן 5 בגל ל-6 אנשים עם חבילת חופשי״.',['חשבון לא חייב חדר: שולחן בגל, שולחן בתוך אולם, חדר או הזמנה מהירה.','אפשר להעביר מקום בלי לאבד הזמנות.','ביטול פריט דורש סיבה.'],'החבילות האמיתיות.'],
 [3,'חדרי קריוקי','מארחת, קופה','״תאריך את חדר הד״ בודקת קודם אם יש הזמנה אחריו.',['פותחים עכשיו או מזמינים לשעה.','הארכה מוסיפה לבד את המחיר.'],'פרטי 19 החדרים.'],
-[3,'קופה וזיכויים','קופה, מנהל','״זיכוי 200 שקל לגפן״ מכינה, והקופה מאשרת.',['אי אפשר לחייב פעמיים, גם אם המסוף התנתק.','זיכוי לא עובר את מה ששולם, וחוזר באותה דרך.','תשלום משותף: שווה בשווה או סכום אחר לכל אחד, ויחד תמיד בדיוק הסכום שנשאר.','תשלום מאוחר יותר נרשם עם תאריך, ומי שלא מנהל צריך אישור. אחרי התאריך הוא מופיע ברשימת האיחורים.'],'חברת סליקה וחשבוניות, ומי רשאי לדחות תשלום ולכמה זמן.'],
+[3,'קופה וזיכויים','קופה, מנהל','״זיכוי 200 שקל לגפן״ מכינה, והקופה מאשרת.',['אי אפשר לחייב פעמיים, גם אם המסוף התנתק.','זיכוי לא עובר את מה ששולם, וחוזר באותה דרך.','פיצול תשלום: שווה בשווה, סכום לכל אחד או לפי מה שכל אחד הזמין. יחד תמיד בדיוק הסכום שנשאר.','תשלום מאוחר יותר נרשם עם תאריך, ומי שלא מנהל צריך אישור. אחרי התאריך הוא מופיע ברשימת האיחורים.'],'חברת סליקה וחשבוניות, ומי רשאי לדחות תשלום ולכמה זמן.'],
 [4,'הופעות','קופה, מארחת','אומרת כמה כרטיסים נמכרו ומי עוד לא חתם.',['לא נמכרים יותר כרטיסים ממקומות.','קבוצה עם ארוחה מופיעה מראש במטבח.'],'מספר המקומות וסוגי הכרטיסים.'],
 [4,'צוות ומשמרות','מנהל','״לזמן מחליפים״ מציגה מי פנוי.',['כמה עובדים צריך מחושב לפי האורחים.','תיקון שעות נשמר עם מי, מתי ולמה.'],'כמה אורחים לכל מלצר.'],
 [4,'טיפים ושכר','מנהל, מלצר','״כמה עדי הרוויח לשעה?״ עונה מיד.',['הסכומים של כולם ביחד שווים בדיוק לקופת הטיפים.','מזומן שכבר התקבל יורד מהתשלום.','מי שיצא מתחת למינימום מקבל השלמה.','מנהל יכול להחזיר טיפ ללקוח, והחלוקה מתעדכנת.'],'שיטת החלוקה, באישור רואה חשבון.'],

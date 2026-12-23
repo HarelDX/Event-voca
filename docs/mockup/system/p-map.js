@@ -1,9 +1,26 @@
 // The whole system on one screen: the road of an event, then every screen by who uses it
-V.page('map',{t:'כל המערכת',w:'התחלה',g:0,css:`.road{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.5rem}@media(max-width:1000px){.road{grid-template-columns:repeat(3,minmax(0,1fr))}}
+// screens that open inside another screen, so the gallery shows them too. [name, screen it belongs to, how to open it]
+const click=(id,q)=>[...V.P[id].root.querySelectorAll(q)].find(b=>b.offsetWidth)?.click(),INS=[
+['week','יומן, שבוע','calendar',()=>{V.show('calendar',1);click('calendar','[data-z="w"],[data-p="w"]')}],
+['split','לפצל תשלום','cashier',()=>{const t=DB.tabs.find(t=>!t.kb&&t.L.length)||DB.tabs[0];Object.assign(V.P.cashier.S,{tab:t?.id||null,dt:null,lt:0,a:1});V.show('cashier',1);SPLIT(owes(V.P.cashier.S));document.querySelector('#sheet [data-v="it"]')?.click()}],
+['late','תשלומים באיחור','cashier',()=>{V.P.cashier.S.lt=1;V.show('cashier',1)}],
+['packs','חבילות','tabs',()=>{V.P.tabs.S.v='p';V.show('tabs',1)}],
+['hours','חדרים לפי שעה','rooms',()=>{V.P.rooms.S.v='h';V.show('rooms',1)}],
+...[['ka','חוזה קריוקי'],['li','חוזה לקבוצה'],['ar','חוזה לאמן']].map(([k,t])=>['c'+k,t,'contract',()=>{V.P.contract.S.k=k;V.show('contract',1)}]),
+['new','פותחים חדש','home',()=>{V.show('home',1);NEW.open()}],
+['set','סינון והגדרות','calendar',()=>{V.show('calendar',1);PN.open()}]];
+// opening a screen from the gallery starts it from its usual state
+const OPEN=id=>{const x=INS.find(x=>x[0]==id);if(x)return x[3]();if(id=='cashier')V.P.cashier.S.lt=0;if(id=='tabs')V.P.tabs.S.v='o';if(id=='rooms')V.P.rooms.S.v='n';if(id=='contract')V.P.contract.S.k='ev';V.show(id,1);if(id=='calendar')click('calendar','[data-z="d"],[data-p="d"]')};
+// one picture sheet per device and theme, six in a row, in this order
+const SHOTS=()=>[...V.L.filter(i=>i!='map'),...INS.map(x=>x[0])],SHOT=(sheet,id)=>{const A=SHOTS(),i=A.indexOf(id),R=Math.ceil(A.length/6);return `background-image:url(shots/${sheet}.webp);background-size:600% ${R*100}%;background-position:${i%6*20}% ${(i/6|0)/(R-1)*100}%`};
+V.page('map',{t:'כל המסכים',w:'התחלה',g:0,css:`.road{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:.5rem}@media(max-width:1000px){.road{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .road button{background:var(--b);border-radius:1.3rem;padding:.7rem;min-height:7.2rem;display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:1.05rem;line-height:1.15}.road svg{width:2.3rem;height:2.3rem}.road button:hover{filter:saturate(1.4)}
-.sc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.2rem 1.2rem}.sc button{display:flex;gap:.8rem;align-items:center;padding:.6rem;border-radius:1.1rem;text-align:start}.sc button:hover{background:var(--surf)}
-.sc i{width:2.9rem;height:2.9rem;border-radius:1rem;background:var(--soft);color:var(--prt);display:grid;place-items:center;flex:none}.sc svg{width:1.5rem;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.sc b{display:block}.sc span span{color:var(--mut);font-size:.98rem;line-height:1.25;display:block}`,
-view(){const R=[['leads','לקוח השאיר פרטים','ppl','sky'],['offer','הצעה ותאריך','tag','lemon'],['menu','בוחרים תפריט','bday','peach'],['rsvp','אורחים מאשרים','msg','rose'],['hostess','כניסה לאולם','wed','rose'],['kitchen','המטבח מכין','clock','lemon'],['checker','יוצא לשולחן','check','mint'],['cashier','תשלום','coin','lemon'],['cleaning','האולם מוכן לבא','sleep','lilac']];
- let g='';return `<h1>הדרך של אירוע, מהפנייה ועד הפינוי</h1><p class="sub">לחיצה פותחת את המסך. למשל: אורח שנוסף בכניסה מופיע מיד במטבח.</p><div class="road">${R.map(r=>`<button data-nav="${r[0]}" style="--b:${COL[r[3]][0]}">${pic(r[2],r[3])}<span>${r[1]}</span></button>`).join('')}</div>
- ${V.L.filter(i=>i!='map').map(i=>{const p=V.P[i],h=p.w!=g?`${g?'</div>':''}<h2>${g=p.w}</h2><div class="sc">`:'';return `${h}<button data-nav="${i}"><i><svg viewBox="0 0 24 24"><path d="${NI[i]}"/></svg></i><span><b>${p.t}</b><span>${p.d}</span></span></button>`}).join('')}</div>
- <p class="mu" style="margin-top:1.5rem">דוגמה: חמישי 24 בדצמבר, השעה 20:20. השמות, הסכומים והמספרים לדוגמה בלבד.</p>`},act:{}});
+.tp{display:flex;align-items:center;justify-content:space-between;gap:1rem}.sw2{display:flex;background:var(--surf);border-radius:1.2rem;padding:.25rem;flex:none}.sw2 button{min-height:44px;padding:0 1.1rem;border-radius:1rem;font-weight:600}.sw2 [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gl{display:grid;gap:1.1rem .8rem;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr))}.gl.d{grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}@media(max-width:700px){.gl.p{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gl button{text-align:center;display:block}.gl i{display:block;width:100%;aspect-ratio:8/5;background-repeat:no-repeat;border-radius:1rem;box-shadow:0 0 0 1.5px var(--line);background-color:var(--surf);transition:transform .18s}.gl.p i{aspect-ratio:390/747}.gl b{display:block;margin-top:.45rem;line-height:1.2}@media(hover:hover){.gl button:hover i{transform:translateY(-.25rem);box-shadow:0 0 0 2.5px var(--pri)}}`,
+s:{d:null},view(S){const R=[['leads','לקוח השאיר פרטים','ppl','sky'],['offer','הצעה ותאריך','tag','lemon'],['menu','בוחרים תפריט','bday','peach'],['rsvp','אורחים מאשרים','msg','rose'],['hostess','כניסה לאולם','wed','rose'],['kitchen','המטבח מכין','clock','lemon'],['checker','יוצא לשולחן','check','mint'],['cashier','תשלום','coin','lemon'],['cleaning','האולם מוכן לבא','sleep','lilac']];
+ const d=S.d??=innerWidth>=1100?'d':'p',L=V.L.filter(i=>i!='map').flatMap(i=>[[i,V.P[i].t,V.P[i].w],...INS.filter(x=>x[2]==i).map(x=>[x[0],x[1],V.P[i].w])]),W=[...new Set(L.map(x=>x[2]))],k=document.documentElement.dataset.theme=='dark'?'k':'l';
+ return `<div class="tp"><h1>כל המסכים</h1><div class="sw2"><button data-a="d" data-v="p" aria-pressed="${d=='p'}">טלפון</button><button data-a="d" data-v="d" aria-pressed="${d=='d'}">מחשב</button></div></div><p class="sub">${L.length} מסכים. לחיצה פותחת את המסך עצמו.</p>
+ ${W.map(w=>`<h2>${w}</h2><div class="gl ${d}">${L.filter(x=>x[2]==w).map(x=>`<button data-a="o" data-v="${x[0]}"><i style="${SHOT(d+k,x[0])}"></i><b>${x[1]}</b></button>`).join('')}</div>`).join('')}
+ <h2>הדרך של אירוע, מהפנייה ועד הפינוי</h2><div class="road">${R.map(r=>`<button data-nav="${r[0]}" style="--b:${COL[r[3]][0]}">${pic(r[2],r[3])}<span>${r[1]}</span></button>`).join('')}</div>
+ <p class="mu" style="margin-top:1.5rem">דוגמה: חמישי 24 בדצמבר, השעה 20:20. השמות, הסכומים והמספרים לדוגמה בלבד.</p>`},act:{d(v,S){S.d=v},o(v){OPEN(v);return false}}});
