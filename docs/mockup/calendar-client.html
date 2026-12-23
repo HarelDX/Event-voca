@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>יומן האולמות</title>
-<meta name="claude:search" content="Hebrew mockup of a venue calendar for a client to try. A weekly table has a row per hall and a column per day, every event and free slot is written with exact hours, and each hall keeps one colour. A day view puts the hours down the side and the halls across.">
+<meta name="claude:search" content="Hebrew mockup of a venue calendar for a client to try. Two arrangements can be compared: by hour, with the hours as rows and the hall names appearing at the hour they start, and by hall, with a row per hall. Columns are days, every event and free slot is written with exact hours, and each hall keeps one colour. A day view puts the hours down the side and the halls across.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
 <style>
 /* The approved table: a row per hall in its own colour, a column per day, exact hours in every cell */
@@ -19,7 +19,8 @@ header{padding:12px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;alig
 .o::after{content:"";position:absolute;width:.2em;height:.2em;border-radius:50%;background:#f6c544;top:-.22em;right:-.2em}
 h1{font:800 26px/1.1 Rubik;letter-spacing:-.01em;margin:0}
 .arr{display:flex;gap:6px}.arr button{width:46px;height:46px;border-radius:50%;background:var(--surf);font-size:19px}
-.seg{display:flex;background:var(--surf);border-radius:99px;padding:4px;margin-inline-start:auto}
+.seg{display:flex;background:var(--surf);border-radius:99px;padding:4px}.seg.z{margin-inline-start:auto}.seg.md [aria-pressed=true]{background:var(--pri)}
+.fx{min-height:46px;border-radius:99px;padding:0 18px;font-weight:600;border:2px dashed #9fb2c4}.fx[aria-pressed=true]{background:#e3f1fd;border:2px solid var(--pri);color:var(--pri)}
 .seg button{min-height:44px;border-radius:99px;padding:0 20px;font-weight:700;font-size:17px;color:var(--mut)}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
 #v{flex:1;overflow:auto;border-top:1px solid var(--line);overscroll-behavior:contain;scroll-padding-inline-start:var(--rc)}
 .g{display:grid;width:max-content;min-width:100%}
@@ -40,6 +41,16 @@ h1{font:800 26px/1.1 Rubik;letter-spacing:-.01em;margin:0}
 .f{border:2px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:13px;min-height:44px;padding:5px 9px;width:100%;font-size:15px;font-weight:500;color:var(--mut);text-align:start}
 .f:hover{background:color-mix(in srgb,var(--c) 7%,#fff)}
 .no{color:var(--mut);padding:10px;font-size:15px}
+/* by hour: the hour is the row, the hall name is what you read */
+.hw{--rc:92px;grid-template-columns:var(--rc) repeat(7,var(--dc))}
+.hw .rh{border-bottom:2px solid var(--line);padding:12px 4px;text-align:center;font:800 23px/1 Rubik;font-variant-numeric:tabular-nums}
+.hw .ce{border-bottom:2px solid var(--line)}
+.k{width:100%;border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--c) 14%,#fff);text-align:start;padding:0 0 6px;font-size:15px;line-height:1.3}
+.k strong{display:block;background:var(--c);color:#fff;font-size:18px;font-weight:800;padding:5px 10px;margin-bottom:4px}.k bdi{display:block;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.k bdi,.k span{padding:0 10px}.k span{display:block}
+.k:hover{box-shadow:0 0 0 2px var(--c)}
+.k.fre{background:#fff;border:2px dashed var(--c);padding:4px 0}.k.fre strong{background:none;color:var(--c);padding:0 8px;margin:0;font-size:17px}.k.fre bdi{padding:0 8px;font-weight:500}
+.hd2{grid-template-columns:64px repeat(13,minmax(84px,1fr))}.hd2 .co{border-inline-start:1px solid #eef2f6}.hd2 .co>*{left:2px;right:2px}
+.hd2 .k{display:flex;flex-direction:column}.hd2 .k strong{width:100%;padding:5px 7px;font-size:17px}.hd2 .k span{padding:0 7px;font-size:14px}.hd2 .k bdi{padding:0 5px;font-size:13px;white-space:nowrap;letter-spacing:-.02em}.hd2 .k.fre{align-items:center;justify-content:center;text-align:center}
 /* day: hours on the side */
 .dy{grid-template-columns:64px repeat(13,minmax(146px,1fr))}
 .dy .hd{padding:5px}.dy .hd div{background:var(--c);color:#fff;border-radius:14px;padding:9px 8px;text-align:center;font-size:15px}.dy .hd b{color:#fff;font-size:19px}
@@ -54,13 +65,16 @@ dialog{border:0;border-radius:28px;padding:24px;width:min(420px,calc(100vw - 24p
 dialog h2{margin:0 0 4px;font:800 28px/1.1 Rubik}dialog p{margin:6px 0;font-size:19px}dialog .tg{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:5px 16px;font-weight:700;font-size:17px;margin-bottom:12px}
 dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;border-radius:99px;background:var(--surf);font-weight:700;font-size:19px}dialog .p{background:var(--pri);color:#fff}
 .toast{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}.toast span{padding-inline-start:16px}.toast button{background:#fff;color:var(--ink);border-radius:99px;min-height:44px;padding:0 18px;font-weight:700}
-@media(max-width:700px){:root{--rc:88px;--dc:calc((100vw - 88px)/2)}#v{scroll-snap-type:x proximity}
+@media(max-width:700px){.hw{--rc:66px;--dc:calc((100vw - 66px)/2)}.hw .rh{font-size:19px}.seg.md{order:4;flex:1 0 58%}.seg.md button{flex:1;white-space:nowrap}.fx{order:5;flex:1;padding:0 8px;white-space:nowrap;font-size:15px}
+.hd2{grid-template-columns:52px repeat(13,minmax(0,1fr));width:100%}.hd2 .ax span{font-size:14px}.hd2 .co>*{left:1px;right:1px}
+.hd2 .k,.hd2 .k.fre{writing-mode:vertical-rl;flex-direction:column;border-radius:7px;padding:0;background:var(--c);color:#fff;justify-content:center;align-items:center}.hd2 .k.fre{background:#fff;color:var(--c);border-width:1.5px}.hd2 .k strong{background:none;width:auto;padding:0;margin:0;font-size:15px;white-space:nowrap}.hd2 .k bdi,.hd2 .k span{display:none}:root{--rc:88px;--dc:calc((100vw - 88px)/2)}#v{scroll-snap-type:x proximity}
 header{padding:10px 16px;gap:8px 12px}h1{font-size:21px;order:2}.arr{order:3;margin-inline-start:auto}.seg{padding:3px}.seg button{padding:0 14px;font-size:16px}
 .dy{grid-template-columns:56px repeat(13,calc((100vw - 56px)/2))}
 .rh b{font-size:18px}.rh span{font-size:14px}.rh div{padding:8px;border-radius:13px}.e{padding:7px 9px}.e bdi{font-size:16px}.e b{font-size:15px}.f{font-size:14px;padding:4px 7px}}
 </style></head><body>
 <header><div id="logo"></div><h1 id="h"></h1><div class="arr"><button data-m="-1" aria-label="הקודם">→</button><button data-m="1" aria-label="הבא">←</button></div>
-<div class="seg" role="group" aria-label="תצוגה"><button data-z="w">שבוע</button><button data-z="d">יום</button></div></header>
+<div class="seg md" role="group" aria-label="סידור"><button data-o="h">לפי שעה</button><button data-o="r">לפי אולם</button></div><button class="fx" id="fx">גם פנויים</button>
+<div class="seg z" role="group" aria-label="תצוגה"><button data-z="w">שבוע</button><button data-z="d">יום</button></div></header>
 <main id="v" tabindex="-1"></main>
 <footer>האירועים לדוגמה. לכל אולם צבע קבוע. מסגרת מקווקוות: שעות פנויות, אחרי זמן פינוי והכנה.</footer>
 <dialog id="dg"></dialog><div class="toast" id="ts" role="status" hidden></div>
@@ -115,24 +129,33 @@ const closed=(n,s,e)=>{const w=wd(n);return w==5&&e>16||w==6&&s<18.5};
 const $=i=>document.getElementById(i);
 $('logo').innerHTML='<div class="brand" aria-label="Event Voca"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.5l5 6L19 5.5" stroke="#fff" stroke-width="3.2"/><circle cx="19.5" cy="14.5" r="1.6" fill="#f6c544"/></svg></span><span class="wm"><small>EVENT</small><b>V<i class="o"></i>CA</b></span></div>';
 const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-dt(0))/864e5);
-const S={z:'w',n:23};
+const S={z:'w',o:'h',f:false,n:23};
+const kv=(e,n,st='')=>`<button class="k" style="--c:${CL[e.r]};${st}" data-e="${e.id}" data-n="${n}" aria-label="${RM[e.r][0]}, ${hh(e.s)} עד ${hh(e.e)}, ${e.nm}"><strong>${RM[e.r][0]}</strong>${rng(e.s,e.e)}<span>${e.nm}</span></button>`;
+const kf=(g,r,n,st='')=>`<button class="k fre" style="--c:${CL[r]};${st}" data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}" aria-label="${RM[r][0]} פנוי, ${hh(g[0])} עד ${hh(g[1])}"><strong>${RM[r][0]} פנוי</strong>${rng(...g)}</button>`;
 const rng=(a,b)=>`<bdi>${hh(a)}–${hh(b)}</bdi>`;
 const ev=(e,n,st='')=>`<button class="e ${e.opt?'opt':''}" style="${st}" data-e="${e.id}" data-n="${n}">${rng(e.s,e.e)}<b>${e.nm}</b>${e.g?`${e.g} איש`:''}</button>`;
 const fr=(g,r,n,st='')=>`<button class="f" style="${st}" data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}">פנוי ${rng(...g)}</button>`;
+const colHead=D=>D.map(n=>`<div class="hd" data-col="${n}"><button data-d="${n}" class="${n==TD?'now':''}">${n==TD?'היום':DN[wd(n)]}<b>${dt(n).getDate()}</b></button></div>`).join('');
 function week(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);
  $('h').textContent=`${x.getDate()}${x.getMonth()!=y.getMonth()?' ב'+MN[x.getMonth()]:''}–${y.getDate()} ב${MN[y.getMonth()]}`;
- $('v').innerHTML=`<div class="g wk"><div class="cn"></div>${D.map(n=>`<div class="hd" data-col="${n}"><button data-d="${n}" class="${n==TD?'now':''}">${n==TD?'היום':DN[wd(n)]}<b>${dt(n).getDate()}</b></button></div>`).join('')}${RM.map((m,r)=>`<div class="rh" style="--c:${CL[r]}"><div><b>${m[0]}</b><span>עד ${m[1]}</span></div></div>${D.map(n=>{const I=[...of(n,r).map(e=>[e.s,ev(e,n)]),...usable(n,r).map(g=>[g[0],fr(g,r,n)])].sort((p,q)=>p[0]-q[0]);return `<div class="ce" style="--c:${CL[r]}">${I.map(i=>i[1]).join('')||'<span class="no">אין זמן פנוי</span>'}</div>`}).join('')}`).join('')}</div>`}
+ if(S.o=='h'){const I=D.map(n=>[...day(n).map(e=>[e.s,e.r,kv(e,n)]),...(S.f?RM.flatMap((_,r)=>usable(n,r).map(g=>[g[0],r,kf(g,r,n)])):[])].sort((p,q)=>p[0]-q[0]||p[1]-q[1])),H=[...new Set(I.flat().map(i=>Math.floor(i[0])))].sort((p,q)=>p-q);
+  $('v').innerHTML=`<div class="g hw"><div class="cn"></div>${colHead(D)}${H.map(h=>`<div class="rh">${hh(h)}</div>${I.map(L=>`<div class="ce">${L.filter(i=>Math.floor(i[0])==h).map(i=>i[2]).join('')}</div>`).join('')}`).join('')}</div>`;return}
+ $('v').innerHTML=`<div class="g wk"><div class="cn"></div>${colHead(D)}${RM.map((m,r)=>`<div class="rh" style="--c:${CL[r]}"><div><b>${m[0]}</b><span>עד ${m[1]}</span></div></div>${D.map(n=>{const I=[...of(n,r).map(e=>[e.s,ev(e,n)]),...usable(n,r).map(g=>[g[0],fr(g,r,n)])].sort((p,q)=>p[0]-q[0]);return `<div class="ce" style="--c:${CL[r]}">${I.map(i=>i[1]).join('')||'<span class="no">אין זמן פנוי</span>'}</div>`}).join('')}`).join('')}</div>`}
 function dayV(){const n=S.n,d=dt(n),P=54,[o,c]=hrs(n),A=Math.floor(o),y=t=>(t-A)*P+8,H=(c-A)*P+24,T=[];for(let t=A;t<=c;t++)T.push(t);
  $('h').textContent=`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
+ if(S.o=='h'){const b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;$('v').innerHTML=`<div class="g hd2"><div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>`<div class="co" style="--c:${CL[r]};--h:${P}px;background-position:0 8px">${S.f?usable(n,r).map(g=>kf(g,r,n,b(...g))).join(''):''}${of(n,r).map(e=>kv(e,n,b(e.s,e.e))).join('')}</div>`).join('')}</div>`;return}
  $('v').innerHTML=`<div class="g dy"><div class="cn"></div>${RM.map((m,r)=>`<div class="hd" style="--c:${CL[r]}"><div><b>${m[0]}</b>עד ${m[1]}</div></div>`).join('')}<div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>{const [su,cl]=buf(m[1]),L=of(n,r),b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;
   return `<div class="co" style="--c:${CL[r]};--h:${P}px;background-position:0 8px">${usable(n,r).map(g=>fr(g,r,n,b(...g))).join('')}${L.map((e,i)=>{const p=L[i-1],x=L[i+1],s=Math.max(A,p?p.e+cl:A,e.s-su),z=Math.min(c,x?x.s:c,e.e+cl);return `${s<e.s?`<div class="bf" title="הכנה" style="${b(s,e.s)}"></div>`:''}${ev(e,n,b(e.s,e.e))}${z>e.e?`<div class="bf" title="פינוי" style="${b(e.e,z)}"></div>`:''}`}).join('')}</div>`}).join('')}</div>`}
-function draw(keep){const v=$('v'),x=v.scrollLeft,y=v.scrollTop;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z==S.z));S.z=='w'?week():dayV();
+function draw(keep){const v=$('v'),x=v.scrollLeft,y=v.scrollTop;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z?b.dataset.z==S.z:b.dataset.o==S.o));$('fx').hidden=S.o!='h';$('fx').setAttribute('aria-pressed',S.f);S.z=='w'?week():dayV();
+ v.style.scrollPaddingInlineStart=v.querySelector('.cn,.ax').offsetWidth+'px';
  if(keep){v.scrollLeft=x;v.scrollTop=y}else{v.scrollTop=0;v.scrollLeft=0;if(S.z=='w'){const c=v.querySelector(`[data-col="${S.n}"]`),w=v.querySelector('.cn').offsetWidth;v.scrollLeft=-(v.clientWidth-w-(c.offsetLeft+c.offsetWidth))}}}
 let tt;function toast(m,u){clearTimeout(tt);const b=$('ts');b.innerHTML='<span></span><button>בטל</button>';b.firstChild.textContent=m;b.lastChild.onclick=()=>{u();b.hidden=true;draw(1)};b.hidden=false;tt=setTimeout(()=>b.hidden=true,6000)}
 function pop(r,h){$('dg').style.setProperty('--c',CL[r]);$('dg').innerHTML=`<span class="tg">${kind(RM[r][1])} ${RM[r][0]}</span>${h}`;$('dg').showModal()}
 document.addEventListener('click',x=>{const f=s=>x.target.closest(s);let b;
  if(x.target===$('dg')||f('[data-x]'))return $('dg').close();
  if(b=f('[data-z]')){S.z=b.dataset.z;return draw()}
+ if(b=f('[data-o]')){S.o=b.dataset.o;return draw()}
+ if(f('#fx')){S.f=!S.f;return draw(1)}
  if(b=f('[data-d]')){S.n=+b.dataset.d;S.z='d';return draw()}
  if(b=f('[data-m]')){S.n+=b.dataset.m*(S.z=='w'?7:1);return draw()}
  if(b=f('[data-e]')){const n=+b.dataset.n,e=day(n).find(v=>v.id==b.dataset.e),d=dt(n);return pop(e.r,`<h2>${e.nm}</h2><p>${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}</p><p><b>${rng(e.s,e.e)}</b>${e.g?`, ${e.g} איש`:''}</p><div class="bt"><button data-x>סגור</button></div>`)}
