@@ -109,7 +109,7 @@ act:{m(v,S){S.m=+v;S.q=null;S.new=1},r(v,S){S.r=v;S.q=null;S.new=1;S.l=[]},q(v,S
  cr(v,S){const c=S.q[1],n=V.now,o=document.getElementById('sheet').open;if(c.run()===false)return;if(V.now!=n)return false;if(document.getElementById('sheet').open){S.q=null;return}S.q=['cmd',{...c,t:'בוצע.',s:'',dn:1},S.q[2]];S.new=1},cg(v,S){const c=S.q[1],g=(c.go||c.then)[1];if(typeof g=='object')V.event(g);else V.show(g,1);return false},la(v,S){S.l=S.l.filter(x=>x!=v).concat(v)},
  up(v,S){const I=brief(V.role=='all'?S.r:V.role,!!S.m).I.map(i=>i.id);S.l=[v,...I.filter(x=>x!=v)]},
  gt(v,S){if(v=='calendar'&&S.q[0]=='tomorrow'){}V.back=null;V.show(v,V.P[v].S?1:0);return false},
- of(v){const [g,n,r]=v.split(',').map(Number);Object.assign(V.P.offer.S,{g:Math.max(30,Math.ceil(g/10)*10),n,r,h:2,s:19.5,e:24.5,who:''});V.show('offer',1);return false},
+ of(v){const [g,n,r]=v.split(',').map(Number);Object.assign(V.P.offer.S,{st:0,x:{},dc:0,ph:'',g:Math.max(30,Math.ceil(g/10)*10),n,r,h:2,s:19.5,e:24.5,who:''});V.show('offer',1);return false},
  wa(){V.wa('כל מי שלא ענה','שלום! נשמח לדעת אם תגיעו לחתונה של כהן ולוי ביום חמישי. לחיצה אחת כאן ואתם רשומים.');return false},
  do(v,S){const i=V.P.home.find(v);if(!i)return;if(i.ap)return V.P.home.yes(i.ap);if(i.do)return i.do();if(i.wa)return V.P.home.act.wa();if(i.ask){S.q=[i.ask,undefined,QS[i.ask]];S.new=1;return}if(i.ev){V.event(evById(i.ev));return false}i.pre?.();if(i.go=='event'){V.event(V.cur);return false}V.back='home';V.show(i.go,1);return false},
  no(v){const a=V.P.home.find(v)?.ap;if(!a)return;const i=DB.appr.indexOf(a);DB.appr.splice(i,1);a.nay?.();V.toast('נשאר כמו שהיה. נשלחה תשובה',()=>DB.appr.splice(i,0,a))}},
