@@ -26,7 +26,7 @@ const SCAN={
 // Every entrance is its own door: an event in a hall, or a show. A door has its own list, its own count and its own codes.
 // An event has tables only when it was arranged with tables. A show always sits by tables, and the table is written on the ticket.
 const GATE={
- seated:e=>(DB.seat??={})[e.id]??!['corp','conf','eng'].includes(e.ty),
+ seated:e=>(DB.seat??={})[e.id]??!['corp','conf'].includes(e.ty),
  // example lists for events that have no real list in this mockup
  ev(e){return e.id==HERO?DB.guests:(DB.gl??={})[e.id]??=[...Array(9)].map((_,i)=>({i,n:priv(e)?`${FIRST[Math.floor(hv(e,20+i)*10)]} ${FAM[(i*5+e.r*3)%14]}`:`${FIRST[(i*3+e.r)%10]} ${FAM[Math.floor(hv(e,40+i)*14)]}`,q:priv(e)?1+Math.floor(hv(e,60+i)*5):1,t:1+(i*3+e.r)%Math.max(2,tables(e)),st:'yes',in:0,al:''}))},
  sh(h){return(DB.tk??={})[h.id]??=[...h.gr.map(g=>[g[0],g[1],'קבוצה']),['נועה וגיא',2,'כרטיס רגיל'],['משפחת סויסה',5,'כרטיס עם ארוחה'],['איתמר דהן',2,'כרטיס רגיל'],['יעל ברוך',4,'כרטיס עם ארוחה'],['דור אוחיון',1,'כרטיס רגיל'],['מיכל ושי',2,'כרטיס רגיל'],['הילה שלום',6,'כרטיס עם ארוחה']].reduce((o,[n,q,tk],i)=>{const k=Math.max(1,Math.ceil(q/10)),t=o.t;o.t+=k;o.L.push({i,n,q,tk,t:k>1?`${t} עד ${t+k-1}`:t,st:'yes',in:0,al:'',h:h.id});return o},{t:1,L:[]}).L},
