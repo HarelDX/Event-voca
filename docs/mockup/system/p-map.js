@@ -3,6 +3,7 @@
 const click=(id,q)=>[...V.P[id].root.querySelectorAll(q)].find(b=>b.offsetWidth)?.click(),INS=[
 ['week','יומן, שבוע','calendar',()=>{V.show('calendar',1);click('calendar','[data-z="w"],[data-p="w"]')}],
 ['split','לפצל תשלום','cashier',()=>{const t=DB.tabs.find(t=>!t.kb&&t.L.length)||DB.tabs[0];Object.assign(V.P.cashier.S,{tab:t?.id||null,dt:null,lt:0,ls:0,a:1});V.show('cashier',1);SPLIT(owes(V.P.cashier.S));document.querySelector('#sheet [data-v="it"]')?.click()}],
+['scan','סריקה בכניסה','hostess',()=>{V.show('hostess',1);SCAN.cam()}],
 ['late','תשלומים באיחור','cashier',()=>{V.P.cashier.S.lt=1;V.show('cashier',1)}],
 ['packs','חבילות','tabs',()=>{V.P.tabs.S.v='p';V.show('tabs',1)}],
 ['hours','חדרים לפי שעה','rooms',()=>{V.P.rooms.S.v='h';V.show('rooms',1)}],

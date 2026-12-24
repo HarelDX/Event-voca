@@ -26,7 +26,7 @@ const LDS={
  all:()=>LDS.L.filter(l=>l.s!='lost').sort((a,b)=>b.q-a.q||(a.s=='won')-(b.s=='won')),
  what:l=>`${LB[l.t]}, ${num(l.g)} איש, ${l.w}`,
  wa(l){V.wa(l.n,`שלום ${l.n}, תודה שפניתם לווקה לגבי ${LB[l.t]}. מתי נוח שנדבר?`)},
- offer(l){Object.assign(V.P.offer.S,{st:0,x:{},pr:{},pp:null,dc:0,who:l.n,ph:l.ph,ty:l.t,g:l.g,n:null,r:-1,lead:l});V.show('offer',1)},
+ offer(l){Object.assign(V.P.offer.S,{st:0,x:{},pr:{},pp:null,dc:0,who:l.n,ph:l.ph,ty:l.t,g:l.g,n:null,w:l.w,r:-1,lead:l});V.show('offer',1)},
  // the call itself is made from the phone. here it is only asked how it went, and the answer decides the next step
  go(l){const d=LDS.DO[l.s];if(l.s=='offer')return LDS.offer(l);if(l.s=='won'){V.P.contract.inp.k(l.t,V.P.contract.S);return V.show('contract',1)}LDS.card(l,1)},
  card(l,ask){const d=LDS.DO[l.s];V.sheet(`<span class="tg">${LDS.st(l)[1]}</span><h2>${esc(l.n)}</h2><p>${LDS.what(l)}, כ-${nis(l.v)}</p><p class="m">${esc(l.y)}. הגיעו דרך ${esc(l.f)}.</p>${l.s=='tour'&&ask?'':`<p style="font:800 1.5rem Rubik;margin-top:.6rem"><a href="tel:${l.ph}" style="color:var(--prt)"><bdi dir="ltr">${l.ph}</bdi></a></p>`}${d[2]?`<h3>${d[1]}</h3><div class="pkl">${d[2].map((a,i)=>`<button data-s="a" data-v="${i}"><b>${a[0]}</b><span>${a[3]}</span></button>`).join('')}</div>`:''}<h3>להעביר לשלב</h3><div class="wr">${LDS.ST.map(s=>`<button data-s="mv" data-v="${s[0]}" aria-pressed="${s[0]==l.s}">${s[1]}</button>`).join('')}</div><div class="ft"><button class="b ${d[2]?'':'p'}" data-s="${d[2]?'of':'go'}">${d[2]?'הצעת מחיר':d[0]}</button><button class="b" data-s="wa">וואטסאפ</button><button class="b" data-s="x">סגירה</button></div>`,COL[LDS.st(l)[2]][2],{
