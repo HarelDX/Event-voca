@@ -9,10 +9,12 @@ const click=(id,q)=>[...V.P[id].root.querySelectorAll(q)].find(b=>b.offsetWidth)
 ...[['ka','חוזה קריוקי'],['li','חוזה לקבוצה'],['ar','חוזה לאמן']].map(([k,t])=>['c'+k,t,'contract',()=>{V.P.contract.S.k=k;V.show('contract',1)}]),
 ['cpay','הלקוח משלם','client',()=>{V.asClient({});V.P.client.act.py(0,V.P.client.S)}],
 ['cdebt','לקוח עם חוב','client',()=>V.asClient({dt:'d1'})],
+['hall','תצוגת אולם','waiter',()=>{Object.assign(V.P.waiter.S,{at:null,v:'m',pl:HERO,rv:1,q:''});V.show('waiter',1)}],
+['hord','הזמנה באולם','waiter',()=>{const S=V.P.waiter.S,id=WTR.ev(3)?.id||HERO;S.C[id+'|12']=[{n:'פרגית בגריל',k:2,w:''},{n:'קולה',k:2,w:''},{n:'אנטריקוט',k:1,w:'מדיום',...(WTR.paid({e:evById(id)},'אנטריקוט')?{pay:1}:{})}];Object.assign(S,{at:{k:'e',id,tb:12},cat:'',sel:-1,tk:0,who:'tb'});V.show('waiter',1)}],
 ['new','פותחים חדש','home',()=>{V.show('home',1);NEW.open()}],
 ['set','סינון והגדרות','calendar',()=>{V.show('calendar',1);PN.open()}]];
 // opening a screen from the gallery starts it from its usual state
-const OPEN=id=>{const x=INS.find(x=>x[0]==id);if(x)return x[3]();if(id=='menu')V.asC=0;if(id=='client')return V.asClient({});if(id=='cashier')Object.assign(V.P.cashier.S,{lt:0,ls:1});if(id=='products')Object.assign(V.P.products.S,{k:'bar',q:''});if(id=='tabs')V.P.tabs.S.v='l';if(id=='rooms')V.P.rooms.S.v='n';if(id=='contract')V.P.contract.S.k='ev';V.show(id,1);if(id=='calendar')click('calendar','[data-z="d"],[data-p="d"]')};
+const OPEN=id=>{const x=INS.find(x=>x[0]==id);if(x)return x[3]();if(id=='menu')V.asC=0;if(id=='client')return V.asClient({});if(id=='cashier')Object.assign(V.P.cashier.S,{lt:0,ls:1});if(id=='products')Object.assign(V.P.products.S,{k:'bar',q:''});if(id=='tabs')V.P.tabs.S.v='l';if(id=='waiter')Object.assign(V.P.waiter.S,{at:null,v:'l',g:'',q:''});if(id=='floor')Object.assign(V.P.floor.S,{k:HERO,sel:-1});if(id=='rooms')V.P.rooms.S.v='n';if(id=='contract')V.P.contract.S.k='ev';V.show(id,1);if(id=='calendar')click('calendar','[data-z="d"],[data-p="d"]')};
 // every screen, grouped by who uses it, each followed by what opens inside it
 const PAGES=()=>{const L=V.L.filter(i=>i!='map').flatMap(i=>[[i,V.P[i].t,V.P[i].w],...INS.filter(x=>x[2]==i).map(x=>[x[0],x[1],V.P[i].w])]);return[...new Set(L.map(x=>x[2]))].flatMap(w=>L.filter(x=>x[2]==w))};
 // one picture sheet per device and theme, six in a row, in this order
