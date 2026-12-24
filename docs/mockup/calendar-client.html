@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יומן האולמות</title>
+<meta name="claude:search" content="Hebrew mockup of a venue calendar for a client to try. Two arrangements can be compared: by hour, with the hours as rows and the hall names appearing at the hour they start, and by hall, with a row per hall. On a phone the whole day and the whole week each fit one screen, with hall names written across. Columns are days, every event and free slot is written with exact hours, and each hall keeps one colour. A day view puts the hours down the side and the halls across.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+/* The approved table: a row per hall in its own colour, a column per day, exact hours in every cell */
+:root{color-scheme:light;--ink:#141a20;--mut:#5b6673;--surf:#f1f5f9;--line:#e3e9ef;--pri:#1673c8;--rc:132px;--dc:minmax(164px,1fr)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{height:100dvh}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.3 Rubik,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #1f8fe8;outline-offset:2px}
+header{padding:12px max(16px,2vw);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;flex:none}
+.brand{display:inline-flex;align-items:center;gap:.4em;direction:ltr;font-size:22px}
+.mk{width:1.5em;height:1.5em;border-radius:.46em;background:#1f8fe8;display:grid;place-items:center}.mk svg{width:1em}
+.wm{display:flex;flex-direction:column;line-height:.9}.wm small{font:700 .34em Rubik;letter-spacing:.66em;color:var(--mut);margin-bottom:.25em}
+.wm b{font-weight:800;display:flex;align-items:center}.o{width:.7em;height:.7em;border-radius:50%;border:.16em solid #1f8fe8;margin:0 .04em;position:relative}
+.o::after{content:"";position:absolute;width:.2em;height:.2em;border-radius:50%;background:#f6c544;top:-.22em;right:-.2em}
+h1{font:800 26px/1.1 Rubik;letter-spacing:-.01em;margin:0}
+.arr{display:flex;gap:6px}.arr button{width:46px;height:46px;border-radius:50%;background:var(--surf);font-size:19px}
+.seg{display:flex;background:var(--surf);border-radius:99px;padding:4px}.seg.z{margin-inline-start:auto}.seg.md0 [aria-pressed=true]{background:var(--pri);color:#fff!important}
+.fx{min-height:46px;border-radius:99px;padding:0 18px;font-weight:600;border:2px dashed #9fb2c4}.fx[aria-pressed=true]{background:#e3f1fd;border:2px solid var(--pri);color:var(--pri)}
+.seg button{min-height:44px;border-radius:99px;padding:0 20px;font-weight:700;font-size:17px;color:var(--mut)}.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+#v{flex:1;overflow:auto;border-top:1px solid var(--line);overscroll-behavior:contain;scroll-padding-inline-start:var(--rc)}
+.g{display:grid;width:max-content;min-width:100%}
+.wk{grid-template-columns:var(--rc) repeat(7,var(--dc))}
+.hd{position:sticky;top:0;z-index:3;background:#fff;border-bottom:2px solid var(--line);padding:6px}
+.hd button,.cr{width:100%;border-radius:16px;padding:6px;text-align:center;line-height:1.1;font-weight:600;color:var(--mut)}
+.hd button:hover{background:var(--surf)}.hd b{display:block;font:800 28px/1.1 Rubik;color:var(--ink)}
+.hd .now{background:var(--ink);color:#fff}.hd .now b{color:inherit}
+.cn{position:sticky;top:0;inset-inline-start:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
+.rh{position:sticky;inset-inline-start:0;z-index:2;background:#fff;padding:4px 0 4px 6px;padding-inline:6px 6px}
+.rh div{background:var(--hf);color:var(--hk);border-radius:16px;height:100%;min-height:76px;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.rh b{font-size:20px;font-weight:800}.rh span{font-size:15px}
+.ce{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:5px;display:flex;flex-direction:column;gap:5px;scroll-snap-align:start}
+.e{background:color-mix(in srgb,var(--c) 20%,#fff);border-radius:13px;padding:8px 11px;text-align:start;width:100%;line-height:1.28}
+.e:hover{box-shadow:0 0 0 2px var(--c)}.e bdi,.f bdi{font-variant-numeric:tabular-nums;white-space:nowrap}
+.e b{display:block;font-weight:800;font-size:16px;color:color-mix(in srgb,var(--c) 82%,#000)}.e bdi{font-weight:600;font-size:15px;display:block;text-align:right}
+.e.opt{background:#fff;border:2px solid var(--c)}
+.f{border:2px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:13px;min-height:44px;padding:5px 9px;width:100%;font-size:15px;font-weight:500;color:var(--mut);text-align:start}
+.f:hover{background:color-mix(in srgb,var(--c) 7%,#fff)}
+.no{color:var(--mut);padding:10px;font-size:15px}
+/* by hour: the hour is the row, the hall name is what you read */
+.hw{--rc:92px;grid-template-columns:var(--rc) repeat(7,var(--dc))}
+.hw .rh{border-bottom:2px solid var(--line);padding:12px 4px;text-align:center;font:800 23px/1 Rubik;font-variant-numeric:tabular-nums}
+.hw .ce{border-bottom:2px solid var(--line)}
+.k{width:100%;border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--c) 14%,#fff);text-align:start;padding:0 0 6px;font-size:15px;line-height:1.3}
+.k strong{display:block;background:var(--hf);color:var(--hk);font-size:18px;font-weight:800;padding:5px 10px;margin-bottom:4px}.k .til{font-weight:700;font-variant-numeric:tabular-nums}.k .hl{display:block;padding:0 10px}
+.k:hover{box-shadow:0 0 0 2px var(--c)}
+.k.fre{background:#fff;border:2px dashed var(--c);padding:4px 0}.k.fre strong{background:none;color:var(--c);padding:0 8px;margin:0;font-size:17px}.k.fre .til{padding:0 8px;font-weight:500}
+
+
+/* day: hours on the side */
+.dy{grid-template-columns:64px repeat(13,minmax(146px,1fr))}
+.dy .hd{padding:5px}.dy .hd div{background:var(--hf);color:var(--hk);border-radius:14px;padding:9px 8px;text-align:center;font-size:15px}.dy .hd b{color:inherit;font-size:19px}
+.ax{position:sticky;inset-inline-start:0;z-index:2;background:#fff}
+.ax span{position:absolute;inset-inline-start:0;width:100%;text-align:center;transform:translateY(-50%);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;color:var(--mut)}.ax span:first-child{transform:none}
+.co{position:relative;border-inline-start:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--h));scroll-snap-align:start}
+.co>*{position:absolute;left:4px;right:4px;width:auto;overflow:hidden}
+.co .e{display:flex;flex-direction:column;align-items:flex-start}.co .f{display:grid;place-content:center;text-align:center;min-height:0;background:#fff}
+.bf{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--c) 24%,#fff) 0 4px,transparent 4px 9px);border-radius:8px}
+footer{flex:none;padding:8px 16px;font-size:14px;color:var(--mut);border-top:1px solid var(--line)}
+dialog{border:0;border-radius:28px;padding:24px;width:min(420px,calc(100vw - 24px));color:var(--ink)}dialog::backdrop{background:#0f1b2a66}
+dialog h2{margin:0 0 4px;font:800 28px/1.1 Rubik}dialog p{margin:6px 0;font-size:19px}dialog .tg{display:inline-block;background:var(--c);color:#fff;border-radius:99px;padding:5px 16px;font-weight:700;font-size:17px;margin-bottom:12px}
+dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;border-radius:99px;background:var(--surf);font-weight:700;font-size:19px}dialog .p{background:var(--pri);color:#fff}
+.toast{position:fixed;z-index:9;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}.toast span{padding-inline-start:16px}.toast button{background:#fff;color:var(--ink);border-radius:99px;min-height:44px;padding:0 18px;font-weight:700}
+.ph,.pb{display:none}
+/* day board, same idea on every device: only hours that have events get a row, halls that start together sit side by side,
+   and the row height is worked out so the whole day fits the screen */
+.wb{display:flex;flex-direction:column;min-height:100%}
+.wb .wr{display:grid;grid-template-columns:2.7rem minmax(0,1fr);align-items:center;width:100%;border-bottom:1px solid var(--line);padding:4px .35rem 4px .3rem;text-align:start;flex:1 0 auto}
+.wb .dn{text-align:center;color:var(--mut);font-size:.92rem;line-height:1.05;border-radius:.8rem;padding:.3rem 0;align-self:start;position:sticky;top:.2rem}.wb .dn b{display:block;font:800 1.5rem/1.1 Rubik;color:var(--ink)}.wb button.dn{min-height:44px}.wb button.dn:hover{background:var(--surf)}
+.wb .now .dn b{background:var(--ink);color:#fff;border-radius:.6rem;padding:.1rem 0}
+.fd{padding:.2rem .6rem .8rem}
+.ln{display:grid;grid-template-columns:4rem minmax(0,1fr);align-items:start;border-top:1px solid var(--line);padding:2px 0}.ln em{font:800 1.08rem/1.05 Rubik;font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink);min-height:var(--h);display:grid;align-content:center;white-space:nowrap}.ln em small{font:500 max(11px,.82rem)/1.1 Rubik;color:var(--mut)}
+.ln>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.fl .ln{grid-template-columns:4rem minmax(0,1fr);border:0;padding:1px 0}.fl .ln em{font-size:max(12.5px,.95rem)}.fl p{margin:0;color:var(--mut)}
+.t{background:var(--hf);color:var(--hk);border-radius:min(.7rem,calc(var(--h)*.28));min-height:var(--h);padding:0 .5rem 0 .45rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4rem;white-space:nowrap;overflow:hidden;line-height:1.15;text-align:start;font-style:normal;font-size:var(--fn);width:100%}
+.t b{font-weight:800}.t span{overflow:hidden;font-weight:400}.t bdi{font-weight:600;font-variant-numeric:tabular-nums}.t.lg{grid-column:1/-1}button.t:hover{box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--c)}
+.t.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+
+
+/* month */
+.mo{display:flex;flex-direction:column;min-height:100%;padding:0 max(.6rem,1vw) .6rem}.mw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;position:sticky;top:0;background:var(--bg,#fff);z-index:1;padding:.35rem 0}.mw span{text-align:center;color:var(--mut);font-weight:600;font-size:1rem}
+.mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(6.4rem,1fr);gap:4px;flex:1}
+.md{background:var(--card,#fff);border-radius:.8rem;padding:.35rem .4rem;display:flex;flex-direction:column;gap:3px;text-align:start;overflow:hidden;min-width:0}button.md:hover{box-shadow:0 0 0 2px var(--pri)}.md.oo{background:none}.md.oo .mh b{color:var(--mut);font-weight:500}.mh{display:flex;align-items:center;justify-content:space-between}.mh b{font:800 1.1rem/1.5 Rubik;min-width:1.6rem;text-align:center;border-radius:.5rem}.mh i{font-style:normal;color:var(--mut);font-size:.95rem;font-weight:600}.md.now .mh b{background:var(--ink);color:#fff}
+.mr{color:var(--mut);font-weight:600;font-size:.92rem;padding:0 .3rem}.ml.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.ml{display:flex;gap:.3rem;background:var(--hf);color:var(--hk);border-radius:.4rem;padding:.05rem .35rem;font-size:.92rem;line-height:1.4;white-space:nowrap;overflow:hidden}.ml b{font-weight:700}.ml bdi,.ml b{flex:none}@media(max-width:1000px){.ml bdi{display:none}}.ml u{text-decoration:none;overflow:hidden;text-overflow:ellipsis}
+.pm .mg{grid-auto-rows:minmax(3.5rem,auto);flex:none;gap:3px}.pm .md{padding:.2rem .15rem .3rem;border-radius:.7rem;align-items:center;gap:2px}.pm .mh{flex-direction:column;gap:0}.pm .mh b{font-size:1.12rem;line-height:1.35}.pm .mh i{font-size:.86rem;line-height:1.1}.mb{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:2.6rem}.mb i{width:.36rem;height:.36rem;border-radius:50%}.pm .md[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--pri)}.mq{font:700 1.2rem Rubik;margin:.8rem .1rem .3rem}.pm .fd{padding:.1rem 0 .8rem}
+header .arr button{min-width:44px;min-height:44px}.flb{min-height:44px;border-radius:6.1875rem;padding:0 1.125rem;font-weight:600;background:var(--surf);display:inline-flex;align-items:center;gap:.45rem}.flb svg{width:1.3rem;height:1.3rem}.flb em{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;min-width:1.45em;text-align:center;font-weight:700;padding:0 .3em}.pt .flb{flex:none;position:relative;padding:0;justify-content:center;width:3.1rem;height:3.1rem;border-radius:50%}.pt .flb em{position:absolute;top:-.3rem;inset-inline-start:-.3rem;font-size:.9rem;line-height:1.45}.flb.on{box-shadow:inset 0 0 0 2px var(--pri)}
+.fln{display:flex;align-items:center;gap:.6rem;padding:.3rem max(1rem,2vw);background:var(--soft,#e3f1fd);font-weight:600;flex:none}.fln span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fln button{min-height:44px;padding:0 .8rem;font-weight:700;color:var(--pri)}
+/* free halls: one line per hall with the hours it is really empty */
+.fv{display:grid;gap:.4rem;padding:.5rem .6rem}
+.fr{display:grid;grid-template-columns:5.7rem minmax(0,1fr);background:color-mix(in srgb,var(--c) 11%,#fff);border-radius:1rem;overflow:hidden;min-height:3.3rem}
+.fr .nm{background:var(--hf);color:var(--hk);padding:.4rem .7rem;display:flex;flex-direction:column;justify-content:center;line-height:1.15;font-size:max(13px,.95rem)}.fr .nm b{font-size:1.4rem;font-weight:800}
+.fr div{display:flex;flex-wrap:wrap;gap:.3rem;padding:.25rem .4rem;align-items:center}
+.fr button{background:#fff;color:color-mix(in srgb,var(--c) 85%,#000);border-radius:99px;min-height:2.75rem;padding:0 .6rem;font-weight:700;font-size:1.06rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fr button:hover{box-shadow:0 0 0 2px var(--c)}
+.fv p{margin:.3rem .2rem;color:var(--mut);font-size:1.05rem}
+@media(min-width:701px){.fd{padding:.2rem max(1rem,2vw)}.ln{grid-template-columns:4.6rem minmax(0,1fr)}.ln em{font-size:1.25rem}.ln>div{grid-template-columns:repeat(auto-fill,minmax(11.6rem,1fr));gap:4px}.t.lg{grid-column:span 2}
+.hw{width:100%;--rc:4rem;--h:2.1rem;--fn:max(12px,.93rem);grid-template-columns:var(--rc) repeat(7,minmax(0,1fr))}.hw .ce{padding:2px;gap:2px;border-bottom-width:1px}.hw .rh{font-size:1.15rem;padding:.5rem .2rem;border-bottom-width:1px}.hw .t{grid-template-columns:minmax(0,1fr) auto;gap:0 .3rem;padding:.08rem .45rem;border-radius:.55rem;line-height:1.12}.hw .t bdi{grid-area:1/2}.hw .t span{grid-area:2/1/3/3;white-space:normal}
+.fv{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;padding:16px max(16px,2vw)}.fv p{grid-column:1/-1}.fr{min-height:84px}}
+
+@media(min-width:701px) and (max-width:1150px){header{gap:8px 12px}header .brand{font-size:19px}h1{font-size:22px}.seg button{padding:0 13px;font-size:16px}
+}
+@media(min-width:701px) and (max-width:900px){header .brand{display:none}}
+@media(max-height:520px) and (min-width:701px){footer,header .brand{display:none}header{padding:6px 12px}.seg button,.fx,.flb{min-height:44px}.arr button{width:44px;height:44px}}
+/* phone: every size is in rem and rem follows the screen width, so 320 and 430 keep the same proportions */
+@media(max-width:700px){html{font-size:clamp(13.2px,4.103vw,19px)}
+header,footer{display:none}
+.ph{display:block;flex:none;padding:.5rem .75rem .55rem}
+.pt{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.pt b{font:800 1.6rem/1.1 Rubik;letter-spacing:-.01em;text-align:center}
+.pt button{width:3.1rem;height:3.1rem;border-radius:50%;background:var(--surf);font-size:1.2rem;flex:none}
+.ps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;margin-top:.5rem}
+.ps button{border-radius:1rem;padding:.3rem 0 .35rem;font-size:.95rem;font-weight:500;color:var(--mut);line-height:1.1}.ps b{display:block;font:800 1.45rem/1.15 Rubik;color:var(--ink)}
+.ps .now{box-shadow:inset 0 0 0 2px #b9c7d5}.ps [aria-pressed=true]{background:var(--ink);color:#fff}.ps [aria-pressed=true] b{color:inherit}
+.pb{display:grid;grid-template-columns:repeat(3,1fr);flex:none;border-top:1px solid var(--line);padding:.4rem .5rem;gap:.3rem;background:#fff}
+.pb button{min-height:3.3rem;border-radius:1.1rem;font-weight:700;font-size:1.12rem;color:var(--mut);display:grid;place-items:center;gap:.1rem;align-content:center;line-height:1}.pb svg{width:1.5rem;height:1.5rem}
+.pb [aria-pressed=true]{background:#e3f1fd;color:#0f5595}
+.ls{padding:.6rem .75rem 1.5rem}
+.hr{display:grid;grid-template-columns:4.1rem minmax(0,1fr);gap:.6rem;padding:.55rem 0;border-top:1px solid var(--line)}.hr h2{margin:0;font:800 1.36rem/1 Rubik;position:sticky;top:.7rem;align-self:start;padding-top:.8rem;font-variant-numeric:tabular-nums}
+.hr div{display:grid;gap:.5rem}
+.q{background:var(--hf);color:var(--hk);border-radius:1.25rem;padding:.7rem 1rem;width:100%;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.1rem 1rem;line-height:1.12}
+.q strong{font-size:1.8rem;font-weight:800;letter-spacing:-.01em}.q .hl{grid-column:1;grid-row:2;font-size:1.25rem;font-weight:500}.q .til{font-variant-numeric:tabular-nums}.q .ex{grid-column:2;grid-row:1/3;justify-self:end;text-align:end;font-size:1.05rem;line-height:1.3}
+.em{font-size:1.3rem;text-align:center;padding:3rem 0}
+.pb{grid-template-columns:repeat(5,1fr)}
+/* week: a band per day, hall names flow in hour order; the size that fits the screen is found by measuring */
+dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:2rem 2rem 0 0;padding:1.5rem 1.25rem 1.5rem}dialog h2{font-size:2.1rem}dialog p{font-size:1.4rem}dialog .tg{font-size:1.4rem}dialog button{font-size:1.35rem;min-height:3.8rem}
+.toast{bottom:5rem;font-size:1.05rem;width:calc(100vw - 1.5rem);justify-content:space-between}}
+</style></head><body>
+<header><div id="logo"></div><h1 id="h"></h1><div class="arr"><button data-m="-1" aria-label="הקודם">→</button><button data-m="1" aria-label="הבא">←</button></div>
+<div class="seg md0" role="group" aria-label="סידור"><button data-o="h">לפי שעה</button><button data-o="r">לפי אולם</button><button data-o="l">רשימה</button></div><button class="fx" id="fx">מה פנוי</button><button class="flb" data-fl hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>סינון<em hidden></em></button>
+<div class="seg z" role="group" aria-label="תצוגה"><button data-z="m">חודש</button><button data-z="w">שבוע</button><button data-z="d">יום</button></div></header>
+<div class="ph"><div class="pt"><button data-m="-1" aria-label="הקודם">→</button><b id="h2"></b><button data-m="1" aria-label="הבא">←</button><button class="flb" data-fl hidden aria-label="סינון"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><em hidden></em></button></div><div class="ps" id="ps"></div></div>
+<div class="fln" id="fln" hidden></div>
+<main id="v" tabindex="-1"></main>
+<footer>האירועים לדוגמה. לכל אולם צבע קבוע. שעה שאין בה אירוע לא מופיעה. שעות פנויות מחושבות אחרי זמן פינוי והכנה.</footer>
+<nav class="pb" aria-label="תצוגה"><button data-p="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h9M4 10h16M4 15h12M4 20h7"/></svg>יום</button><button data-p="w"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M9.3 10v10M14.7 10v10"/></svg>שבוע</button><button data-p="m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM4 10h16M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg>חודש</button><button data-p="l"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v6H4zM4 14h16v6H4z"/></svg>רשימה</button><button data-p="f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>פנויים</button></nav>
+<dialog id="dg"></dialog><div class="toast" id="ts" role="status" hidden></div>
+<script>
+{
+// rooms: name, seats, floor-row
+const RM=[['גפן',450,0],['תמר',400,0],['אלון',350,1],['ורד',260,1],['זית',220,1],['תאנה',200,2],['רימון',180,2],['שקד',120,2],['לילך',100,2],['דקל',80,3],['נרקיס',40,3],['כלנית',30,3],['חצב',20,3]];
+// one fixed soft colour per room, the same in day, week, month and drawer; hues are spread so neighbours differ
+const CL=RM.map((_,i)=>`oklch(${i%2?.53:.47} .1 ${Math.round((250+i*138.46)%360)})`);
+// the same hue as a pastel with dark ink. halls whose hues are neighbours differ in lightness too. PAS.on=0 brings the full colours back
+const PAS={on:1},PH0=(h,k=0)=>[`oklch(calc(var(--pl,.89) - ${k?.04:0}) ${k?.078:.062} ${h})`,`oklch(.31 .085 ${h})`];
+const HP=RM.map((_,i)=>PH0(Math.round((250+i*138.46)%360),i*5%13%2));
+const HC=r=>`--c:`+CL[r]+`;--hf:${PAS.on?HP[r][0]:CL[r]};--hk:${PAS.on?HP[r][1]:'#fff'}`;
+const kind=c=>c<=40?'חדר':'אולם';
+const wt=c=>Math.pow(c,.6);
+const buf=c=>c>=300?[1.25,.75]:c>=150?[1,.5]:c>=60?[.5,.5]:[.25,.25]; // setup, clear (hours)
+const LB={wed:'חתונה',bar:'בר מצווה',bat:'בת מצווה',eng:'אירוסין',corp:'ערב חברה',brit:'ברית',conf:'כנס',bday:'יום הולדת'};
+const FAM=['כהן','לוי','מזרחי','פרץ','ביטון','אברהם','דהן','אזולאי','חדד','עמר','גבאי','שלום','אוחיון','סויסה'];
+const SM=['פגישת זוג','טעימות תפריט','התארגנות כלה','ישיבת הנהלה','סדנה'];
+const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'],MN=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+const dt=n=>new Date(2026,11,1+n);
+const wd=n=>dt(n).getDay();
+const hh=t=>{const m=Math.round(t*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+// the client as people say it: the family or company, without the kind of event
+const cname=e=>e.nm.replace(/^(חתונה|בר מצווה|בת מצווה|ברית|אירוסין|יום הולדת( \d+)?|ערב חברה|ערב(?= (חברת|צוות)))\s+/,'');
+// the client's name, always. an event whose name does not say who booked it takes the name from the contact
+const cust=e=>{const c=cname(e);return e.opt||typeof contact!='function'||e.ct||c!=e.nm||FAM.some(f=>c.includes(f))?c:contact(e).n.split(' ').slice(1).join(' ')};
+const num=n=>n.toLocaleString('he-IL');
+const rnd=(a,b,c)=>{let s=(Math.abs(a)*7919+b*104729+c*1299709+17)%2147483647;for(let i=0;i<4;i++)s=s*48271%2147483647;return s/2147483647};
+const PK=[ // Thursday 24.12, the day everything turns over: room, start, end, type, name, guests
+[0,9,12.5,'conf','כנס חינוך',380],[0,19.5,25,'wed','חתונה כהן–לוי',440],[1,12.5,16.25,'bar','בר מצווה דהן',310],[1,19.5,25,'wed','חתונה אזולאי',380],
+[2,9.5,13,'conf','כנס רפואה',290],[2,19.5,24.5,'wed','חתונה חדד',330],[3,9,11.5,'brit','ברית מזרחי',130],[3,13,16.5,'bat','בת מצווה שלום',190],[3,19.5,24,'corp','ערב חברת נוף',240],
+[4,12,15.5,'bar','בר מצווה פרץ',200],[4,19.5,24.5,'wed','חתונה ביטון',210],[5,8.5,11,'brit','ברית אברהם',90],[5,12.5,15.5,'bday','יום הולדת 70 עמר',140],[5,18.5,23,'eng','אירוסין גבאי',170],
+[6,10,13,'conf','יום עיון מורים',150],[6,19,23.5,'bat','בת מצווה סויסה',160],[7,9,11.5,'brit','ברית לוי',80],[7,13,16,'bday','יום הולדת אוחיון',100],[7,18,22,'eng','אירוסין כהן',110],
+[8,8.5,10.5,'brit','ברית דהן',60],[8,12,14.5,'bday','יום הולדת 60 פרץ',80],[8,19.5,23,'corp','ערב צוות אורן',90],[9,9.5,12.5,'conf','הדרכת עובדים',60],[9,13.25,16.5,'bat','בת מצווה עמר',80],[9,18.5,22.5,'bday','יום הולדת 40 לוי',70],
+[10,9,11,'corp','ישיבת הנהלה',24],[10,12,14,'corp','טעימות תפריט',30],[10,16,18.5,'wed','התארגנות חתן',20],[10,19.5,22,'corp','סדנת יין',36],[11,10,12,'corp','פגישת ספקים',14],[11,15.5,18.75,'wed','התארגנות כלה',12],[11,19.5,21.5,'corp','ארוחת הנהלה',26],
+[12,9,10,'corp','פגישת זוג',4],[12,11,12,'corp','פגישת זוג',4],[12,14,16.5,'wed','איפור כלה',8],[12,17.5,21,'corp','חדר VIP',16]];
+const EV={};
+function day(n){if(EV[n])return EV[n];const L=[];let id=0;const add=(r,s,e,ty,nm,g)=>L.push({id:n+'_'+id++,r,s,e,ty,nm,g});
+ if(n==23)PK.forEach(p=>add(...p));
+ else{const w=wd(n),P={m:[.35,.3,.45,.35,.5,.5,0],n:[.25,.2,.3,.25,.5,.75,0],e:[.5,.4,.6,.5,.85,0,.8]};
+ RM.forEach(([,c],r)=>{const q=k=>rnd(n,r,k),gs=k=>{const u=c<=40?2:10;return Math.max(4,Math.round(c*(.6+.38*q(k))/u)*u)},f=k=>FAM[Math.floor(q(k)*14)];
+  if(c<=40){[[9,11],[12,14],[16,18],[19,21.5]].forEach(([s,e],i)=>{const p=i==3?P.e[w]:i?P.n[w]:P.m[w];if(!(w==5&&i>1)&&q(20+i)<p)add(r,s,e,'corp',SM[Math.floor(q(30+i)*5)],gs(40+i))});return}
+  const fr=w==5;
+  if(q(1)<P.m[w]&&!(fr&&c>=300)){const t=c>=200?'conf':'brit';add(r,fr?8.5:9,fr?10.5:11.5,t,LB[t]+' '+f(2),gs(3))}
+  if(q(4)<P.n[w]){const t=['bar','bat','bday'][Math.floor(q(5)*3)];add(r,fr?12:13.5,fr?15:16.5,t,LB[t]+' '+f(6),gs(7))}
+  if(q(8)<P.e[w]){const t=c>=200?(q(9)<.75?'wed':'corp'):['eng','bday','corp','bat'][Math.floor(q(9)*4)];const s=w==6?20:19+Math.floor(q(10)*3)*.25;add(r,s,s+(c>=200?5:4),t,LB[t]+' '+f(11),gs(12))}})}
+ return EV[n]=L}
+const of=(n,r)=>day(n).filter(e=>e.r==r).sort((a,b)=>a.s-b.s);
+const need=r=>buf(RM[r][1])[0]+buf(RM[r][1])[1];
+const hrs=n=>wd(n)==5?[8,16]:wd(n)==6?[18.5,26]:[8,26];
+// real empty windows of a room: after the last event was cleared, until setup of the next one
+function gaps(n,r){const [su,cl]=buf(RM[r][1]),[o,c]=hrs(n);let x=o;const G=[];for(const e of of(n,r)){if(e.s-su>x)G.push([x,e.s-su]);x=Math.max(x,e.e+cl)}if(c>x)G.push([x,c]);return G}
+// one rule for every "free" on screen: a new event can start in this part of the day and still end, with its own setup and clearing
+const PR=[[8,11.75,3],[12,16.75,3],[17,21,4]];
+function openIn(n,r,i,g){const [su,cl]=buf(RM[r][1]),[o,c]=hrs(n),[a,b,len]=PR[i],s=Math.max(a,g[0]+(g[0]>o?su:0));return s<=b&&s+(RM[r][1]<=40?1.5:len)<=g[1]-(g[1]<c?cl:0)}
+const usable=(n,r)=>gaps(n,r).filter(g=>[0,1,2].some(i=>openIn(n,r,i,g)));
+const closed=(n,s,e)=>{const w=wd(n);return w==5&&e>16||w==6&&s<18.5};
+
+const $=i=>document.getElementById(i);
+$('logo').innerHTML='<div class="brand" aria-label="Event Voca"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.5l5 6L19 5.5" stroke="#fff" stroke-width="3.2"/><circle cx="19.5" cy="14.5" r="1.6" fill="#f6c544"/></svg></span><span class="wm"><small>EVENT</small><b>V<i class="o"></i>CA</b></span></div>';
+const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-dt(0))/864e5);
+const PH=matchMedia('(max-width:700px)');
+const S={z:'w',o:'h',f:false,n:23,p:'d'};
+// the row already says when it starts, so a card carries one time only, the end, next to the hall
+const til=t=>`<span class="til"><bdi>${hh(t)}</bdi></span>`;
+const rng=(a,b)=>`<bdi>${hh(a)}–${hh(b)}</bdi>`;
+const ev=(e,n,st='')=>`<button class="e ${e.opt?'opt':''}" style="${st}" data-e="${e.id}" data-n="${n}"><b>${cust(e)}</b>${rng(e.s,e.e)}${e.g?`${e.g} איש`:''}</button>`;
+const fr=(g,r,n,st='')=>`<button class="f" style="${st}" data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}">פנוי ${rng(...g)}</button>`;
+const colHead=D=>D.map(n=>`<div class="hd" data-col="${n}"><button data-d="${n}" class="${n==TD?'now':''}">${n==TD?'היום':DN[wd(n)]}<b>${dt(n).getDate()}</b></button></div>`).join('');
+function week(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);
+ $('h').textContent=`${x.getDate()}${x.getMonth()!=y.getMonth()?' ב'+MN[x.getMonth()]:''}–${y.getDate()} ב${MN[y.getMonth()]}`;
+ if(S.o=='h')return weekP();
+ $('v').innerHTML=`<div class="g wk"><div class="cn"></div>${colHead(D)}${RM.map((m,r)=>`<div class="rh" style="${HC(r)}"><div><b>${m[0]}</b><span>עד ${m[1]}</span></div></div>${D.map(n=>{const I=[...of(n,r).map(e=>[e.s,ev(e,n)]),...usable(n,r).map(g=>[g[0],fr(g,r,n)])].sort((p,q)=>p[0]-q[0]);return `<div class="ce" style="${HC(r)}">${I.map(i=>i[1]).join('')||'<span class="no">אין זמן פנוי</span>'}</div>`}).join('')}`).join('')}</div>`}
+function dayV(){if(S.o=='l'&&!PH.matches){const d=dt(S.n);$('h').textContent=`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;return listV()}const n=S.n,d=dt(n),[o,c]=hrs(n),A=Math.floor(o),P=54,y=t=>(t-A)*P+8,H=(c-A)*P+24,T=[];for(let t=A;t<=c;t++)T.push(t);
+ $('h').textContent=`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
+ if(S.o=='h')return dayP();
+ $('v').innerHTML=`<div class="g dy"><div class="cn"></div>${RM.map((m,r)=>`<div class="hd" style="${HC(r)}"><div><b>${m[0]}</b>עד ${m[1]}</div></div>`).join('')}<div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>{const [su,cl]=buf(m[1]),L=of(n,r),b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;
+  return `<div class="co" style="${HC(r)};--h:${P}px;background-position:0 8px">${usable(n,r).map(g=>fr(g,r,n,b(...g))).join('')}${L.map((e,i)=>{const p=L[i-1],x=L[i+1],s=Math.max(A,p?p.e+cl:A,e.s-su),z=Math.min(c,x?x.s:c,e.e+cl);return `${s<e.s?`<div class="bf" title="הכנה" style="${b(s,e.s)}"></div>`:''}${ev(e,n,b(e.s,e.e))}${z>e.e?`<div class="bf" title="פינוי" style="${b(e.e,z)}"></div>`:''}`}).join('')}</div>`}).join('')}</div>`}
+function listV(){$('v').innerHTML=BRIEF.html(S.n,day(S.n))}
+// one screen: draw, measure, and take the largest size that needs no scrolling
+const rem=()=>parseFloat(getComputedStyle(document.documentElement).fontSize);
+function fit(el,max,min,set){const v=$('v');let h=Math.round(max);for(;h>min;h--){set(h);if(el.offsetHeight<=v.clientHeight)break}set(Math.max(h,Math.ceil(min)))}
+// a card reads: hall, client, end time. The hour it starts stands once, in a fixed column at the side
+const chip=(e,n,tag='button')=>`<${tag} class="t ${e.opt?'fre':''}" style="${HC(e.r)}" ${tag=='button'?`data-n="${n}" data-e="${e.id}" aria-label="${RM[e.r][0]}, ${cust(e)}, ${hh(e.s)} עד ${hh(e.e)}"`:''}><b>${RM[e.r][0]}</b><span>${cust(e)}</span><bdi>${hh(e.e)}</bdi></${tag}>`;
+const byHour=L=>[...new Set(L.map(e=>e.s))].sort((a,b)=>a-b).map(h=>[h,L.filter(e=>e.s==h).sort((a,b)=>a.r-b.r)]);
+const lines=(n,tag)=>byHour(day(n)).map(([h,L])=>`<div class="ln"><em>${hh(h)}<small>${L.length==1?'אירוע אחד':L.length+' אירועים'}</small></em><div>${L.map(e=>chip(e,n,tag)).join('')}</div></div>`).join('');
+// a long name gets a slightly smaller size instead of being cut
+const snug=el=>{const N=[...el.querySelectorAll('.t span')];for(let i=0;i<4;i++){const o=N.filter(x=>x.scrollWidth>x.clientWidth);if(!o.length)return;o.map(x=>[x,parseFloat(getComputedStyle(x).fontSize)]).forEach(([x,z])=>x.style.fontSize=Math.max(11.5,z*.94)+'px')}N.filter(x=>x.scrollWidth>x.clientWidth).forEach(x=>x.parentNode.classList.add('lg'))};
+const size=(el,k)=>h=>{el.style.setProperty('--h',h+'px');el.style.setProperty('--fn',Math.max(12,Math.min(h*k,1.2*rem()))+'px');el.style.setProperty('--ft',Math.max(12,Math.min(h*k*.86,1.02*rem()))+'px')};
+function dayP(){const f=lines(S.n);$('v').innerHTML=f?`<div class="fd">${f}</div>`:'<p class="em">אין אירועים ביום הזה</p>';
+ const el=document.querySelector('.fd');if(el){fit(el,PH.matches?40:46,PH.matches?30:31,size(el,.42));snug(el)}}
+function freeV(){const n=S.n,d=dt(n),F=RM.map((m,r)=>[m,r,usable(n,r)]),A=F.filter(x=>x[2].length),B=F.filter(x=>!x[2].length);$('h').textContent=`פנוי ב${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
+ $('v').innerHTML=`<div class="fv">${A.map(([m,r,G])=>`<div class="fr" style="${HC(r)}"><span class="nm"><b>${m[0]}</b>עד ${m[1]}</span><div>${G.map(g=>`<button data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}" aria-label="${m[0]} פנוי, ${hh(g[0])} עד ${hh(g[1])}">${rng(...g)}</button>`).join('')}</div></div>`).join('')||'<p>היום מלא. אין אולם עם מספיק זמן לעוד אירוע.</p>'}${A.length&&B.length?`<p>אין מספיק זמן היום: ${B.map(x=>x[0][0]).join(', ')}</p>`:''}</div>`}
+function weekP(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);
+ $('h').textContent=`${x.getDate()}${x.getMonth()!=y.getMonth()?' ב'+MN[x.getMonth()]:''}–${y.getDate()} ב${MN[y.getMonth()]}`;
+ if(!PH.matches){const I=D.map(n=>day(n)),H=[...new Set(I.flat().map(e=>e.s))].sort((p,q)=>p-q);
+  $('v').innerHTML=`<div class="g hw"><div class="cn"></div>${colHead(D)}${H.map(h=>`<div class="rh">${hh(h)}</div>${D.map((n,i)=>`<div class="ce">${I[i].filter(e=>e.s==h).sort((p,q)=>p.r-q.r).map(e=>chip(e,n)).join('')}</div>`).join('')}`).join('')}</div>`;return}
+ $('v').innerHTML=`<div class="wb">${D.map(n=>`<button data-d="${n}" class="wr ${n==TD?'now':''}" aria-label="${DN[wd(n)]} ${dt(n).getDate()}, ${day(n).length} אירועים"><span class="dn">${'אבגדהוש'[wd(n)]}׳<b>${dt(n).getDate()}</b></span><div class="fl">${lines(n,'i')||'<p>אין אירועים</p>'}</div></button>`).join('')}</div>`;
+ const w=document.querySelector('.wb');size(w,.5)(24);snug(w)}
+// month: the three largest events of every day by hour, hall and client, and how many more there are. A tap opens the day
+function month(){const f=dt(S.n);f.setDate(1);const a=S.n-dt(S.n).getDate()+1,last=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),s=a-wd(a),w=Math.ceil((wd(a)+last)/7),D=[...Array(w*7)].map((_,i)=>s+i),ph=PH.matches;
+ $('h').textContent=`${MN[f.getMonth()]} ${f.getFullYear()}`;
+ const cell=n=>{const d=dt(n),o=d.getMonth()!=f.getMonth(),L=o?[]:day(n),H=RM.map((m,r)=>[r,L.filter(e=>e.r==r)]).filter(x=>x[1].length),c=L.length;
+  return `<button class="md ${o?'oo':''} ${n==TD?'now':''} ${c?'':'no0'}" data-d="${n}" ${ph?`aria-pressed="${n==S.n}"`:''} aria-label="${DN[wd(n)]} ${d.getDate()} ב${MN[d.getMonth()]}, ${c==1?'אירוע אחד':c+' אירועים'}"><span class="mh"><b>${d.getDate()}</b>${c?`<i>${c}${ph?'':c==1?' אירוע':' אירועים'}</i>`:''}</span>${ph?`<span class="mb">${H.map(([r])=>`<i style="background:${PAS.on?`oklch(.72 .13 ${Math.round((250+r*138.46)%360)})`:CL[r]}"></i>`).join('')}</span>`:`${(c<5?L:[...L].sort((x,y)=>(y.g||0)-(x.g||0)||x.r-y.r).slice(0,3)).slice().sort((x,y)=>x.s-y.s||x.r-y.r).map(e=>`<span class="ml ${e.opt?'fre':''}" style="${HC(e.r)}"><bdi>${hh(e.s)}</bdi><b>${RM[e.r][0]}</b><u>${cust(e)}</u></span>`).join('')}${c<5?'':`<span class="mr">עוד ${c-3}</span>`}`}</button>`};
+ $('v').innerHTML=`<div class="mo ${ph?'pm':''}"><div class="mw">${DN.map(x=>`<span>${ph?x[0]+'׳':x}</span>`).join('')}</div><div class="mg" style="--w:${w}">${D.map(cell).join('')}</div>${ph?`<h2 class="mq">${DN[wd(S.n)]}, ${dt(S.n).getDate()} ב${MN[dt(S.n).getMonth()]}</h2><div class="fd">${lines(S.n)||'<p class="em">אין אירועים ביום הזה</p>'}</div>`:''}</div>`;
+ if(ph){const el=document.querySelector('.fd');size(el,.36)(44);snug(el)}}
+function phone(keep){const v=$('v'),x=v.scrollLeft,y=v.scrollTop,d=dt(S.n),a=S.n-d.getDay();S.o='h';S.z=S.p=='w'?'w':S.p=='m'?'m':'d';
+ $('ps').parentNode.querySelector('.ps').hidden=S.p=='w'||S.p=='m';$('ps').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button data-d="${a+i}" class="${a+i==TD?'now':''}" aria-pressed="${a+i==S.n}" aria-label="${DN[i]} ${dt(a+i).getDate()}">${'אבגדהוש'[i]}׳<b>${dt(a+i).getDate()}</b></button>`).join('');
+ document.querySelectorAll('.pb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.p));
+ S.p=='l'?listV():S.p=='f'?freeV():S.p=='w'?weekP():S.p=='m'?month():dayP();$('h2').textContent=S.p=='w'||S.p=='m'?$('h').textContent:S.p=='f'?`מה פנוי ב${DN[d.getDay()]}`:`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
+ v.style.scrollPaddingInlineStart='';if(keep)v.scrollTop=y;else v.scrollTop=0;v.scrollLeft=0}
+function draw(keep){if(PH.matches)return phone(keep);const v=$('v'),x=v.scrollLeft,y=v.scrollTop;document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z?b.dataset.z==S.z:b.dataset.o==S.o));$('fx').setAttribute('aria-pressed',S.f);document.querySelector('.md0').hidden=S.z=='m'&&!S.f;S.f?freeV():S.z=='m'?month():S.z=='w'?week():dayV();
+ v.style.scrollPaddingInlineStart=(v.querySelector('.cn')?.offsetWidth||0)+'px';
+ if(keep){v.scrollLeft=x;v.scrollTop=y}else{v.scrollTop=0;v.scrollLeft=0;if(S.z=='w'&&v.querySelector('.cn')){const c=v.querySelector(`[data-col="${S.n}"]`),w=v.querySelector('.cn').offsetWidth;v.scrollLeft=-(v.clientWidth-w-(c.offsetLeft+c.offsetWidth))}}}
+let tt;function toast(m,u){clearTimeout(tt);const b=$('ts');b.innerHTML='<span></span><button>בטל</button>';b.firstChild.textContent=m;b.lastChild.onclick=()=>{u();b.hidden=true;draw(1)};b.hidden=false;tt=setTimeout(()=>b.hidden=true,6000)}
+function pop(r,h){$('dg').style.setProperty('--c',CL[r]);$('dg').innerHTML=`<span class="tg">${kind(RM[r][1])} ${RM[r][0]}</span>${h}`;$('dg').showModal()}
+document.addEventListener('click',x=>{const f=s=>x.target.closest(s);let b;
+ if(x.target===$('dg')||f('[data-x]'))return $('dg').close();
+ if(b=f('[data-z]')){S.f=false;S.z=b.dataset.z;if(S.z=='w'&&S.o=='l')S.o='h';return draw()}
+ if(b=f('[data-o]')){S.f=false;S.o=b.dataset.o;if(S.o=='l')S.z='d';return draw()}
+ if(b=f('[data-p]')){S.p=b.dataset.p;return draw()}
+ if(f('#fx')){S.f=!S.f;if(S.f)S.z='d';return draw()}
+ if(b=f('[data-d]')){const c=b.classList.contains('oo');S.n=+b.dataset.d;if(S.p=='m'&&PH.matches)return draw(!c);S.z='d';if(S.p=='w')S.p='d';return draw()}
+ if(b=f('[data-m]')){if(S.z=='m'){const d=dt(S.n),x=new Date(d.getFullYear(),d.getMonth()+ +b.dataset.m+1,0).getDate(),q=new Date(d.getFullYear(),d.getMonth()+ +b.dataset.m,Math.min(d.getDate(),x));S.n+=Math.round((q-d)/864e5)}else S.n+=b.dataset.m*(S.z=='w'?7:1);return draw()}
+ if(b=f('[data-e]')){const n=+b.dataset.n,e=day(n).find(v=>v.id==b.dataset.e),d=dt(n);return pop(e.r,`<h2>${e.nm}</h2><p>${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}</p><p><b>${rng(e.s,e.e)}</b>${e.g?`, ${e.g} איש`:''}</p><div class="bt"><button data-x>סגור</button></div>`)}
+ if(b=f('[data-f]')){const r=+b.dataset.f,n=+b.dataset.n,g=[+b.dataset.a,+b.dataset.b],d=dt(n);pop(r,`<h2>פנוי ${rng(...g)}</h2><p>${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}, עד ${RM[r][1]} איש</p><div class="bt"><button class="p" id="sv">שמור לי את השעות</button><button data-x>סגור</button></div>`);
+  $('sv').onclick=()=>{const [su,cl]=buf(RM[r][1]),[o,c]=hrs(n),e={id:'o'+Date.now(),r,s:g[0]+(g[0]>o?su:0),e:g[1]-(g[1]<c?cl:0),nm:'שמור',g:0,opt:1};day(n).push(e);$('dg').close();draw(1);toast(`${RM[r][0]} נשמר ל-${hh(e.s)}–${hh(e.e)}`,()=>EV[n]=EV[n].filter(v=>v!==e))}}});
+PH.addEventListener('change',()=>draw());let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>draw(1),120)});
+draw();
+}
+</script></body></html>

@@ -1,0 +1,182 @@
+<title>Event Voca · סגנון אפליקציה</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday consumer-app polish, like the best Israeli/Nordic ordering apps, but our own
+   IDEA browsing the evening like browsing restaurants: big illustrated cover cards, bold names, one status pill each
+   PICTURE the owner's evening on computer and phone: rails of "waiting for you" and a grid of hall cards with illustrated covers
+   COLOUR clean white, light grey surfaces, our own friendly sky blue as the one brand colour, pastel covers per event type
+   TYPE Rubik 800 for big headings, 500-600 for names, 400 for text
+   LAYOUT intro on top; desktop artboard + phone; stacked when narrow */
+:root{color-scheme:light;--bg:#fff;--surf:#f4f6f8;--ink:#141a20;--mut:#6b7480;--line:#eceff2;--pri:#1f8fe8;--priSoft:#e6f3fd;--warn:#b86e00;--warnSoft:#fff1d9;--ok:#1f9d5c;
+ --rose:#fde3e6;--roseM:#f5a9b8;--roseI:#c2506a;--lemon:#fcf1c4;--lemonM:#f6d55e;--lemonI:#a8820a;--sky:#dcebfb;--skyM:#a3cbf3;--skyI:#3f74b0;--mint:#daf2e3;--mintM:#93d8b0;--mintI:#2f8558;--peach:#fde3cf;--peachM:#f7b98c;--peachI:#c06a2c;--lilac:#ebe3fa;--lilacM:#c8b2f0;--lilacI:#7652b8;--warnM:#f4c36a;--warnI:#b86e00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--surf);color:var(--ink);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,36px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1500px;margin:auto}
+h1{font:800 clamp(32px,4.6vw,52px)/1.05 Rubik;margin:0;letter-spacing:-.02em}
+.lead{color:var(--mut);margin:8px 0 0;max-width:66ch}
+.boards{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;margin-top:24px;align-items:start}
+.fit{position:relative;width:100%;overflow:hidden;border-radius:20px;box-shadow:0 30px 60px -36px #0004}
+.art{position:absolute;top:0;right:0;transform-origin:top right}
+.phone{width:100%;max-width:300px;justify-self:center;border-radius:46px;padding:9px;background:#141a20;box-shadow:0 30px 60px -30px #0006}
+.phone .fit{border-radius:38px;box-shadow:none}
+.cap{font-size:15px;color:var(--mut);margin-top:10px;text-align:center}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:28px}
+.notes div{background:var(--bg);border-radius:18px;padding:16px 18px}
+.notes b{display:block;font-weight:700;margin-bottom:2px}.notes span{color:var(--mut);font-size:16px}
+@media(max-width:980px){.boards{grid-template-columns:minmax(0,1fr)}}
+/* app */
+.d,.m{direction:rtl;background:var(--bg);color:var(--ink);font-family:Rubik,sans-serif;overflow:hidden;position:relative}
+.d{width:1280px;height:800px;display:flex;flex-direction:column}
+.tb{display:flex;align-items:center;gap:16px;padding:16px 32px}
+.lg{display:flex;align-items:center;gap:10px;font:800 22px Rubik;letter-spacing:-.02em;color:var(--pri)}
+.lg i{width:38px;height:38px;border-radius:12px;background:var(--pri);display:grid;place-items:center}
+.lg svg{width:22px;height:22px}
+.sr{flex:1;max-width:520px;height:48px;border-radius:999px;background:var(--surf);display:flex;align-items:center;gap:10px;padding:0 18px;color:var(--mut);font-size:16px}
+.sr svg,.loc svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.loc{display:flex;align-items:center;gap:8px;height:48px;border-radius:999px;background:var(--priSoft);color:var(--pri);padding:0 18px;font-weight:600;font-size:15px}
+.av{margin-inline-start:auto;width:44px;height:44px;border-radius:50%;background:var(--peach);display:grid;place-items:center;font-weight:700;color:var(--peachI);position:relative}
+.av b{position:absolute;top:-2px;left:-2px;width:18px;height:18px;border-radius:50%;background:#e5484d;color:#fff;font-size:11px;display:grid;place-items:center;border:2px solid #fff}
+.body{flex:1;padding:4px 32px 24px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.chips{display:flex;gap:8px}
+.chip{display:flex;align-items:center;gap:8px;height:42px;border-radius:999px;background:var(--surf);padding:0 16px 0 8px;font-size:15px;font-weight:500;white-space:nowrap}
+.chip .ci{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.chip .ci svg{width:22px;height:22px}
+.chip.on{background:var(--ink);color:#fff}
+.chip.on .ci{background:#ffffff22}
+h2{font:800 30px/1.1 Rubik;letter-spacing:-.02em;margin:0;display:flex;align-items:center;gap:12px}
+h2 small{font:500 15px Rubik;color:var(--mut);letter-spacing:0}
+.sh{display:flex;justify-content:space-between;align-items:end}
+.sh a{font-size:15px;font-weight:600;color:var(--pri);background:var(--priSoft);border-radius:999px;padding:6px 14px}
+.rail{display:grid;grid-template-columns:1fr 1fr .8fr;gap:14px}
+.tc{border-radius:20px;background:var(--surf);display:grid;grid-template-columns:84px 1fr;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.tc:hover,.hc:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px #0005}
+.tc .cv{display:grid;place-items:center}.tc .cv svg{width:52px;height:52px}
+.tc .tx{padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.tc .w{font-size:13px;color:var(--mut)}.tc p{margin:0 0 8px;font-size:15.5px;font-weight:500;line-height:1.35}
+.tc .bt{display:flex;gap:6px;margin-top:auto}
+.btn{height:40px;border-radius:999px;padding:0 18px;display:inline-grid;place-items:center;font-weight:700;font-size:15px;background:#fff;cursor:pointer;transition:transform .12s;user-select:none}
+.btn:active{transform:scale(.94)}
+.btn.p{background:var(--pri);color:#fff}
+.tc.ok{grid-template-columns:84px 1fr;background:#e7f6ee}.tc.ok .tx{justify-content:center;font-weight:700;color:var(--ok)}
+.auto{border-radius:20px;background:var(--priSoft);padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:var(--pri)}
+.auto b{font:800 34px/1 Rubik}.auto span{font-size:14px;color:#2b5f8f}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.hc{border-radius:20px;overflow:hidden;background:#fff;transition:transform .2s,box-shadow .2s;cursor:pointer}
+.hc .cv{height:104px;border-radius:20px;position:relative;overflow:hidden;display:grid;place-items:center}
+.hc .cv svg.big{width:74px;height:74px;position:relative;z-index:1;transition:transform .3s}
+.hc:hover .cv svg.big{transform:rotate(-6deg) scale(1.08)}
+.hc .cv .pt{position:absolute;inset:0;width:100%;height:100%}
+.pill{position:absolute;top:10px;right:10px;z-index:2;background:#fff;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px;box-shadow:0 2px 6px #0001}
+.pill.st{right:auto;left:10px}
+.pill.late{background:var(--warn);color:#fff}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.hc .in{padding:10px 4px 2px}
+.hc .t{font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc .s{font-size:14px;color:var(--mut);display:flex;gap:6px;align-items:center}
+.hc .s b{color:var(--ink);font-weight:600}
+.pb{height:5px;border-radius:9px;background:var(--surf);margin-top:7px;overflow:hidden}.pb i{display:block;height:100%;border-radius:9px;background:var(--pri)}
+.hc.att .pb i{background:var(--warn)}
+.ico{fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+/* phone */
+.m{width:390px;height:844px;display:flex;flex-direction:column}
+.m .sb{display:flex;justify-content:space-between;padding:16px 28px 2px;font-weight:600;font-size:15px}
+.m .in2{flex:1;padding:8px 16px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.m .top{display:flex;justify-content:space-between;align-items:center}
+.m .top .loc{height:40px;font-size:14px;padding:0 14px}
+.m .sr{height:46px;max-width:none}
+.m h2{font-size:26px}
+.m .chips{overflow:hidden}
+.m .rail{grid-template-columns:1fr}
+.m .tc p{font-size:15px}
+.m .grid{grid-template-columns:1fr 1fr;gap:10px}
+.m .hc .cv{height:92px}.m .hc .cv svg.big{width:58px;height:58px}
+.m .hc .t{font-size:15px}.m .hc .s{font-size:12.5px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:8px 8px 26px;background:#fff}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12.5px;color:var(--mut);font-weight:500}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs .on{color:var(--pri);font-weight:700}
+.cf{position:absolute;width:9px;height:13px;border-radius:3px;pointer-events:none;z-index:5;animation:cf 1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes cf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){.cf{display:none}.tc,.hc,.hc .cv svg.big{transition:none}}
+.brand{display:inline-flex;align-items:center;gap:.4em;direction:ltr;color:var(--ink)}
+.brand .mk{width:1.55em;height:1.55em;border-radius:.48em;background:var(--pri);display:grid;place-items:center;box-shadow:0 .25em .5em -.25em var(--pri);flex:none}
+.brand .mk svg{width:1em;height:1em}
+.brand .wm{display:flex;flex-direction:column;line-height:.9;align-items:flex-start}
+.brand .wm small{font:700 .32em Rubik;letter-spacing:.72em;color:var(--mut);margin:0 0 .28em .1em}
+.brand .wm b{font:800 1em Rubik;letter-spacing:.01em;display:flex;align-items:center}
+.brand .o{width:.7em;height:.7em;border-radius:50%;border:.16em solid var(--pri);margin:0 .04em;position:relative;display:inline-block;box-sizing:border-box}
+.brand .o::after{content:"";position:absolute;width:.2em;height:.2em;border-radius:50%;background:#f6c544;top:-.22em;right:-.2em}
+.brand.inv{color:#fff}.brand.inv .wm small{color:#ffffffb0}.brand.inv .mk{background:#fff;box-shadow:none}.brand.inv .mk svg path{stroke:var(--pri)}.brand.inv .o{border-color:#fff}
+.logos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-top:22px}
+.logos>div{border-radius:22px;display:grid;place-items:center;min-height:150px;padding:20px}
+.logos .l1{background:#fff;overflow:hidden}.logos .l2{background:var(--pri)}.logos .l3{background:var(--ink)}
+.logos .l3 .brand{color:#fff}.logos .l3 .brand .wm small{color:#ffffff99}
+.app-icon{width:96px;height:96px;border-radius:26px;background:var(--pri);display:grid;place-items:center;box-shadow:0 14px 28px -14px var(--pri)}
+.app-icon svg{width:58px;height:58px}
+@media(max-width:700px){.logos{grid-template-columns:1fr 1fr}.logos .l1{grid-column:span 2}}
+</style>
+
+<div dir="rtl" lang="he">
+<header class="band" style="padding-bottom:0"><div class="wrap">
+ <h1>בסגנון אפליקציות צרכניות</h1>
+ <div class="logos" id="logos"></div>
+ <p class="lead" style="margin-top:20px">בהשראת אפליקציות כמו Wolt ו-Tabit, אבל עם זהות משלנו: לבן נקי, כחול אחד מזוהה, כותרות גדולות ומודגשות, וכרטיסי אולם עם "תמונת שער" מאוירת לכל אירוע, כמו כרטיס של מסעדה באפליקציה. לחצו "לעדכן" או "לאשר".</p>
+</div></header>
+<main class="band"><div class="wrap">
+ <div class="boards">
+  <div><div class="fit" id="fd"><div class="art" id="desk" style="width:1280px;height:800px"></div></div><div class="cap">מחשב · מסך הערב של הבעלים</div></div>
+  <div><div class="phone"><div class="fit" id="fm"><div class="art" id="mob" style="width:390px;height:844px"></div></div></div><div class="cap">טלפון · אותו מסך</div></div>
+ </div>
+ <div class="notes">
+  <div><b>כרטיסים עם תמונת שער</b><span>כל אולם נראה כמו כרטיס מסעדה: איור גדול של סוג האירוע, שם מודגש ושורה אחת של מידע.</span></div>
+  <div><b>תגית אחת שאומרת הכל</b><span>"חי", "עיקרית", "מאחר 22 דק׳". כמו תגית זמן המשלוח: מבט אחד ויודעים.</span></div>
+  <div><b>חיפוש וסינון בראש</b><span>שורת חיפוש גדולה ושבבים לפי סוג אירוע, בדיוק כמו בחירת קטגוריה באפליקציה.</span></div>
+  <div><b>כחול אחד, הרבה לבן</b><span>הכחול מסמן רק מה שלוחצים עליו. כל השאר לבן ואפור בהיר, נקי ונעים.</span></div>
+ </div>
+</div></main>
+</div>
+
+<script>
+{
+const ICO={wed:'<circle cx="12" cy="19" r="7" stroke="var(--k)" stroke-width="3.6"/><circle cx="12" cy="19" r="7" stroke="var(--f)" stroke-width="1.5"/><circle cx="20" cy="19" r="7" stroke="var(--k)" stroke-width="3.6"/><circle cx="20" cy="19" r="7" stroke="var(--f)" stroke-width="1.5"/><path d="M16.5 4h7l2.3 3.2-5.8 5.6-5.8-5.6z" fill="#fff" stroke="var(--k)" stroke-width="1.7"/><path d="M6.5 4.5l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="var(--f)" stroke="var(--k)" stroke-width="1.2"/>',bar:'<path d="M16 3.5l10.5 17.8H5.5z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M16 28.5L5.5 10.7h21z" fill="var(--f)" fill-opacity=".55" stroke="var(--k)" stroke-width="1.8"/><circle cx="12.5" cy="12.8" r="1.6" fill="#fff"/>',bat:'<path d="M5.5 23.5l-1.5-13 6.5 5.5L16 7l5.5 9 6.5-5.5-1.5 13z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><rect x="5" y="23.5" width="22" height="4.5" rx="2" fill="var(--k)"/><circle cx="16" cy="18" r="2" fill="#fff" stroke="var(--k)" stroke-width="1.3"/><circle cx="4" cy="10" r="1.8" fill="#fff" stroke="var(--k)" stroke-width="1.3"/><circle cx="28" cy="10" r="1.8" fill="#fff" stroke="var(--k)" stroke-width="1.3"/>',conf:'<rect x="10.5" y="3" width="11" height="16" rx="5.5" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M10.5 9.5h11M10.5 13.5h11" stroke="var(--k)" stroke-width="1.2" opacity=".45"/><path d="M6.5 15a9.5 9.5 0 0 0 19 0M16 24.5V29M11.5 29h9" stroke="var(--k)" stroke-width="1.8"/><path d="M13.5 6.5v3" stroke="#fff" stroke-width="2"/><path d="M28 7c1.3 1.5 1.3 4 0 5.5M3.8 7c-1.3 1.5-1.3 4 0 5.5" stroke="var(--k)" stroke-width="1.5" opacity=".6"/>',brit:'<path d="M13.5 18.5L6 26" stroke="var(--k)" stroke-width="4"/><path d="M13.5 18.5L6 26" stroke="var(--f)" stroke-width="1.6"/><circle cx="5.5" cy="26.5" r="2.8" fill="#fff" stroke="var(--k)" stroke-width="1.7"/><circle cx="19.5" cy="12" r="8.5" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="16.5" cy="9.5" r="1.6" fill="#fff"/><circle cx="22.5" cy="10" r="1.3" fill="#fff"/><circle cx="19.5" cy="15.5" r="1.3" fill="#fff"/>',bday:'<rect x="4.5" y="15" width="23" height="13" rx="3.5" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M4.5 19.5c2.6 2.2 5.1 2.2 7.6 0 2.5 2.2 5 2.2 7.6 0 2.5 2.2 5.2 2.2 7.8 0" stroke="#fff" stroke-width="2.2"/><rect x="8.7" y="9" width="2.6" height="6" rx="1" fill="#fff" stroke="var(--k)" stroke-width="1.4"/><path d="M10.0 3.8c1.5 1.4 1.5 2.9 0 4-1.5-1.1-1.5-2.6 0-4z" fill="#f59f3a"/><rect x="14.7" y="9" width="2.6" height="6" rx="1" fill="#fff" stroke="var(--k)" stroke-width="1.4"/><path d="M16.0 3.8c1.5 1.4 1.5 2.9 0 4-1.5-1.1-1.5-2.6 0-4z" fill="#f59f3a"/><rect x="20.7" y="9" width="2.6" height="6" rx="1" fill="#fff" stroke="var(--k)" stroke-width="1.4"/><path d="M22.0 3.8c1.5 1.4 1.5 2.9 0 4-1.5-1.1-1.5-2.6 0-4z" fill="#f59f3a"/>',eng:'<circle cx="16" cy="21" r="7.5" stroke="var(--k)" stroke-width="3.6"/><circle cx="16" cy="21" r="7.5" stroke="var(--f)" stroke-width="1.5"/><path d="M11 5.5h10l3 4-8 7.5-8-7.5z" fill="#fff" stroke="var(--k)" stroke-width="1.8"/><path d="M8 9.5h16M13.5 5.5L12.6 9.5 16 17l3.4-7.5-.9-4" stroke="var(--k)" stroke-width="1.1" opacity=".5"/><path d="M26 3.5l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" fill="var(--k)"/>',corp:'<g transform="rotate(-14 10 16)"><path d="M5.5 5h9c0 6.5-1.6 9.5-4.5 9.5S5.5 11.5 5.5 5z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M10 14.5v9M6.5 23.5h7" stroke="var(--k)" stroke-width="1.8"/></g><g transform="rotate(14 22 16)"><path d="M17.5 5h9c0 6.5-1.6 9.5-4.5 9.5s-4.5-3-4.5-9.5z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M22 14.5v9M18.5 23.5h7" stroke="var(--k)" stroke-width="1.8"/></g><circle cx="16" cy="3" r="1.3" fill="var(--k)"/><circle cx="13.5" cy="1.5" r=".9" fill="var(--k)"/><circle cx="18.5" cy="1.8" r="1" fill="var(--k)"/>',clock:'<path d="M4.5 9.5a4.5 4.5 0 0 1 6.5-5M27.5 9.5a4.5 4.5 0 0 0-6.5-5" stroke="var(--k)" stroke-width="2.6"/><circle cx="16" cy="17.5" r="10" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="16" cy="17.5" r="7" fill="#fff"/><path d="M16 13v4.5l3 2" stroke="var(--k)" stroke-width="2"/><path d="M9 27l-2.2 2.2M23 27l2.2 2.2" stroke="var(--k)" stroke-width="2"/>',msg:'<path d="M4.5 8a3.5 3.5 0 0 1 3.5-3.5h16A3.5 3.5 0 0 1 27.5 8v10a3.5 3.5 0 0 1-3.5 3.5H13.5L7.5 27v-5.5A3.5 3.5 0 0 1 4.5 18z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="11" cy="13" r="1.8" fill="#fff"/><circle cx="16" cy="13" r="1.8" fill="#fff"/><circle cx="21" cy="13" r="1.8" fill="#fff"/>',tag:'<path d="M4 6.5a2.5 2.5 0 0 1 2.5-2.5h8.8L28 16.7 16.7 28 4 15.3z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="10" cy="10" r="2.4" fill="#fff" stroke="var(--k)" stroke-width="1.5"/><path d="M14 21.5l6.5-6.5" stroke="var(--k)" stroke-width="1.8"/><circle cx="14.6" cy="15.6" r="1.5" fill="var(--k)"/><circle cx="19.9" cy="20.9" r="1.5" fill="var(--k)"/>',ppl:'<circle cx="11.5" cy="13" r="7" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><circle cx="21.5" cy="17.5" r="7" fill="#fff" stroke="var(--k)" stroke-width="1.8"/><circle cx="9" cy="12" r="1.1" fill="var(--k)"/><circle cx="14" cy="12" r="1.1" fill="var(--k)"/><path d="M9 15.5c1.5 1.3 3.5 1.3 5 0" stroke="var(--k)" stroke-width="1.5"/><circle cx="19" cy="16.5" r="1.1" fill="var(--k)"/><circle cx="24" cy="16.5" r="1.1" fill="var(--k)"/><path d="M19 20c1.5 1.3 3.5 1.3 5 0" stroke="var(--k)" stroke-width="1.5"/>',cal:'<rect x="4" y="6" width="24" height="22" rx="4.5" fill="#fff" stroke="var(--k)" stroke-width="1.8"/><path d="M4 10.5A4.5 4.5 0 0 1 8.5 6h15A4.5 4.5 0 0 1 28 10.5V12H4z" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M10.5 3v5.5M21.5 3v5.5" stroke="var(--k)" stroke-width="2.4"/><path d="M16 25s-5-2.9-5-6.4a2.7 2.7 0 0 1 5-1.3 2.7 2.7 0 0 1 5 1.3c0 3.5-5 6.4-5 6.4z" fill="var(--f)" stroke="var(--k)" stroke-width="1.6"/>',coin:'<path d="M6.5 10v13c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4V10" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M6.5 14.5c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4M6.5 19c0 2.2 4.3 4 9.5 4s9.5-1.8 9.5-4" stroke="var(--k)" stroke-width="1.5"/><ellipse cx="16" cy="10" rx="9.5" ry="4" fill="#fff" stroke="var(--k)" stroke-width="1.8"/><path d="M13 10h6" stroke="var(--k)" stroke-width="1.6"/>',check:'<circle cx="16" cy="16" r="12" fill="var(--f)" stroke="var(--k)" stroke-width="1.8"/><path d="M10.5 16.5l4 4 7.5-8.5" stroke="#fff" stroke-width="3"/>',sleep:'<path d="M20 4a12 12 0 1 0 8 17A10 10 0 0 1 20 4z" fill="var(--f)" stroke="var(--k)" stroke-width="2"/><path d="M9 6h4l-4 4h4" stroke="var(--k)" stroke-width="1.8"/>'};
+const sv=(n,b,cls='ico')=>`<svg viewBox="0 0 32 32" class="${cls} ico" style="--k:var(--${b}I);--f:var(--${b}M)">${ICO[n]}</svg>`;
+const L={home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',ppl:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',more:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'};
+const ln=(n)=>`<svg viewBox="0 0 24 24">${L[n]}</svg>`;
+const TY={wed:'rose',bar:'lemon',bat:'lilac',conf:'sky',brit:'mint',bday:'peach',eng:'lilac',corp:'sky'};
+const H=[[5,'wed','חתונה פרץ–מזרחי',420,355,'מאחר 22 דק׳',1],[1,'wed','חתונה לוי–כהן',350,286,'עיקרית'],[9,'wed','חתונה חדד–עמר',380,301,'ראשונה'],[2,'bar','בר מצווה אדרי',220,198,'ראשונה'],[6,'bat','בת מצווה שלום',160,151,'עיקרית'],[3,'conf','כנס נוף הגליל',180,171,'קינוח'],[11,'bday','יום הולדת 60 גבאי',110,96,'עיקרית'],[4,'brit','ברית ביטון',90,64,'קבלת פנים'],[15,'bar','בר מצווה דהן',200,174,'קינוח'],[8,'corp','ערב חברה אורבן',240,120,'קבלת פנים'],[12,'eng','אירוסין סויסה',140,88,'קבלת פנים'],[14,'wed','חתונה אוחיון',300,22,'נפתח 20:00']];
+function pattern(b,seed){let s=seed*7919+13,o='';for(let i=0;i<14;i++){s=s*16807%2147483647;const x=s%300;s=s*16807%2147483647;const y=s%110;s=s*16807%2147483647;const r=2+s%4;o+=i%3?`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--${b}M)" opacity=".55"/>`:`<rect x="${x}" y="${y}" width="${r*2}" height="${r*.9}" rx="1" transform="rotate(${s%180} ${x} ${y})" fill="var(--${b}I)" opacity=".25"/>`}
+ return `<svg class="pt" viewBox="0 0 300 110" preserveAspectRatio="xMidYMid slice"><rect width="300" height="110" fill="var(--${b})"/><circle cx="150" cy="58" r="44" fill="#fff" opacity=".55"/>${o}</svg>`}
+const card=h=>{const b=h[6]?'warn':TY[h[1]];const bb=h[6]?'lemon':b;return `<div class="hc ${h[6]?'att':''}"><div class="cv">${pattern(h[6]?'lemon':b,h[0])}${sv(h[6]?'clock':h[1],h[6]?'warn':bb,'big')}<span class="pill">אולם ${h[0]}</span><span class="pill st ${h[6]?'late':''}">${h[6]?h[5]:'<i></i>'+h[5]}</span></div><div class="in"><div class="t">${h[2]}</div><div class="s"><b>${h[4]}</b>מתוך ${h[3]} הגיעו</div><div class="pb"><i style="width:${h[4]/h[3]*100}%"></i></div></div></div>`};
+const S={done:[false,false]};
+const todos=[['msg','rose','משפחת אזולאי · חתונה לוי–כהן','רוצים 3 אורחים במקום 2, אחד צמחוני','לעדכן','לא','עודכן! המטבח כבר יודע'],['tag','lemon','רוני מהמכירות · בר מצווה דהן','מבקשת 12% הנחה (מותר לה עד 8%)','לאשר','לא','אושר. רוני קיבלה הודעה']];
+const tc=(t,i)=>S.done[i]?`<div class="tc ok"><div class="cv">${sv('check','mint')}</div><div class="tx">${t[6]}</div></div>`:`<div class="tc"><div class="cv" style="background:var(--${t[1]})">${sv(t[0],t[1])}</div><div class="tx"><div class="w">${t[2]}</div><p>${t[3]}</p><div class="bt"><span class="btn p" data-ok="${i}">${t[4]}</span><span class="btn" data-ok="${i}">${t[5]}</span></div></div></div>`;
+const chips=(n)=>[['wed','rose','חתונות'],['bar','lemon','בר/בת מצווה'],['conf','sky','כנסים'],['bday','peach','ימי הולדת'],['brit','mint','בריתות']].slice(0,n).map(c=>`<div class="chip"><span class="ci" style="background:var(--${c[1]})">${sv(c[0],c[1])}</span>${c[2]}</div>`).join('');
+const left=()=>S.done.filter(x=>!x).length;
+const LOGO=(fs,inv)=>`<div class="brand ${inv?'inv':''}" style="font-size:${fs}px" aria-label="Event Voca"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.5l5 6L19 5.5" stroke="#fff" stroke-width="3.2"/><circle cx="19.5" cy="14.5" r="1.6" fill="#f6c544"/></svg></span><span class="wm"><small>EVENT</small><b>V<i class="o"></i>CA</b></span></div>`;
+function desk(){return `<div class="d"><div class="tb">${LOGO(26)}<div class="sr">${ln('search')}חיפוש אורח, אירוע או ליד</div><div class="loc">${ln('pin')}מתחם ראשי · היום</div><div class="av">ה<b>${left()+1}</b></div></div>
+ <div class="body"><div class="chips"><div class="chip on"><span class="ci">${sv('cal','sky')}</span>כל האירועים · 12</div>${chips(5)}</div>
+ <div class="sh"><h2>מחכה לך <small>${left()>1?left()+' החלטות קטנות':left()?'החלטה קטנה אחת':'הכל מטופל, תהנה מהערב'}</small></h2></div>
+ <div class="rail">${todos.map(tc).join('')}<div class="auto"><b>3</b>טופלו לבד הערב<span>עיכוב באולם 5 הוחזק · מדפסת הוחלפה · תזכורת נשלחה</span></div></div>
+ <div class="sh"><h2>האולמות הערב <small>2,026 אורחים · 12 אירועים · 4 אולמות נחים</small></h2><a>הצג את כל ה-16</a></div>
+ <div class="grid">${H.slice(0,8).map(card).join('')}</div></div></div>`}
+function mob(){const i=S.done[0]?(S.done[1]?null:1):0;return `<div class="m"><div class="sb"><span>21:07</span><span>5G ▮▮▮</span></div><div class="in2">
+ <div class="top">${LOGO(21)}<div class="loc">${ln('pin')}מתחם ראשי</div></div>
+ <div class="sr">${ln('search')}חיפוש אורח, אירוע או ליד</div>
+ <div class="chips">${chips(3)}</div>
+ <h2>מחכה לך</h2><div class="rail">${i==null?`<div class="auto"><b>✓</b>הכל מטופל, תהנה מהערב</div>`:tc(todos[i],i)}</div>
+ <h2>האולמות הערב</h2><div class="grid">${H.slice(0,4).map(card).join('')}</div></div>
+ <div class="tabs">${[['home','הערב'],['ppl','לקוחות'],['cal','אירועים'],['more','עוד']].map((t,k)=>`<div class="${k?'':'on'}">${ln(t[0])}${t[1]}</div>`).join('')}</div></div>`}
+const $=id=>document.getElementById(id);
+function draw(){$('desk').innerHTML=desk();$('mob').innerHTML=mob();fit()}
+function fit(){for(const [f,a,w,h] of [[$('fd'),$('desk'),1280,800],[$('fm'),$('mob'),390,844]]){const s=f.clientWidth/w;a.style.transform=`scale(${s})`;f.style.height=h*s+'px'}}
+function confetti(host,x,y){const cols=['--roseI','--lemonM','--pri','--mintI','--peachI','--lilacI'];let s=Date.now()%9973+7;for(let i=0;i<26;i++){s=s*16807%2147483647;const a=(s%360)*Math.PI/180;s=s*16807%2147483647;const d=60+s%110;const e=document.createElement('i');e.className='cf';e.style.cssText=`left:${x}px;top:${y}px;background:var(${cols[i%6]});--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-40}px;--r:${s%540}deg`;host.appendChild(e);setTimeout(()=>e.remove(),1100)}}
+const ro=new ResizeObserver(fit);ro.observe($('fd'));ro.observe($('fm'));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ok]');if(!b)return;const art=b.closest('.art');const sc=art.getBoundingClientRect().width/art.firstElementChild.offsetWidth;const r=b.getBoundingClientRect(),h=art.getBoundingClientRect();const x=(r.left+r.width/2-h.left)/sc,y=(r.top+r.height/2-h.top)/sc;S.done[+b.dataset.ok]=true;draw();if(b.classList.contains('p'))confetti(art.firstElementChild,x,y)});
+draw();
+const mk='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.5l5 6L19 5.5" stroke="#fff" stroke-width="3.2"/><circle cx="19.5" cy="14.5" r="1.6" fill="#f6c544"/></svg>';
+$('logos').innerHTML=`<div class="l1">${LOGO(64)}</div><div class="l2">${LOGO(34,1)}</div><div class="l3"><div class="app-icon">${mk}</div></div>`;
+}
+</script>

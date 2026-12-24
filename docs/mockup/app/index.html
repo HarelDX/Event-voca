@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VOCA</title>
+<meta name="claude:search" content="Hebrew mockup of an event venue app for non-technical staff, with three pages: clients, calendar and menu. The clients page shows one client at a time with one big action, then one question with large answers that moves the client along the sales pipeline. The full pipeline opens below on request.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap">
+<style>
+/* One client, one button, one question. Everything else waits until it is asked for. */
+:root{color-scheme:light;--bg:#fff;--surf:#f1f5f9;--ink:#141a20;--mut:#5b6673;--pri:#1673c8;--lit:#1f8fe8;--soft:#e3f1fd;
+--rose:#fbdde2;--roseM:#f5a9b8;--roseI:#b04560;--lemon:#fbeeb8;--lemonM:#f6d55e;--lemonI:#8f6e06;--sky:#d5e8fb;--skyM:#a3cbf3;--skyI:#3a6ca6;--mint:#d2efdd;--mintM:#93d8b0;--mintI:#28774d;--lilac:#e6dcf8;--lilacM:#c8b2f0;--lilacI:#6c49ad}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 Rubik,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--lit);outline-offset:3px}
+.w{max-width:1100px;margin:auto;padding:16px max(16px,2.4vw) 60px}
+.top{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.brand{display:inline-flex;align-items:center;gap:.4em;direction:ltr;font-size:24px}
+.mk{width:1.5em;height:1.5em;border-radius:.46em;background:var(--lit);display:grid;place-items:center}.mk svg{width:1em}
+.wm{display:flex;flex-direction:column;line-height:.9}.wm small{font:700 .34em Rubik;letter-spacing:.66em;color:var(--mut);margin-bottom:.25em}
+.wm b{font-weight:800;display:flex;align-items:center}.o{width:.7em;height:.7em;border-radius:50%;border:.16em solid var(--lit);margin:0 .04em;position:relative}
+.o::after{content:"";position:absolute;width:.2em;height:.2em;border-radius:50%;background:#f6c544;top:-.22em;right:-.2em}
+.nav{display:flex;gap:4px;background:var(--surf);border-radius:99px;padding:5px}.nav a{color:var(--mut);text-decoration:none;font-weight:700;font-size:18px;border-radius:99px;min-height:46px;padding:0 22px;display:grid;place-items:center}.nav [aria-current]{background:var(--ink);color:#fff}
+@media(max-width:700px){.nav{order:9;width:100%}.nav a{flex:1;padding:0}}
+
+h1{font:800 clamp(28px,4.4vw,46px)/1.08 Rubik;letter-spacing:-.02em;margin:26px 0 20px;text-align:center}
+.deck{position:relative;max-width:900px;margin:0 auto 34px}
+.deck::before,.deck::after{content:"";position:absolute;inset:auto 4% -13px;height:60px;border-radius:0 0 34px 34px;background:#dfe7ef;z-index:-1}
+.deck::after{inset:auto 8% -25px;background:#ecf1f6;z-index:-2}.deck.one::before,.deck.last::after{display:none}
+.card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:34px;overflow:hidden;background:var(--bgc);min-height:420px;animation:in .35s cubic-bezier(.2,.8,.3,1)}
+@keyframes in{from{transform:translateY(14px) scale(.97);opacity:0}}
+.card.out{animation:out .28s ease-in forwards}@keyframes out{to{transform:translateX(-60%) rotate(-7deg);opacity:0}}
+.pic{position:relative;display:grid;place-items:center;overflow:hidden}.pic .cf{position:absolute;inset:0;width:100%;height:100%}.pic .ic{width:min(230px,58%);position:relative;overflow:visible}
+.tx{padding:clamp(22px,3.6vw,42px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.tx h2{font:800 clamp(32px,4.6vw,50px)/1.02 Rubik;letter-spacing:-.02em;margin:0}.tx p{margin:0;font-size:20px}.tx .why{font-weight:600;margin-bottom:14px}
+.big{min-height:74px;border-radius:99px;background:var(--pri);color:#fff;font-weight:700;font-size:23px;padding:0 28px;width:100%;transition:transform .12s}.big:active{transform:scale(.97)}
+.sm{display:flex;gap:8px;margin-top:4px}.sm a,.sm button{flex:1;min-height:52px;border-radius:99px;background:#ffffffb8;color:var(--ink);text-decoration:none;font-weight:600;font-size:17px;display:grid;place-items:center;text-align:center;line-height:1.1}
+.ans{display:grid;gap:10px;margin-top:8px}.ans button{min-height:66px;border-radius:22px;background:#fff;font-weight:700;font-size:21px;text-align:start;padding:8px 24px}.ans button:hover{box-shadow:inset 0 0 0 3px var(--pri)}
+.bk{align-self:flex-start;min-height:44px;font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.end{text-align:center;background:var(--soft);border-radius:34px;padding:60px 24px;max-width:900px;margin:0 auto 34px}.end svg{width:150px;overflow:visible}.end h2{font:800 40px Rubik;margin:10px 0 4px}.end p{margin:0}
+.way{max-width:900px;margin:52px auto 0}.way h3{font:700 22px Rubik;margin:0 0 12px}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.st button{border-radius:22px;background:var(--surf);padding:14px 18px;text-align:start;font-weight:600;font-size:18px;line-height:1.2}.st b{display:block;font:800 40px/1 Rubik;margin-bottom:4px}
+.st [aria-expanded=true]{background:var(--ink);color:#fff}
+.rows{margin-top:12px;display:grid;gap:8px}
+.r{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--surf);border-radius:22px;padding:10px 12px}
+.r i{width:56px;height:56px;border-radius:18px;display:grid;place-items:center}.r i svg{width:38px;overflow:visible}.r b{display:block;font-size:21px}.r span{color:var(--mut);font-size:17px}
+.r button{min-height:52px;border-radius:99px;background:var(--pri);color:#fff;font-weight:700;padding:0 22px;white-space:nowrap}.r em{font-style:normal;color:var(--mut);font-weight:600;padding:0 14px}
+.toast{position:fixed;z-index:9;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:8px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 24px)}.toast span{padding-inline-start:18px;line-height:1.25}.toast button{background:#fff;color:var(--ink);border-radius:99px;min-height:46px;padding:0 20px;font-weight:700}
+.bit{position:fixed;z-index:12;width:12px;height:18px;border-radius:4px;pointer-events:none;animation:bit 1.3s cubic-bezier(.15,.7,.4,1) forwards}@keyframes bit{to{transform:translate(var(--x),var(--y)) rotate(var(--a));opacity:0}}
+.nb{text-align:center;color:var(--mut);font-size:16px;margin-top:36px}
+@media(max-width:700px){h1{margin:20px 0 14px;font-size:27px}.card{grid-template-columns:minmax(0,1fr);min-height:0;border-radius:28px}.pic{height:148px}.pic .ic{width:112px}.tx{padding:16px 18px 22px;gap:6px}.tx p{font-size:18px}.big{font-size:20px;min-height:68px;padding:0 14px}
+.st{grid-template-columns:repeat(2,minmax(0,1fr))}.r{grid-template-columns:48px minmax(0,1fr)}.r i{width:48px;height:48px}.r button,.r em{grid-column:1/-1}.toast{width:calc(100vw - 24px);justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.bit{display:none}}
+</style></head><body><div class="w">
+<div class="top"><div id="logo"></div><nav class="nav" aria-label="ראשי"><a href="index.html" aria-current=page>לקוחות</a><a href="calendar.html">יומן</a><a href="menu.html">תפריט</a></nav></div>
+<main><h1 id="h"></h1><div id="deck"></div>
+<section class="way"><h3>כל הלקוחות</h3><div class="st" id="st"></div><div class="rows" id="rows"></div></section></main>
+<p class="nb">השמות והמספרים לדוגמה. הכפתורים כאן מדגימים את התהליך ולא מחייגים או שולחים באמת.</p></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="ico.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),nis=n=>'₪'+n.toLocaleString('he-IL');
+$('logo').innerHTML='<div class="brand" aria-label="Event Voca"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 11.5l5 6L19 5.5" stroke="#fff" stroke-width="3.2"/><circle cx="19.5" cy="14.5" r="1.6" fill="#f6c544"/></svg></span><span class="wm"><small>EVENT</small><b>V<i class="o"></i>CA</b></span></div>';
+const TY={wed:['rose','חתונה'],bar:['lemon','בר מצווה'],bat:['lilac','בת מצווה'],conf:['sky','כנס'],brit:['mint','ברית']};
+const ic=(t,c)=>`<svg class="ic" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="--k:var(--${c}I);--f:var(--${c}M)">${ICO[t]}</svg>`;
+const fetti=(c,sd)=>{let s=sd*7919+11,o='';const q=()=>(s=s*48271%2147483647)/2147483647;for(let i=0;i<22;i++){const x=q()*400,y=q()*420,r=4+q()*6;o+=i%2?`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--${c}M)"/>`:`<rect x="${x}" y="${y}" width="${r*2.4}" height="${r}" rx="2" fill="var(--${c}I)" opacity=".35" transform="rotate(${q()*180} ${x} ${y})"/>`}return `<svg class="cf" viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${o}</svg>`};
+// step: call, tour, offer, close, won. q: waits today. Order is a fixed rule: longest wait first.
+const L=[
+{n:'מורן ואלעד',t:'wed',g:380,w:'מאי 2027',v:142000,s:'call',q:1,y:'השאירו פרטים לפני 4 דקות',ph:'050-555-0142'},
+{n:'נועה וגיא',t:'wed',g:300,w:'יוני 2027',v:114000,s:'close',q:1,y:'פתחו את ההצעה 3 פעמים מאתמול',ph:'058-555-0166'},
+{n:'שירן ותומר',t:'wed',g:450,w:'ספטמבר 2027',v:171000,s:'tour',q:1,y:'היו אצלכם אתמול בסיור',ph:'054-555-0177'},
+{n:'משפחת כהן',t:'bar',g:220,w:'מרץ 2027',v:68000,s:'offer',q:1,y:'ביקשו הצעת מחיר',ph:'052-555-0198'},
+{n:'חברת אלפא',t:'conf',g:150,w:'ינואר 2027',v:39000,s:'call',q:1,y:'השאירו פרטים הבוקר',ph:'03-555-0110'},
+{n:'משפחת לוי',t:'brit',g:80,w:'ינואר 2027',v:16000,s:'call',q:0,y:'להתקשר מחר',ph:'050-555-0123'},
+{n:'משפחת דאהר',t:'bat',g:180,w:'אפריל 2027',v:52000,s:'close',q:0,y:'מחכים לתשובה שלהם',ph:'052-555-0131'},
+{n:'רותם ודניאל',t:'wed',g:400,w:'אוקטובר 2027',v:158000,s:'won',q:0,y:'שילמו מקדמה',ph:'050-555-0189'}];
+// each step: button text, question, answers [text, next step, stays in today's queue, note]
+const DO={
+call:[l=>`התקשר ל${l.n}`,'איך הלכה השיחה?',[['קבענו סיור','tour',0,'הסיור נרשם ביומן'],['רוצים הצעת מחיר','offer',1,'ההצעה מוכנה לשליחה'],['לא ענו','call',0,'נזכיר לך מחר'],['לא מתאים','lost',0,'הוסר מהרשימה']]],
+tour:[()=>'הסיור נגמר','איך היה הסיור?',[['אהבו! רוצים הצעה','offer',1,'ההצעה מוכנה לשליחה'],['צריכים לחשוב','tour',0,'נזכיר לך בעוד יומיים'],['לא מתאים','lost',0,'הוסר מהרשימה']]],
+offer:[l=>`שלח הצעה של ${nis(l.v)}`,null,[['','close',0,'ההצעה נשלחה. נודיע לך כשיפתחו אותה']]],
+close:[l=>`התקשר ל${l.n}`,'מה הם אמרו?',[['סגרנו!','won',0,'מזל טוב! קישור למקדמה נשלח ללקוח'],['רוצים שינוי בהצעה','offer',1,'ההצעה חזרה לעריכה'],['עוד חושבים','close',0,'נזכיר לך בעוד יומיים']]]};
+const ST=[['חדשים',['call']],['אחרי סיור',['tour']],['הצעת מחיר',['offer','close']],['סגרו',['won']]];
+const S={ask:0,open:-1,first:null};
+const que=()=>{const a=L.filter(l=>l.q);return S.first&&S.first.q?[S.first,...a.filter(l=>l!==S.first)]:a};
+function draw(){const Q=que(),l=Q[0];
+ $('h').textContent=l?Q.length==1?'נשאר לך לקוח אחד להיום':`${Q.length} לקוחות מחכים לך. הנה הראשון`:'סיימת להיום';
+ if(!l){$('deck').innerHTML=`<div class="end">${ic('check','mint')}<h2>כל הלקוחות טופלו</h2><p>נודיע לך כשמישהו חדש ישאיר פרטים.</p></div>`}
+ else{const [c,nm]=TY[l.t],d=DO[l.s];$('deck').innerHTML=`<div class="deck ${Q.length<2?'one last':Q.length<3?'last':''}"><article class="card" id="card" style="--bgc:var(--${c})"><div class="pic">${fetti(c,L.indexOf(l)+2)}${ic(l.t,c)}</div><div class="tx">${S.ask?`<h2>${d[1]}</h2><p>${l.n}</p><div class="ans">${d[2].map((a,i)=>`<button data-a="${i}">${a[0]}</button>`).join('')}</div><button class="bk" data-back>חזרה</button>`:
+ `<h2>${l.n}</h2><p>${nm}, ${l.g} איש, ${l.w}</p><p class="why">${l.y}</p><button class="big" data-go>${d[0](l)}</button>${l.s=='call'||l.s=='close'?`<p style="text-align:center"><bdi dir="ltr">${l.ph}</bdi></p>`:''}<div class="sm"><button data-wa>וואטסאפ</button><a href="calendar.html">יומן</a><a href="menu.html">תפריט</a></div>`}</div></article></div>`}
+ $('st').innerHTML=ST.map((s,i)=>`<button data-st="${i}" aria-expanded="${S.open==i}"><b>${L.filter(l=>s[1].includes(l.s)).length}</b>${s[0]}</button>`).join('');
+ $('rows').innerHTML=S.open<0?'':L.filter(l=>ST[S.open][1].includes(l.s)).map(l=>`<div class="r"><i style="background:var(--${TY[l.t][0]})">${ic(l.t,TY[l.t][0])}</i><div><b>${l.n}</b><span>${l.y}</span></div>${l.s=='won'?`<em>${nis(l.v)}</em>`:`<button data-l="${L.indexOf(l)}">טפל עכשיו</button>`}</div>`).join('')||'<p>אין כאן לקוחות כרגע.</p>'}
+let tt=0;function toast(m,u){clearTimeout(tt);const b=$('toast');b.innerHTML=u?'<span></span><button>בטל</button>':'<span style="padding-inline-end:18px"></span>';b.firstChild.textContent=m;if(u)b.lastChild.onclick=()=>{u();b.hidden=true;S.ask=0;draw()};b.hidden=false;tt=setTimeout(()=>b.hidden=true,6500)}
+function party(){const C=['#1f8fe8','#f6c544','#f5a9b8','#93d8b0','#c8b2f0'],r=$('card').getBoundingClientRect();for(let i=0;i<70;i++){const a=Math.random()*6.28,d=140+Math.random()*420,e=document.createElement('i');e.className='bit';e.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${C[i%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d*.8+120}px;--a:${a*300}deg`;document.body.append(e);setTimeout(()=>e.remove(),1400)}}
+function answer(i){const l=que()[0],a=DO[l.s][2][i],old={...l},f=S.first;if(a[1]=='won')party();l.s=a[1];l.q=a[2];l.y=a[3];S.ask=0;S.first=a[2]?l:null;
+ const fin=()=>{draw();toast(`${l.n}: ${a[3]}`,()=>{Object.assign(l,old);S.first=l})};if(a[2])return fin();$('card').classList.add('out');setTimeout(fin,280)}
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(q('[data-go]')){const l=que()[0];if(DO[l.s][1]){S.ask=1;draw();document.querySelector('.ans button').focus({preventScroll:true})}else answer(0);return}
+ if(b=q('[data-a]'))return answer(+b.dataset.a);
+ if(q('[data-back]')){S.ask=0;return draw()}
+ if(q('[data-wa]'))return toast('כאן ייפתח וואטסאפ עם הודעה מוכנה');
+ if(b=q('[data-st]')){const i=+b.dataset.st;S.open=S.open==i?-1:i;return draw()}
+ if(b=q('[data-l]')){const l=L[+b.dataset.l];l.q=1;S.first=l;S.ask=0;S.open=-1;draw();scrollTo({top:0,behavior:'smooth'})}});
+draw();
+}
+</script></body></html>
