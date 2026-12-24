@@ -77,3 +77,10 @@ const nextCourse=e=>courses().find(x=>x.e==e&&x.s.st!='out');
 const mins=t=>Math.round((t-NOW.t)*60),when=t=>{const m=mins(t);return m<-1?`איחור ${-m} דק׳`:m<=1?'עכשיו':m<60?`בעוד ${m} דק׳`:`ב-${hh(t)}`};
 // a drawing that looks like a QR code; it is a sample and does not scan
 const qr=k=>{let o='',s=k*7919+13;const N=21,f=(x,y)=>x<7&&y<7||x>13&&y<7||x<7&&y>13;for(let y=0;y<N;y++)for(let x=0;x<N;x++){s=s*48271%2147483647;if(!f(x,y)&&s%5<2)o+=`M${x} ${y}h1v1h-1z`}return `<svg viewBox="-1 -1 23 23" class="qr" role="img" aria-label="קוד לסריקה, לדוגמה"><path fill="#fff" d="M-1-1h23v23h-23z"/><path d="${o}"/>${[[0,0],[14,0],[0,14]].map(p=>`<path fill-rule="evenodd" d="M${p[0]} ${p[1]}h7v7h-7zM${p[0]+1} ${p[1]+1}v5h5v-5zM${p[0]+2} ${p[1]+2}h3v3h-3z"/>`).join('')}</svg>`};
+
+// what was sold with the event, short enough for one line
+function packOf(e){if(e.opt)return '';if(small(e))return 'כיבוד קל';if(e.ty=='conf')return 'כנס: קפה וארוחה';if(e.id==HERO||e.id==CLI||e.ty=='brit')return 'זהב';const x=hv(e,21);return x>.72?'יהלום, בר פתוח':x>.5?'זהב, עמדת סושי':x>.3?'זהב, בר אלכוהול':'זהב'}
+const ALG=/אלרג|צליאק|גלוטן|אגוז|בוטנ|לקטוז|טבעונ/;
+(()=>{const T=day(NOW.n),q=(s,r,...t)=>{const e=T.find(v=>v.s==s&&RM[v.r][0]==r);if(e)DB.notes[e.id]=t};
+ q(9,'גפן','מקרן ומיקרופון נייד מוכנים ב-8:45');q(12.5,'תמר','אלרגיה לאגוזים: 2 ילדים, שולחן 4');q(13,'ורד','עוגה מגיעה מבחוץ, לשמור בקירור');
+ q(18.5,'תאנה','סבתא בכיסא גלגלים, שולחן ליד הכניסה');q(19.5,'תמר','אלרגיה לשומשום: החתן','להגיש ראשונות רק אחרי החופה');q(19.5,'ורד','חשבון אחד לחברה, בלי תשלום במקום')})();

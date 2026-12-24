@@ -72,12 +72,12 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .wb .wr{display:grid;grid-template-columns:2.7rem minmax(0,1fr);align-items:center;width:100%;border-bottom:1px solid var(--line);padding:4px .35rem 4px .3rem;text-align:start;flex:1 0 auto}
 .wb .dn{text-align:center;color:var(--mut);font-size:.92rem;line-height:1.05;border-radius:.8rem;padding:.3rem 0;align-self:start;position:sticky;top:.2rem}.wb .dn b{display:block;font:800 1.5rem/1.1 Rubik;color:var(--ink)}.wb button.dn{min-height:44px}.wb button.dn:hover{background:var(--surf)}
 .wb .now .dn b{background:var(--ink);color:#fff;border-radius:.6rem;padding:.1rem 0}
-.fd,.fl{display:flex;flex-wrap:wrap;align-items:center}
-.fd{gap:4px 3px;padding:.5rem .6rem .8rem}.fl{gap:2px}.fd::after,.fl::after{content:"";flex:999 0 0}
-.fd u,.fl u{display:inline-flex;align-items:center;gap:.3rem;text-decoration:none;flex:1 0 auto;max-width:100%}.fd u+u,.fd .t+u,.fl .t+u,.fl u+u{margin-inline-start:.35rem}
-.fd em,.fl em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}.fd em{font-size:1.12rem}.fl em{font-size:max(12.5px,.95rem)}
-.t{background:var(--c);color:#fff;border-radius:min(.8rem,calc(var(--h)*.26));height:var(--h);padding:0 .5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;line-height:1.12;text-align:center;font-style:normal;flex:1 0 auto;max-width:100%}
-.fl .t{padding:0 .38rem}.t strong{font-size:var(--fn);font-weight:700}.t span{font-size:var(--ft);font-weight:500}.t bdi{font-variant-numeric:tabular-nums}button.t:hover{box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--c)}
+.fd{padding:.2rem .6rem .8rem}
+.ln{display:grid;grid-template-columns:3.4rem minmax(0,1fr);align-items:start;border-top:1px solid var(--line);padding:2px 0}.ln em{font:800 1.08rem/var(--h) Rubik;font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ln>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.fl .ln{grid-template-columns:3rem minmax(0,1fr);border:0;padding:1px 0}.fl .ln em{font-size:max(12.5px,.95rem)}.fl p{margin:0;color:var(--mut)}
+.t{background:var(--c);color:#fff;border-radius:min(.7rem,calc(var(--h)*.28));min-height:var(--h);padding:0 .5rem 0 .45rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4rem;white-space:nowrap;overflow:hidden;line-height:1.15;text-align:start;font-style:normal;font-size:var(--fn);width:100%}
+.t b{font-weight:800}.t span{overflow:hidden;font-weight:400}.t bdi{font-weight:600;font-variant-numeric:tabular-nums}.t.lg{grid-column:1/-1}button.t:hover{box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--c)}
 .t.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 
 /* free halls: one line per hall with the hours it is really empty */
@@ -87,8 +87,8 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .fr div{display:flex;flex-wrap:wrap;gap:.3rem;padding:.25rem .4rem;align-items:center}
 .fr button{background:#fff;color:color-mix(in srgb,var(--c) 85%,#000);border-radius:99px;min-height:2.75rem;padding:0 .6rem;font-weight:700;font-size:1.06rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fr button:hover{box-shadow:0 0 0 2px var(--c)}
 .fv p{margin:.3rem .2rem;color:var(--mut);font-size:1.05rem}
-@media(min-width:701px){.fd{padding:1rem max(1rem,2vw);gap:7px 5px}.fd u+u,.fd .t+u{margin-inline-start:.7rem}.fd em{font-size:1.25rem}
-.wb .wr{grid-template-columns:5rem minmax(0,1fr);padding:.35rem 1rem .35rem .8rem}.fl{gap:4px 3px}
+@media(min-width:701px){.fd{padding:.2rem max(1rem,2vw)}.ln{grid-template-columns:4.6rem minmax(0,1fr)}.ln em{font-size:1.25rem}.ln>div{grid-template-columns:repeat(auto-fill,minmax(11.6rem,1fr));gap:4px}.t.lg{grid-column:span 2}
+.hw{width:100%;--rc:4rem;--h:2.1rem;--fn:max(12px,.93rem);grid-template-columns:var(--rc) repeat(7,minmax(0,1fr))}.hw .ce{padding:2px;gap:2px;border-bottom-width:1px}.hw .rh{font-size:1.15rem;padding:.5rem .2rem;border-bottom-width:1px}.hw .t{grid-template-columns:minmax(0,1fr) auto;gap:0 .3rem;padding:.08rem .45rem;border-radius:.55rem;line-height:1.12}.hw .t bdi{grid-area:1/2}.hw .t span{grid-area:2/1/3/3;white-space:normal}
 .fv{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;padding:16px max(16px,2vw)}.fv p{grid-column:1/-1}.fr{min-height:84px}}
 
 @media(min-width:701px) and (max-width:1150px){header{gap:8px 12px}header .brand{font-size:19px}h1{font-size:22px}.seg button{padding:0 13px;font-size:16px}
@@ -119,7 +119,7 @@ dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:2rem 2rem 0 0;pad
 .toast{bottom:5rem;font-size:1.05rem;width:calc(100vw - 1.5rem);justify-content:space-between}}
 </style></head><body>
 <header><div id="logo"></div><h1 id="h"></h1><div class="arr"><button data-m="-1" aria-label="הקודם">→</button><button data-m="1" aria-label="הבא">←</button></div>
-<div class="seg md" role="group" aria-label="סידור"><button data-o="h">לפי שעה</button><button data-o="r">לפי אולם</button></div><button class="fx" id="fx">מה פנוי</button>
+<div class="seg md" role="group" aria-label="סידור"><button data-o="h">לפי שעה</button><button data-o="r">לפי אולם</button><button data-o="l">רשימה</button></div><button class="fx" id="fx">מה פנוי</button>
 <div class="seg z" role="group" aria-label="תצוגה"><button data-z="w">שבוע</button><button data-z="d">יום</button></div></header>
 <div class="ph"><div class="pt"><button data-m="-1" aria-label="הקודם">→</button><b id="h2"></b><button data-m="1" aria-label="הבא">←</button></div><div class="ps" id="ps"></div></div>
 <main id="v" tabindex="-1"></main>
@@ -191,29 +191,32 @@ function week(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a
  $('h').textContent=`${x.getDate()}${x.getMonth()!=y.getMonth()?' ב'+MN[x.getMonth()]:''}–${y.getDate()} ב${MN[y.getMonth()]}`;
  if(S.o=='h')return weekP();
  $('v').innerHTML=`<div class="g wk"><div class="cn"></div>${colHead(D)}${RM.map((m,r)=>`<div class="rh" style="--c:${CL[r]}"><div><b>${m[0]}</b><span>עד ${m[1]}</span></div></div>${D.map(n=>{const I=[...of(n,r).map(e=>[e.s,ev(e,n)]),...usable(n,r).map(g=>[g[0],fr(g,r,n)])].sort((p,q)=>p[0]-q[0]);return `<div class="ce" style="--c:${CL[r]}">${I.map(i=>i[1]).join('')||'<span class="no">אין זמן פנוי</span>'}</div>`}).join('')}`).join('')}</div>`}
-function dayV(){const n=S.n,d=dt(n),[o,c]=hrs(n),A=Math.floor(o),P=54,y=t=>(t-A)*P+8,H=(c-A)*P+24,T=[];for(let t=A;t<=c;t++)T.push(t);
+function dayV(){if(S.o=='l'&&!PH.matches){const d=dt(S.n);$('h').textContent=`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;return listV()}const n=S.n,d=dt(n),[o,c]=hrs(n),A=Math.floor(o),P=54,y=t=>(t-A)*P+8,H=(c-A)*P+24,T=[];for(let t=A;t<=c;t++)T.push(t);
  $('h').textContent=`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
  if(S.o=='h')return dayP();
  $('v').innerHTML=`<div class="g dy"><div class="cn"></div>${RM.map((m,r)=>`<div class="hd" style="--c:${CL[r]}"><div><b>${m[0]}</b>עד ${m[1]}</div></div>`).join('')}<div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>{const [su,cl]=buf(m[1]),L=of(n,r),b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;
   return `<div class="co" style="--c:${CL[r]};--h:${P}px;background-position:0 8px">${usable(n,r).map(g=>fr(g,r,n,b(...g))).join('')}${L.map((e,i)=>{const p=L[i-1],x=L[i+1],s=Math.max(A,p?p.e+cl:A,e.s-su),z=Math.min(c,x?x.s:c,e.e+cl);return `${s<e.s?`<div class="bf" title="הכנה" style="${b(s,e.s)}"></div>`:''}${ev(e,n,b(e.s,e.e))}${z>e.e?`<div class="bf" title="פינוי" style="${b(e.e,z)}"></div>`:''}`}).join('')}</div>`}).join('')}</div>`}
-function listV(){const n=S.n,I=[...day(n).map(e=>[e.s,e.r,`<button class="q" style="--c:${CL[e.r]}" data-e="${e.id}" data-n="${n}"><strong>${cust(e)}</strong><span class="hl">${RM[e.r][0]} ${til(e.e)}</span><span class="ex">${[e.nm!=cust(e)&&LB[e.ty],e.g&&e.g+' איש'].filter(Boolean).join('<br>')}</span></button>`])].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
- $('v').innerHTML=`<div class="ls">${[...new Set(I.map(i=>i[0]))].map(h=>`<section class="hr"><h2>${hh(h)}</h2><div>${I.filter(i=>i[0]==h).map(i=>i[2]).join('')}</div></section>`).join('')||'<p class="em">אין אירועים ביום הזה</p>'}</div>`}
+function listV(){$('v').innerHTML=BRIEF.html(S.n,day(S.n))}
 // one screen: draw, measure, and take the largest size that needs no scrolling
 const rem=()=>parseFloat(getComputedStyle(document.documentElement).fontSize);
 function fit(el,max,min,set){const v=$('v');let h=Math.round(max);for(;h>min;h--){set(h);if(el.offsetHeight<=v.clientHeight)break}set(Math.max(h,Math.ceil(min)))}
-// a chip is only as wide as its text; the hour stands before the first event that starts then
-const chip=(e,n,tag='button')=>`<${tag} class="t ${e.opt?'fre':''}" style="--c:${CL[e.r]}" ${tag=='button'?`data-n="${n}" data-e="${e.id}" aria-label="${cust(e)}, ${RM[e.r][0]}, ${hh(e.s)} עד ${hh(e.e)}"`:''}><strong>${cust(e)}</strong><span>${RM[e.r][0]} <bdi>${hh(e.e)}</bdi></span></${tag}>`;
-const flow=(n,tag)=>{let l=-1;return [...day(n)].sort((a,b)=>a.s-b.s||a.r-b.r).map(e=>e.s!=l?(l=e.s,`<u><em>${hh(e.s).replace(/^0/,'')}</em>${chip(e,n,tag)}</u>`):chip(e,n,tag)).join('')};
+// a card reads: hall, client, end time. The hour it starts stands once, in a fixed column at the side
+const chip=(e,n,tag='button')=>`<${tag} class="t ${e.opt?'fre':''}" style="--c:${CL[e.r]}" ${tag=='button'?`data-n="${n}" data-e="${e.id}" aria-label="${RM[e.r][0]}, ${cust(e)}, ${hh(e.s)} עד ${hh(e.e)}"`:''}><b>${RM[e.r][0]}</b><span>${cust(e)}</span><bdi>${hh(e.e)}</bdi></${tag}>`;
+const byHour=L=>[...new Set(L.map(e=>e.s))].sort((a,b)=>a-b).map(h=>[h,L.filter(e=>e.s==h).sort((a,b)=>a.r-b.r)]);
+const lines=(n,tag)=>byHour(day(n)).map(([h,L])=>`<div class="ln"><em>${hh(h)}</em><div>${L.map(e=>chip(e,n,tag)).join('')}</div></div>`).join('');
+// a long name gets a slightly smaller size instead of being cut
+const snug=el=>{const N=[...el.querySelectorAll('.t span')];for(let i=0;i<4;i++){const o=N.filter(x=>x.scrollWidth>x.clientWidth);if(!o.length)return;o.map(x=>[x,parseFloat(getComputedStyle(x).fontSize)]).forEach(([x,z])=>x.style.fontSize=Math.max(11.5,z*.94)+'px')}N.filter(x=>x.scrollWidth>x.clientWidth).forEach(x=>x.parentNode.classList.add('lg'))};
 const size=(el,k)=>h=>{el.style.setProperty('--h',h+'px');el.style.setProperty('--fn',Math.max(12,Math.min(h*k,1.2*rem()))+'px');el.style.setProperty('--ft',Math.max(12,Math.min(h*k*.86,1.02*rem()))+'px')};
-function dayP(){const f=flow(S.n);$('v').innerHTML=f?`<div class="fd">${f}</div>`:'<p class="em">אין אירועים ביום הזה</p>';
- const el=document.querySelector('.fd');if(el)fit(el,Math.max(44,3.5*rem()),36,size(el,.35))}
+function dayP(){const f=lines(S.n);$('v').innerHTML=f?`<div class="fd">${f}</div>`:'<p class="em">אין אירועים ביום הזה</p>';
+ const el=document.querySelector('.fd');if(el){fit(el,PH.matches?40:46,PH.matches?30:31,size(el,.42));snug(el)}}
 function freeV(){const n=S.n,d=dt(n),F=RM.map((m,r)=>[m,r,usable(n,r)]),A=F.filter(x=>x[2].length),B=F.filter(x=>!x[2].length);$('h').textContent=`פנוי ב${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
  $('v').innerHTML=`<div class="fv">${A.map(([m,r,G])=>`<div class="fr" style="--c:${CL[r]}"><span class="nm"><b>${m[0]}</b>עד ${m[1]}</span><div>${G.map(g=>`<button data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}" aria-label="${m[0]} פנוי, ${hh(g[0])} עד ${hh(g[1])}">${rng(...g)}</button>`).join('')}</div></div>`).join('')||'<p>היום מלא. אין אולם עם מספיק זמן לעוד אירוע.</p>'}${A.length&&B.length?`<p>אין מספיק זמן היום: ${B.map(x=>x[0][0]).join(', ')}</p>`:''}</div>`}
 function weekP(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);
  $('h').textContent=`${x.getDate()}${x.getMonth()!=y.getMonth()?' ב'+MN[x.getMonth()]:''}–${y.getDate()} ב${MN[y.getMonth()]}`;
- const P=PH.matches,go=P?'button':'div';
- $('v').innerHTML=`<div class="wb">${D.map(n=>{const at=`data-d="${n}" aria-label="${DN[wd(n)]} ${dt(n).getDate()}, ${day(n).length} אירועים"`,dn=`${P?'אבגדהוש'[wd(n)]+'׳':DN[wd(n)]}<b>${dt(n).getDate()}</b>`;return `<${go} class="wr ${n==TD?'now':''}" ${P?at:''}>${P?`<span class="dn">${dn}</span>`:`<button class="dn" ${at}>${dn}</button>`}<div class="fl">${flow(n,P?'i':'button')||'<em>אין אירועים</em>'}</div></${go}>`}).join('')}</div>`;
- const w=document.querySelector('.wb');w.style.minHeight='0';fit(w,P?30:44,P?28:32,size(w,.38));w.style.minHeight=''}
+ if(!PH.matches){const I=D.map(n=>day(n)),H=[...new Set(I.flat().map(e=>e.s))].sort((p,q)=>p-q);
+  $('v').innerHTML=`<div class="g hw"><div class="cn"></div>${colHead(D)}${H.map(h=>`<div class="rh">${hh(h)}</div>${D.map((n,i)=>`<div class="ce">${I[i].filter(e=>e.s==h).sort((p,q)=>p.r-q.r).map(e=>chip(e,n)).join('')}</div>`).join('')}`).join('')}</div>`;return}
+ $('v').innerHTML=`<div class="wb">${D.map(n=>`<button data-d="${n}" class="wr ${n==TD?'now':''}" aria-label="${DN[wd(n)]} ${dt(n).getDate()}, ${day(n).length} אירועים"><span class="dn">${'אבגדהוש'[wd(n)]}׳<b>${dt(n).getDate()}</b></span><div class="fl">${lines(n,'i')||'<p>אין אירועים</p>'}</div></button>`).join('')}</div>`;
+ const w=document.querySelector('.wb');size(w,.5)(24);snug(w)}
 function phone(keep){const v=$('v'),x=v.scrollLeft,y=v.scrollTop,d=dt(S.n),a=S.n-d.getDay();S.o='h';S.z=S.p=='w'?'w':'d';
  $('ps').parentNode.querySelector('.ps').hidden=S.p=='w';$('ps').innerHTML=[0,1,2,3,4,5,6].map(i=>`<button data-d="${a+i}" class="${a+i==TD?'now':''}" aria-pressed="${a+i==S.n}" aria-label="${DN[i]} ${dt(a+i).getDate()}">${'אבגדהוש'[i]}׳<b>${dt(a+i).getDate()}</b></button>`).join('');
  document.querySelectorAll('.pb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p==S.p));
@@ -226,8 +229,8 @@ let tt;function toast(m,u){clearTimeout(tt);const b=$('ts');b.innerHTML='<span><
 function pop(r,h){$('dg').style.setProperty('--c',CL[r]);$('dg').innerHTML=`<span class="tg">${kind(RM[r][1])} ${RM[r][0]}</span>${h}`;$('dg').showModal()}
 document.addEventListener('click',x=>{const f=s=>x.target.closest(s);let b;
  if(x.target===$('dg')||f('[data-x]'))return $('dg').close();
- if(b=f('[data-z]')){S.f=false;S.z=b.dataset.z;return draw()}
- if(b=f('[data-o]')){S.f=false;S.o=b.dataset.o;return draw()}
+ if(b=f('[data-z]')){S.f=false;S.z=b.dataset.z;if(S.z=='w'&&S.o=='l')S.o='h';return draw()}
+ if(b=f('[data-o]')){S.f=false;S.o=b.dataset.o;if(S.o=='l')S.z='d';return draw()}
  if(b=f('[data-p]')){S.p=b.dataset.p;return draw()}
  if(f('#fx')){S.f=!S.f;if(S.f)S.z='d';return draw()}
  if(b=f('[data-d]')){S.n=+b.dataset.d;S.z='d';if(S.p=='w')S.p='d';return draw()}
