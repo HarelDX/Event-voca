@@ -81,6 +81,7 @@ c=c.replace('background:#ffffffb8','background:var(--card)')
 out('leads',"t:'לקוחות',w:'מכירות ולקוחות',g:0,d:'לקוח אחד בכל פעם, והפעולה הבאה שלו'",c,'<div class="w">'+h,j)
 # ---- menu
 s,c,j=cut('app/menu.html');j=js(j)
+j=need(j,'S.done=true;','S.done=true;V.mdone(tot().all);')
 j=need(j,'S={st:1,g:440','S={st:1,g:400')
 j=j.replace("scrollTo({top:0,behavior:'smooth'})","root.querySelector('.w').scrollTo({top:0,behavior:'smooth'})").replace("scrollTo(0,0)","root.querySelector('.w').scrollTo(0,0)")
 j=need(j,"root.querySelector('.steps [aria-current]').scrollIntoView({block:'nearest',inline:'center'})","{const c=root.querySelector('.steps [aria-current]'),n=c.parentNode;n.scrollLeft+=c.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-c.offsetWidth)/2}").rstrip()
@@ -88,6 +89,6 @@ j+='\nreturn ()=>{};\n'
 c=need(css(c),'.w{max-width:1280px;margin:auto;','.w{height:100%;overflow:hidden auto;')
 h=s[s.index('<main id="main">'):s.index('<script>')]
 c=c.replace('.steps [aria-current=step] small{color:#fff}','.steps [aria-current=step] small{color:inherit}')+'.flt button,.flt input{min-height:2.75rem}@media(max-width:360px){.flt button{min-height:3.4rem}}'
-c=c.replace('margin-inline:-16px','margin-inline:-1rem')
-out('menu',"t:'תפריט',w:'מכירות ולקוחות',g:1,d:'בוחרים מנות לסל. המחיר והכמויות מתעדכנים לבד'",c,'<div class="w"><p class="ev"><b>רותם ודניאל</b>, חתונה, אוקטובר 2027</p>'+h,j)
+c=c.replace('margin-inline:-16px','margin-inline:-1rem')+'.ev{display:flex;flex-wrap:wrap;align-items:center}.myev{display:none;margin-inline-start:auto;min-height:44px;border-radius:1.2rem;padding:0 1rem;background:var(--surf);font-weight:600}:host(.cu) .myev{display:block}'
+out('menu',"t:'תפריט',w:'מכירות ולקוחות',g:1,d:'בוחרים מנות לסל. המחיר והכמויות מתעדכנים לבד'",c,'<div class="w"><p class="ev"><b>רותם ודניאל</b>, חתונה, אוקטובר 2027 <button class="myev" data-nav="client">חזרה לאירוע שלי</button></p>'+h,j)
 print('ok')

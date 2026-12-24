@@ -112,7 +112,7 @@ act:{m(v,S){S.m=+v;S.q=null;S.new=1},r(v,S){S.r=v;S.q=null;S.new=1;S.l=[]},q(v,S
  of(v){const [g,n,r]=v.split(',').map(Number);Object.assign(V.P.offer.S,{g:Math.max(30,Math.ceil(g/10)*10),n,r,h:2,s:19.5,e:24.5,who:''});V.show('offer',1);return false},
  wa(){V.wa('כל מי שלא ענה','שלום! נשמח לדעת אם תגיעו לחתונה של כהן ולוי ביום חמישי. לחיצה אחת כאן ואתם רשומים.');return false},
  do(v,S){const i=V.P.home.find(v);if(!i)return;if(i.ap)return V.P.home.yes(i.ap);if(i.do)return i.do();if(i.wa)return V.P.home.act.wa();if(i.ask){S.q=[i.ask,undefined,QS[i.ask]];S.new=1;return}if(i.ev){V.event(evById(i.ev));return false}i.pre?.();if(i.go=='event'){V.event(V.cur);return false}V.back='home';V.show(i.go,1);return false},
- no(v){const a=V.P.home.find(v)?.ap;if(!a)return;const i=DB.appr.indexOf(a);DB.appr.splice(i,1);V.toast('נשאר כמו שהיה. נשלחה תשובה',()=>DB.appr.splice(i,0,a))}},
+ no(v){const a=V.P.home.find(v)?.ap;if(!a)return;const i=DB.appr.indexOf(a);DB.appr.splice(i,1);a.nay?.();V.toast('נשאר כמו שהיה. נשלחה תשובה',()=>DB.appr.splice(i,0,a))}},
 yes(a){if(a.run){const k=DB.appr.indexOf(a);DB.appr.splice(k,1);const u=a.run();V.toast(a.ok,()=>{u?.();DB.appr.splice(k,0,a)});return}const i=DB.appr.indexOf(a),g=DB.guests[1],o={...g},w=day(23).find(e=>e.r==3&&e.s>19),s=DB.sh[w.id];DB.appr.splice(i,1);
  if(a.id=='g')Object.assign(g,{q:3,st:'yes',via:'וואטסאפ',al:'אחד צמחוני'});if(a.id=='t')DB.sh[w.id]=(s||[0,0,0,0,0]).map((x,k)=>k==1?x+.25:x);
  V.toast(a.ok,()=>{DB.appr.splice(i,0,a);Object.assign(g,o);if(a.id=='t')DB.sh[w.id]=s})}});
