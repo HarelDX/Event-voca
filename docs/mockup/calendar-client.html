@@ -143,7 +143,9 @@ const dt=n=>new Date(2026,11,1+n);
 const wd=n=>dt(n).getDay();
 const hh=t=>{const m=Math.round(t*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 // the client as people say it: the family or company, without the kind of event
-const cust=e=>e.nm.replace(/^(חתונה|בר מצווה|בת מצווה|ברית|אירוסין|יום הולדת( \d+)?|ערב חברה|ערב(?= (חברת|צוות)))\s+/,'');
+const cname=e=>e.nm.replace(/^(חתונה|בר מצווה|בת מצווה|ברית|אירוסין|יום הולדת( \d+)?|ערב חברה|ערב(?= (חברת|צוות)))\s+/,'');
+// the client's name, always. an event whose name does not say who booked it takes the name from the contact
+const cust=e=>{const c=cname(e);return e.opt||typeof contact!='function'||e.ct||c!=e.nm||FAM.some(f=>c.includes(f))?c:contact(e).n.split(' ').slice(1).join(' ')};
 const num=n=>n.toLocaleString('he-IL');
 const rnd=(a,b,c)=>{let s=(Math.abs(a)*7919+b*104729+c*1299709+17)%2147483647;for(let i=0;i<4;i++)s=s*48271%2147483647;return s/2147483647};
 const PK=[ // Thursday 24.12, the day everything turns over: room, start, end, type, name, guests
