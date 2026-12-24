@@ -59,7 +59,7 @@ j=j[:i]+" if(b=f('[data-f]'))V.slot(+b.dataset.n,+b.dataset.f,[+b.dataset.a,+b.d
 j=need(j,"const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-dt(0))/864e5);","const TD=NOW.n;")
 j=need(j,"S={z:'w'","S={z:'d'")
 # who closed the deal: a small letter on every card of the day where there is room, and in words for a screen reader
-j=need(j,'<bdi>${hh(e.e)}</bdi></${tag}>','<i class="wc" style="background:var(--${SEL[BY.i(e)][1]});color:var(--${SEL[BY.i(e)][1]}I)" title="סגירה: ${BY.n(e)}" aria-hidden="true">${BY.n(e)[0]}</i><bdi>${hh(e.e)}</bdi></${tag}>')
+j=need(j,'<bdi>${hh(e.e)}</bdi></${tag}>','<i class="wc" style="${PAS.on?`background:#ffffffa8;color:var(--hk)`:`background:var(--${SEL[BY.i(e)][1]});color:var(--${SEL[BY.i(e)][1]}I)`}" title="סגירה: ${BY.n(e)}" aria-hidden="true">${BY.n(e)[0]}</i><bdi>${hh(e.e)}</bdi></${tag}>')
 j=need(j,'עד ${hh(e.e)}"`','עד ${hh(e.e)}, סגירה: ${BY.n(e)}"`')
 # the filter button belongs to the whole system: the same choice holds on every screen
 j=need(j,"let tt;function toast","""function filt(){const n=V.off();root.querySelectorAll('[data-fl]').forEach(b=>{b.hidden=false;b.classList.toggle('on',n>0);const m=b.querySelector('em');m.hidden=!n;m.textContent=n});const x=$('fln');x.hidden=!n;if(n)x.innerHTML=`<span>מוצג רק: ${V.said()}</span><button data-clr>להציג הכל</button>`}\nlet tt;function toast""")

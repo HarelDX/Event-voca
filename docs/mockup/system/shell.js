@@ -60,13 +60,13 @@ const V={P:{},L:[],hero:null,cur:null,back:null,
  // the top bar steps aside only when a person scrolls, never when the screen scrolls itself, and it returns when there is nothing left to scroll
  roll(x){const e=x.target,y=e.scrollTop;if(!e.clientHeight||e.clientHeight<200)return;if(e.scrollHeight-e.clientHeight<(document.body.classList.contains('hd')?20:180)){document.body.classList.remove('hd');return}if(performance.now()-(V.ut||-9e9)>1500){e._y=y;return}const o=e._y??0;if(performance.now()<(V.rt||0)){e._y=y;return}const h=document.body.classList.contains('hd');if(y<8?h:Math.abs(y-o)>14&&(y>o)!=h){document.body.classList.toggle('hd',y>=8&&y>o);V.rt=performance.now()+320}if(Math.abs(y-o)>14||y<8)e._y=y},
  // from the menu a money screen always starts from its list
- fresh(i){if(i=='tabs')V.P.tabs.S.v='l';if(i=='cashier'&&!DB.chg)Object.assign(V.P.cashier.S,{ls:1,lt:0})},
+ fresh(i){if(i=='hostess')Object.assign(V.P.hostess.S,{d:null,q:''});if(i=='tabs')V.P.tabs.S.v='l';if(i=='cashier'&&!DB.chg)Object.assign(V.P.cashier.S,{ls:1,lt:0})},
  redraw(){V.P[V.now]?.ref?.();V.cbx()},
  event(e){if(V.now!='event')V.back=V.now;V.cur=e;V.show('event',1)},
  // a page belongs to one business, or to all of them when it is not listed here
  of:{calendar:'ev',event:'ev',leads:'ev',file:'ev',offer:'ev',menu:'ev',rsvp:'ev',client:'ev',guests:'ev',waiter:'ev',floor:'ev',firing:'ev',rooms:'ka',shows:'li'},
  roles:{all:['בעלים',null,'cal'],boss:['מנהל',['home','today','brief','biz','map','calendar','clock','users','packages','chats','leads','file','contacts','event','rooms','shows','floor','waiter','stock','tabs','cashier','owed','team','tips','reward','contract','firing','products','autos','devices','reports'],'coin'],sale:['מכירות',['home','clock','calendar','leads','file','contacts','chats','offer','menu','contract','reward','event','shows'],'tag'],host:['מארחת',['home','clock','today','brief','contacts','hostess','guests','floor','rooms','shows','event'],'ppl'],wait:['מלצר',['home','clock','today','brief','waiter','stock','rooms','tabs','tips'],'corp'],cook:['מטבח',['home','clock','today','brief','kitchen','checker','stock','firing'],'clock'],bar:['בר',['home','clock','today','brief','bar','stock','tabs','tips'],'bday'],cash:['קופה',['home','clock','today','brief','tabs','cashier','owed','rooms','display','reports'],'coin'],clean:['ניקיון',['home','clock','today','brief','cleaning','stock'],'check']},
- list(){const r=V.user?USR.seen(V.user).concat('home'):V.roles[V.role][1];return V.L.filter(i=>(!r||r.includes(i)||i=='login')&&(V.bz=='all'||(V.of[i]?V.of[i]==V.bz:i!='hostess'||V.bz!='ka')))},
+ list(){const r=V.user?USR.seen(V.user).concat('home'):V.roles[V.role][1];return V.L.filter(i=>(!r||r.includes(i)||i=='login')&&(V.bz=='all'||(V.of[i]?V.of[i]==V.bz:1)))},
  mgr:()=>['all','boss'].includes(V.role),
  // seeing the system as somebody else, with one button back
  be(r,u=null){V.was??=[V.role,V.user,V.now,V.P.home.S.r];V.role=r;V.user=u;Object.assign(V.P.home.S,{r,m:0,q:null});V.show(V.list().includes('home')?'home':V.list()[0],1);V.toast(`כך זה נראה ל${u?u.nm:V.roles[r][0]}`)},

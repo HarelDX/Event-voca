@@ -3,6 +3,10 @@
 const RM=[['גפן',450,0],['תמר',400,0],['אלון',350,1],['ורד',260,1],['זית',220,1],['תאנה',200,2],['רימון',180,2],['שקד',120,2],['לילך',100,2],['דקל',80,3],['נרקיס',40,3],['כלנית',30,3],['חצב',20,3]];
 // one fixed soft colour per room, the same in day, week, month and drawer; hues are spread so neighbours differ
 const CL=RM.map((_,i)=>`oklch(${i%2?.53:.47} .1 ${Math.round((250+i*138.46)%360)})`);
+// the same hue as a pastel with dark ink. halls whose hues are neighbours differ in lightness too. PAS.on=0 brings the full colours back
+const PAS={on:1},PH0=(h,k=0)=>[`oklch(calc(var(--pl,.89) - ${k?.04:0}) ${k?.078:.062} ${h})`,`oklch(.31 .085 ${h})`];
+const HP=RM.map((_,i)=>PH0(Math.round((250+i*138.46)%360),i*5%13%2));
+const HC=r=>`--c:`+CL[r]+`;--hf:${PAS.on?HP[r][0]:CL[r]};--hk:${PAS.on?HP[r][1]:'#fff'}`;
 const kind=c=>c<=40?'חדר':'אולם';
 const wt=c=>Math.pow(c,.6);
 // setup and clearing hours by hall size; the settings panel changes these

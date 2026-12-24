@@ -31,7 +31,7 @@ h1{font:800 26px/1.1 Rubik;letter-spacing:-.01em;margin:0}
 .hd .now{background:var(--ink);color:#fff}.hd .now b{color:inherit}
 .cn{position:sticky;top:0;inset-inline-start:0;z-index:5;background:#fff;border-bottom:2px solid var(--line)}
 .rh{position:sticky;inset-inline-start:0;z-index:2;background:#fff;padding:4px 0 4px 6px;padding-inline:6px 6px}
-.rh div{background:var(--c);color:#fff;border-radius:16px;height:100%;min-height:76px;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.rh div{background:var(--hf);color:var(--hk);border-radius:16px;height:100%;min-height:76px;padding:12px 10px;display:flex;flex-direction:column;justify-content:center;gap:3px}
 .rh b{font-size:20px;font-weight:800}.rh span{font-size:15px}
 .ce{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:5px;display:flex;flex-direction:column;gap:5px;scroll-snap-align:start}
 .e{background:color-mix(in srgb,var(--c) 20%,#fff);border-radius:13px;padding:8px 11px;text-align:start;width:100%;line-height:1.28}
@@ -46,14 +46,14 @@ h1{font:800 26px/1.1 Rubik;letter-spacing:-.01em;margin:0}
 .hw .rh{border-bottom:2px solid var(--line);padding:12px 4px;text-align:center;font:800 23px/1 Rubik;font-variant-numeric:tabular-nums}
 .hw .ce{border-bottom:2px solid var(--line)}
 .k{width:100%;border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--c) 14%,#fff);text-align:start;padding:0 0 6px;font-size:15px;line-height:1.3}
-.k strong{display:block;background:var(--c);color:#fff;font-size:18px;font-weight:800;padding:5px 10px;margin-bottom:4px}.k .til{font-weight:700;font-variant-numeric:tabular-nums}.k .hl{display:block;padding:0 10px}
+.k strong{display:block;background:var(--hf);color:var(--hk);font-size:18px;font-weight:800;padding:5px 10px;margin-bottom:4px}.k .til{font-weight:700;font-variant-numeric:tabular-nums}.k .hl{display:block;padding:0 10px}
 .k:hover{box-shadow:0 0 0 2px var(--c)}
 .k.fre{background:#fff;border:2px dashed var(--c);padding:4px 0}.k.fre strong{background:none;color:var(--c);padding:0 8px;margin:0;font-size:17px}.k.fre .til{padding:0 8px;font-weight:500}
 
 
 /* day: hours on the side */
 .dy{grid-template-columns:64px repeat(13,minmax(146px,1fr))}
-.dy .hd{padding:5px}.dy .hd div{background:var(--c);color:#fff;border-radius:14px;padding:9px 8px;text-align:center;font-size:15px}.dy .hd b{color:#fff;font-size:19px}
+.dy .hd{padding:5px}.dy .hd div{background:var(--hf);color:var(--hk);border-radius:14px;padding:9px 8px;text-align:center;font-size:15px}.dy .hd b{color:inherit;font-size:19px}
 .ax{position:sticky;inset-inline-start:0;z-index:2;background:#fff}
 .ax span{position:absolute;inset-inline-start:0;width:100%;text-align:center;transform:translateY(-50%);font-weight:600;font-size:15px;font-variant-numeric:tabular-nums;color:var(--mut)}.ax span:first-child{transform:none}
 .co{position:relative;border-inline-start:1px solid var(--line);background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px var(--h));scroll-snap-align:start}
@@ -76,7 +76,7 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .ln{display:grid;grid-template-columns:4rem minmax(0,1fr);align-items:start;border-top:1px solid var(--line);padding:2px 0}.ln em{font:800 1.08rem/1.05 Rubik;font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink);min-height:var(--h);display:grid;align-content:center;white-space:nowrap}.ln em small{font:500 max(11px,.82rem)/1.1 Rubik;color:var(--mut)}
 .ln>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
 .fl .ln{grid-template-columns:4rem minmax(0,1fr);border:0;padding:1px 0}.fl .ln em{font-size:max(12.5px,.95rem)}.fl p{margin:0;color:var(--mut)}
-.t{background:var(--c);color:#fff;border-radius:min(.7rem,calc(var(--h)*.28));min-height:var(--h);padding:0 .5rem 0 .45rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4rem;white-space:nowrap;overflow:hidden;line-height:1.15;text-align:start;font-style:normal;font-size:var(--fn);width:100%}
+.t{background:var(--hf);color:var(--hk);border-radius:min(.7rem,calc(var(--h)*.28));min-height:var(--h);padding:0 .5rem 0 .45rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4rem;white-space:nowrap;overflow:hidden;line-height:1.15;text-align:start;font-style:normal;font-size:var(--fn);width:100%}
 .t b{font-weight:800}.t span{overflow:hidden;font-weight:400}.t bdi{font-weight:600;font-variant-numeric:tabular-nums}.t.lg{grid-column:1/-1}button.t:hover{box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--c)}
 .t.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 
@@ -86,14 +86,14 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .mg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-rows:minmax(6.4rem,1fr);gap:4px;flex:1}
 .md{background:var(--card,#fff);border-radius:.8rem;padding:.35rem .4rem;display:flex;flex-direction:column;gap:3px;text-align:start;overflow:hidden;min-width:0}button.md:hover{box-shadow:0 0 0 2px var(--pri)}.md.oo{background:none}.md.oo .mh b{color:var(--mut);font-weight:500}.mh{display:flex;align-items:center;justify-content:space-between}.mh b{font:800 1.1rem/1.5 Rubik;min-width:1.6rem;text-align:center;border-radius:.5rem}.mh i{font-style:normal;color:var(--mut);font-size:.95rem;font-weight:600}.md.now .mh b{background:var(--ink);color:#fff}
 .mr{color:var(--mut);font-weight:600;font-size:.92rem;padding:0 .3rem}.ml.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
-.ml{display:flex;gap:.3rem;background:var(--c);color:#fff;border-radius:.4rem;padding:.05rem .35rem;font-size:.92rem;line-height:1.4;white-space:nowrap;overflow:hidden}.ml b{font-weight:700}.ml bdi,.ml b{flex:none}@media(max-width:1000px){.ml bdi{display:none}}.ml u{text-decoration:none;overflow:hidden;text-overflow:ellipsis}
+.ml{display:flex;gap:.3rem;background:var(--hf);color:var(--hk);border-radius:.4rem;padding:.05rem .35rem;font-size:.92rem;line-height:1.4;white-space:nowrap;overflow:hidden}.ml b{font-weight:700}.ml bdi,.ml b{flex:none}@media(max-width:1000px){.ml bdi{display:none}}.ml u{text-decoration:none;overflow:hidden;text-overflow:ellipsis}
 .pm .mg{grid-auto-rows:minmax(3.5rem,auto);flex:none;gap:3px}.pm .md{padding:.2rem .15rem .3rem;border-radius:.7rem;align-items:center;gap:2px}.pm .mh{flex-direction:column;gap:0}.pm .mh b{font-size:1.12rem;line-height:1.35}.pm .mh i{font-size:.86rem;line-height:1.1}.mb{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:2.6rem}.mb i{width:.36rem;height:.36rem;border-radius:50%}.pm .md[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--pri)}.mq{font:700 1.2rem Rubik;margin:.8rem .1rem .3rem}.pm .fd{padding:.1rem 0 .8rem}
 header .arr button{min-width:44px;min-height:44px}.flb{min-height:44px;border-radius:6.1875rem;padding:0 1.125rem;font-weight:600;background:var(--surf);display:inline-flex;align-items:center;gap:.45rem}.flb svg{width:1.3rem;height:1.3rem}.flb em{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;min-width:1.45em;text-align:center;font-weight:700;padding:0 .3em}.pt .flb{flex:none;position:relative;padding:0;justify-content:center;width:3.1rem;height:3.1rem;border-radius:50%}.pt .flb em{position:absolute;top:-.3rem;inset-inline-start:-.3rem;font-size:.9rem;line-height:1.45}.flb.on{box-shadow:inset 0 0 0 2px var(--pri)}
 .fln{display:flex;align-items:center;gap:.6rem;padding:.3rem max(1rem,2vw);background:var(--soft,#e3f1fd);font-weight:600;flex:none}.fln span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fln button{min-height:44px;padding:0 .8rem;font-weight:700;color:var(--pri)}
 /* free halls: one line per hall with the hours it is really empty */
 .fv{display:grid;gap:.4rem;padding:.5rem .6rem}
 .fr{display:grid;grid-template-columns:5.7rem minmax(0,1fr);background:color-mix(in srgb,var(--c) 11%,#fff);border-radius:1rem;overflow:hidden;min-height:3.3rem}
-.fr .nm{background:var(--c);color:#fff;padding:.4rem .7rem;display:flex;flex-direction:column;justify-content:center;line-height:1.15;font-size:max(13px,.95rem)}.fr .nm b{font-size:1.4rem;font-weight:800}
+.fr .nm{background:var(--hf);color:var(--hk);padding:.4rem .7rem;display:flex;flex-direction:column;justify-content:center;line-height:1.15;font-size:max(13px,.95rem)}.fr .nm b{font-size:1.4rem;font-weight:800}
 .fr div{display:flex;flex-wrap:wrap;gap:.3rem;padding:.25rem .4rem;align-items:center}
 .fr button{background:#fff;color:color-mix(in srgb,var(--c) 85%,#000);border-radius:99px;min-height:2.75rem;padding:0 .6rem;font-weight:700;font-size:1.06rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fr button:hover{box-shadow:0 0 0 2px var(--c)}
 .fv p{margin:.3rem .2rem;color:var(--mut);font-size:1.05rem}
@@ -120,7 +120,7 @@ header,footer{display:none}
 .ls{padding:.6rem .75rem 1.5rem}
 .hr{display:grid;grid-template-columns:4.1rem minmax(0,1fr);gap:.6rem;padding:.55rem 0;border-top:1px solid var(--line)}.hr h2{margin:0;font:800 1.36rem/1 Rubik;position:sticky;top:.7rem;align-self:start;padding-top:.8rem;font-variant-numeric:tabular-nums}
 .hr div{display:grid;gap:.5rem}
-.q{background:var(--c);color:#fff;border-radius:1.25rem;padding:.7rem 1rem;width:100%;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.1rem 1rem;line-height:1.12}
+.q{background:var(--hf);color:var(--hk);border-radius:1.25rem;padding:.7rem 1rem;width:100%;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.1rem 1rem;line-height:1.12}
 .q strong{font-size:1.8rem;font-weight:800;letter-spacing:-.01em}.q .hl{grid-column:1;grid-row:2;font-size:1.25rem;font-weight:500}.q .til{font-variant-numeric:tabular-nums}.q .ex{grid-column:2;grid-row:1/3;justify-self:end;text-align:end;font-size:1.05rem;line-height:1.3}
 .em{font-size:1.3rem;text-align:center;padding:3rem 0}
 .pb{grid-template-columns:repeat(5,1fr)}
@@ -143,6 +143,10 @@ dialog{width:100%;max-width:none;margin:auto 0 0;border-radius:2rem 2rem 0 0;pad
 const RM=[['גפן',450,0],['תמר',400,0],['אלון',350,1],['ורד',260,1],['זית',220,1],['תאנה',200,2],['רימון',180,2],['שקד',120,2],['לילך',100,2],['דקל',80,3],['נרקיס',40,3],['כלנית',30,3],['חצב',20,3]];
 // one fixed soft colour per room, the same in day, week, month and drawer; hues are spread so neighbours differ
 const CL=RM.map((_,i)=>`oklch(${i%2?.53:.47} .1 ${Math.round((250+i*138.46)%360)})`);
+// the same hue as a pastel with dark ink. halls whose hues are neighbours differ in lightness too. PAS.on=0 brings the full colours back
+const PAS={on:1},PH0=(h,k=0)=>[`oklch(calc(var(--pl,.89) - ${k?.04:0}) ${k?.078:.062} ${h})`,`oklch(.31 .085 ${h})`];
+const HP=RM.map((_,i)=>PH0(Math.round((250+i*138.46)%360),i*5%13%2));
+const HC=r=>`--c:`+CL[r]+`;--hf:${PAS.on?HP[r][0]:CL[r]};--hk:${PAS.on?HP[r][1]:'#fff'}`;
 const kind=c=>c<=40?'חדר':'אולם';
 const wt=c=>Math.pow(c,.6);
 const buf=c=>c>=300?[1.25,.75]:c>=150?[1,.5]:c>=60?[.5,.5]:[.25,.25]; // setup, clear (hours)
@@ -203,18 +207,18 @@ const colHead=D=>D.map(n=>`<div class="hd" data-col="${n}"><button data-d="${n}"
 function week(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);
  $('h').textContent=`${x.getDate()}${x.getMonth()!=y.getMonth()?' ב'+MN[x.getMonth()]:''}–${y.getDate()} ב${MN[y.getMonth()]}`;
  if(S.o=='h')return weekP();
- $('v').innerHTML=`<div class="g wk"><div class="cn"></div>${colHead(D)}${RM.map((m,r)=>`<div class="rh" style="--c:${CL[r]}"><div><b>${m[0]}</b><span>עד ${m[1]}</span></div></div>${D.map(n=>{const I=[...of(n,r).map(e=>[e.s,ev(e,n)]),...usable(n,r).map(g=>[g[0],fr(g,r,n)])].sort((p,q)=>p[0]-q[0]);return `<div class="ce" style="--c:${CL[r]}">${I.map(i=>i[1]).join('')||'<span class="no">אין זמן פנוי</span>'}</div>`}).join('')}`).join('')}</div>`}
+ $('v').innerHTML=`<div class="g wk"><div class="cn"></div>${colHead(D)}${RM.map((m,r)=>`<div class="rh" style="${HC(r)}"><div><b>${m[0]}</b><span>עד ${m[1]}</span></div></div>${D.map(n=>{const I=[...of(n,r).map(e=>[e.s,ev(e,n)]),...usable(n,r).map(g=>[g[0],fr(g,r,n)])].sort((p,q)=>p[0]-q[0]);return `<div class="ce" style="${HC(r)}">${I.map(i=>i[1]).join('')||'<span class="no">אין זמן פנוי</span>'}</div>`}).join('')}`).join('')}</div>`}
 function dayV(){if(S.o=='l'&&!PH.matches){const d=dt(S.n);$('h').textContent=`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;return listV()}const n=S.n,d=dt(n),[o,c]=hrs(n),A=Math.floor(o),P=54,y=t=>(t-A)*P+8,H=(c-A)*P+24,T=[];for(let t=A;t<=c;t++)T.push(t);
  $('h').textContent=`${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
  if(S.o=='h')return dayP();
- $('v').innerHTML=`<div class="g dy"><div class="cn"></div>${RM.map((m,r)=>`<div class="hd" style="--c:${CL[r]}"><div><b>${m[0]}</b>עד ${m[1]}</div></div>`).join('')}<div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>{const [su,cl]=buf(m[1]),L=of(n,r),b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;
-  return `<div class="co" style="--c:${CL[r]};--h:${P}px;background-position:0 8px">${usable(n,r).map(g=>fr(g,r,n,b(...g))).join('')}${L.map((e,i)=>{const p=L[i-1],x=L[i+1],s=Math.max(A,p?p.e+cl:A,e.s-su),z=Math.min(c,x?x.s:c,e.e+cl);return `${s<e.s?`<div class="bf" title="הכנה" style="${b(s,e.s)}"></div>`:''}${ev(e,n,b(e.s,e.e))}${z>e.e?`<div class="bf" title="פינוי" style="${b(e.e,z)}"></div>`:''}`}).join('')}</div>`}).join('')}</div>`}
+ $('v').innerHTML=`<div class="g dy"><div class="cn"></div>${RM.map((m,r)=>`<div class="hd" style="${HC(r)}"><div><b>${m[0]}</b>עד ${m[1]}</div></div>`).join('')}<div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>{const [su,cl]=buf(m[1]),L=of(n,r),b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;
+  return `<div class="co" style="${HC(r)};--h:${P}px;background-position:0 8px">${usable(n,r).map(g=>fr(g,r,n,b(...g))).join('')}${L.map((e,i)=>{const p=L[i-1],x=L[i+1],s=Math.max(A,p?p.e+cl:A,e.s-su),z=Math.min(c,x?x.s:c,e.e+cl);return `${s<e.s?`<div class="bf" title="הכנה" style="${b(s,e.s)}"></div>`:''}${ev(e,n,b(e.s,e.e))}${z>e.e?`<div class="bf" title="פינוי" style="${b(e.e,z)}"></div>`:''}`}).join('')}</div>`}).join('')}</div>`}
 function listV(){$('v').innerHTML=BRIEF.html(S.n,day(S.n))}
 // one screen: draw, measure, and take the largest size that needs no scrolling
 const rem=()=>parseFloat(getComputedStyle(document.documentElement).fontSize);
 function fit(el,max,min,set){const v=$('v');let h=Math.round(max);for(;h>min;h--){set(h);if(el.offsetHeight<=v.clientHeight)break}set(Math.max(h,Math.ceil(min)))}
 // a card reads: hall, client, end time. The hour it starts stands once, in a fixed column at the side
-const chip=(e,n,tag='button')=>`<${tag} class="t ${e.opt?'fre':''}" style="--c:${CL[e.r]}" ${tag=='button'?`data-n="${n}" data-e="${e.id}" aria-label="${RM[e.r][0]}, ${cust(e)}, ${hh(e.s)} עד ${hh(e.e)}"`:''}><b>${RM[e.r][0]}</b><span>${cust(e)}</span><bdi>${hh(e.e)}</bdi></${tag}>`;
+const chip=(e,n,tag='button')=>`<${tag} class="t ${e.opt?'fre':''}" style="${HC(e.r)}" ${tag=='button'?`data-n="${n}" data-e="${e.id}" aria-label="${RM[e.r][0]}, ${cust(e)}, ${hh(e.s)} עד ${hh(e.e)}"`:''}><b>${RM[e.r][0]}</b><span>${cust(e)}</span><bdi>${hh(e.e)}</bdi></${tag}>`;
 const byHour=L=>[...new Set(L.map(e=>e.s))].sort((a,b)=>a-b).map(h=>[h,L.filter(e=>e.s==h).sort((a,b)=>a.r-b.r)]);
 const lines=(n,tag)=>byHour(day(n)).map(([h,L])=>`<div class="ln"><em>${hh(h)}<small>${L.length==1?'אירוע אחד':L.length+' אירועים'}</small></em><div>${L.map(e=>chip(e,n,tag)).join('')}</div></div>`).join('');
 // a long name gets a slightly smaller size instead of being cut
@@ -223,7 +227,7 @@ const size=(el,k)=>h=>{el.style.setProperty('--h',h+'px');el.style.setProperty('
 function dayP(){const f=lines(S.n);$('v').innerHTML=f?`<div class="fd">${f}</div>`:'<p class="em">אין אירועים ביום הזה</p>';
  const el=document.querySelector('.fd');if(el){fit(el,PH.matches?40:46,PH.matches?30:31,size(el,.42));snug(el)}}
 function freeV(){const n=S.n,d=dt(n),F=RM.map((m,r)=>[m,r,usable(n,r)]),A=F.filter(x=>x[2].length),B=F.filter(x=>!x[2].length);$('h').textContent=`פנוי ב${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
- $('v').innerHTML=`<div class="fv">${A.map(([m,r,G])=>`<div class="fr" style="--c:${CL[r]}"><span class="nm"><b>${m[0]}</b>עד ${m[1]}</span><div>${G.map(g=>`<button data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}" aria-label="${m[0]} פנוי, ${hh(g[0])} עד ${hh(g[1])}">${rng(...g)}</button>`).join('')}</div></div>`).join('')||'<p>היום מלא. אין אולם עם מספיק זמן לעוד אירוע.</p>'}${A.length&&B.length?`<p>אין מספיק זמן היום: ${B.map(x=>x[0][0]).join(', ')}</p>`:''}</div>`}
+ $('v').innerHTML=`<div class="fv">${A.map(([m,r,G])=>`<div class="fr" style="${HC(r)}"><span class="nm"><b>${m[0]}</b>עד ${m[1]}</span><div>${G.map(g=>`<button data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}" aria-label="${m[0]} פנוי, ${hh(g[0])} עד ${hh(g[1])}">${rng(...g)}</button>`).join('')}</div></div>`).join('')||'<p>היום מלא. אין אולם עם מספיק זמן לעוד אירוע.</p>'}${A.length&&B.length?`<p>אין מספיק זמן היום: ${B.map(x=>x[0][0]).join(', ')}</p>`:''}</div>`}
 function weekP(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);
  $('h').textContent=`${x.getDate()}${x.getMonth()!=y.getMonth()?' ב'+MN[x.getMonth()]:''}–${y.getDate()} ב${MN[y.getMonth()]}`;
  if(!PH.matches){const I=D.map(n=>day(n)),H=[...new Set(I.flat().map(e=>e.s))].sort((p,q)=>p-q);
@@ -234,7 +238,7 @@ function weekP(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(
 function month(){const f=dt(S.n);f.setDate(1);const a=S.n-dt(S.n).getDate()+1,last=new Date(f.getFullYear(),f.getMonth()+1,0).getDate(),s=a-wd(a),w=Math.ceil((wd(a)+last)/7),D=[...Array(w*7)].map((_,i)=>s+i),ph=PH.matches;
  $('h').textContent=`${MN[f.getMonth()]} ${f.getFullYear()}`;
  const cell=n=>{const d=dt(n),o=d.getMonth()!=f.getMonth(),L=o?[]:day(n),H=RM.map((m,r)=>[r,L.filter(e=>e.r==r)]).filter(x=>x[1].length),c=L.length;
-  return `<button class="md ${o?'oo':''} ${n==TD?'now':''} ${c?'':'no0'}" data-d="${n}" ${ph?`aria-pressed="${n==S.n}"`:''} aria-label="${DN[wd(n)]} ${d.getDate()} ב${MN[d.getMonth()]}, ${c==1?'אירוע אחד':c+' אירועים'}"><span class="mh"><b>${d.getDate()}</b>${c?`<i>${c}${ph?'':c==1?' אירוע':' אירועים'}</i>`:''}</span>${ph?`<span class="mb">${H.map(([r])=>`<i style="background:${CL[r]}"></i>`).join('')}</span>`:`${(c<5?L:[...L].sort((x,y)=>(y.g||0)-(x.g||0)||x.r-y.r).slice(0,3)).slice().sort((x,y)=>x.s-y.s||x.r-y.r).map(e=>`<span class="ml ${e.opt?'fre':''}" style="--c:${CL[e.r]}"><bdi>${hh(e.s)}</bdi><b>${RM[e.r][0]}</b><u>${cust(e)}</u></span>`).join('')}${c<5?'':`<span class="mr">עוד ${c-3}</span>`}`}</button>`};
+  return `<button class="md ${o?'oo':''} ${n==TD?'now':''} ${c?'':'no0'}" data-d="${n}" ${ph?`aria-pressed="${n==S.n}"`:''} aria-label="${DN[wd(n)]} ${d.getDate()} ב${MN[d.getMonth()]}, ${c==1?'אירוע אחד':c+' אירועים'}"><span class="mh"><b>${d.getDate()}</b>${c?`<i>${c}${ph?'':c==1?' אירוע':' אירועים'}</i>`:''}</span>${ph?`<span class="mb">${H.map(([r])=>`<i style="background:${PAS.on?`oklch(.72 .13 ${Math.round((250+r*138.46)%360)})`:CL[r]}"></i>`).join('')}</span>`:`${(c<5?L:[...L].sort((x,y)=>(y.g||0)-(x.g||0)||x.r-y.r).slice(0,3)).slice().sort((x,y)=>x.s-y.s||x.r-y.r).map(e=>`<span class="ml ${e.opt?'fre':''}" style="${HC(e.r)}"><bdi>${hh(e.s)}</bdi><b>${RM[e.r][0]}</b><u>${cust(e)}</u></span>`).join('')}${c<5?'':`<span class="mr">עוד ${c-3}</span>`}`}</button>`};
  $('v').innerHTML=`<div class="mo ${ph?'pm':''}"><div class="mw">${DN.map(x=>`<span>${ph?x[0]+'׳':x}</span>`).join('')}</div><div class="mg" style="--w:${w}">${D.map(cell).join('')}</div>${ph?`<h2 class="mq">${DN[wd(S.n)]}, ${dt(S.n).getDate()} ב${MN[dt(S.n).getMonth()]}</h2><div class="fd">${lines(S.n)||'<p class="em">אין אירועים ביום הזה</p>'}</div>`:''}</div>`;
  if(ph){const el=document.querySelector('.fd');size(el,.36)(44);snug(el)}}
 function phone(keep){const v=$('v'),x=v.scrollLeft,y=v.scrollTop,d=dt(S.n),a=S.n-d.getDay();S.o='h';S.z=S.p=='w'?'w':S.p=='m'?'m':'d';

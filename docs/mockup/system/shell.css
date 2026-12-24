@@ -171,3 +171,4 @@ dialog:focus{outline:none}
 .pkn{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:var(--pri);color:var(--on);font:700 1rem Rubik;margin-inline-end:.5rem}.pkr{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:.6rem}.pkl1{border-top:1px solid var(--line);padding-bottom:.6rem}.pkl1 .wr{margin-top:.4rem}.pkv{background:var(--soft);border-radius:1.1rem;padding:.8rem 1rem;line-height:1.4}.pkv b,.pkv span{display:block}.pkv b .n{display:inline}
 :root{--swo:#5b6775}:root[data-theme=dark]{--swo:#6d7a88}#sheet .ste svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
 @media(max-width:1099px){body:has(#as:not([hidden])) #strip{inset-block-start:calc(max(3.7rem,50px) + var(--tap) + .4rem)!important}}
+:root[data-theme=dark]{--pl:.8}

@@ -16,7 +16,7 @@ const SET={
    ['מה מותר בלי מנהל'],
    SET.may('nt','לפתוח שולחן או חדר'),SET.may('qk','הזמנה מהירה'),SET.may('ex','להוסיף מה שלא בחבילה'),SET.may('ox','מנה שלא ברשימה, במחיר שהם כותבים'),SET.may('hold','להחזיק אוכל לפני המטבח'),SET.may('bl','שירות והדפסת חשבון'),SET.may('pay','לגבות תשלום'),SET.may('mv','להעביר לשולחן אחר'),SET.may('pk','להחליף חבילה'),SET.may('cr','לבטל פריט שכבר יצא'),SET.lim(),
    SET.go('','לראות כמו מלצר',()=>{V.be('wait');Object.assign(V.P.waiter.S,{at:null,q:'',g:''});V.show('waiter',1)})],
-  calendar:()=>[{k:'bf'}],cleaning:()=>[{k:'bf'}],
+  calendar:()=>[{t:'צבעי האולמות',k:'pk',o:[['1','פסטל'],['0','מלאים']],get:()=>String(PAS.on),set(v){PAS.on=+v}},{k:'bf'}],cleaning:()=>[{k:'bf'}],
   leads:()=>[SET.go('שלבי הפייפליין','לערוך',()=>LDS.stages()),SET.go('תגמול על סגירה','לתגמולים',()=>V.show('reward',1))],
   kitchen:()=>[['מתי הזמנה מגיעה למטבח'],SET.th('cold'),SET.th('hot')],checker:()=>[['מתי הזמנה מגיעה למטבח'],SET.th('cold'),SET.th('hot')],firing:()=>[['כמה אורחים צריכים להגיע'],SET.th('bar'),SET.th('cold'),SET.th('hot')],
   bar:()=>[SET.th('bar'),SET.low()],stock:()=>[SET.low()],
