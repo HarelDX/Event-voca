@@ -2,6 +2,8 @@
 // screens that open inside another screen, so the gallery shows them too. [name, screen it belongs to, how to open it]
 const click=(id,q)=>[...V.P[id].root.querySelectorAll(q)].find(b=>b.offsetWidth)?.click(),INS=[
 ['week','יומן, שבוע','calendar',()=>{V.show('calendar',1);click('calendar','[data-z="w"],[data-p="w"]')}],
+['month','יומן, חודש','calendar',()=>{V.show('calendar',1);click('calendar','[data-z="m"],[data-p="m"]')}],
+['mine','התגמולים שלי','reward',()=>{Object.assign(V.P.reward.S,{o:0,i:0,m:12});V.show('reward',1)}],
 ['split','לפצל תשלום','cashier',()=>{const t=DB.tabs.find(t=>!t.kb&&t.L.length)||DB.tabs[0];Object.assign(V.P.cashier.S,{tab:t?.id||null,dt:null,lt:0,ls:0,a:1});V.show('cashier',1);SPLIT(owes(V.P.cashier.S));document.querySelector('#sheet [data-v="it"]')?.click()}],
 ['mycon','החוזה אצל הלקוח','client',()=>{V.asClient({});V.P.client.S.m='ct';V.show('client',1)}],
 ['find','חיפוש בכל המערכת','contacts',()=>{V.show('contacts',1);FIND.open('כהן')}],
@@ -19,7 +21,7 @@ const click=(id,q)=>[...V.P[id].root.querySelectorAll(q)].find(b=>b.offsetWidth)
 ['new','פותחים חדש','home',()=>{V.show('home',1);NEW.open()}],
 ['set','סינון והגדרות','calendar',()=>{V.show('calendar',1);PN.open()}]];
 // opening a screen from the gallery starts it from its usual state
-const OPEN=id=>{const x=INS.find(x=>x[0]==id);if(x)return x[3]();if(id=='menu')V.asC=0;if(id=='client')return V.asClient({});if(id=='cashier')Object.assign(V.P.cashier.S,{lt:0,ls:1});if(id=='products')Object.assign(V.P.products.S,{k:'bar',q:''});if(id=='tabs')V.P.tabs.S.v='l';if(id=='waiter')Object.assign(V.P.waiter.S,{at:null,v:'l',g:'',q:''});if(id=='floor')Object.assign(V.P.floor.S,{k:HERO,sel:-1});if(id=='rooms')V.P.rooms.S.v='n';if(id=='contract')V.P.contract.S.k='ev';V.show(id,1);if(id=='calendar')click('calendar','[data-z="d"],[data-p="d"]')};
+const OPEN=id=>{const x=INS.find(x=>x[0]==id);if(x)return x[3]();if(id=='menu')V.asC=0;if(id=='client')return V.asClient({});if(id=='cashier')Object.assign(V.P.cashier.S,{lt:0,ls:1});if(id=='reward')Object.assign(V.P.reward.S,{o:0,i:null});if(id=='products')Object.assign(V.P.products.S,{k:'bar',q:''});if(id=='tabs')V.P.tabs.S.v='l';if(id=='waiter')Object.assign(V.P.waiter.S,{at:null,v:'l',g:'',q:''});if(id=='floor')Object.assign(V.P.floor.S,{k:HERO,sel:-1});if(id=='rooms')V.P.rooms.S.v='n';if(id=='contract')V.P.contract.S.k='ev';V.show(id,1);if(id=='calendar')click('calendar','[data-z="d"],[data-p="d"]')};
 // every screen, grouped by who uses it, each followed by what opens inside it
 const PAGES=()=>{const L=V.L.filter(i=>i!='map').flatMap(i=>[[i,V.P[i].t,V.P[i].w],...INS.filter(x=>x[2]==i).map(x=>[x[0],x[1],V.P[i].w])]);return[...new Set(L.map(x=>x[2]))].flatMap(w=>L.filter(x=>x[2]==w))};
 // one picture sheet per device and theme, six in a row, in this order

@@ -56,8 +56,12 @@ i=j.index(" if(b=f('[data-f]'))");k=j.index('}}});',i)
 j=j[:i]+" if(b=f('[data-f]'))V.slot(+b.dataset.n,+b.dataset.f,[+b.dataset.a,+b.dataset.b])});"+j[k+5:]
 j=need(j,"const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-dt(0))/864e5);","const TD=NOW.n;")
 j=need(j,"S={z:'w'","S={z:'d'")
+# the filter button belongs to the whole system: the same choice holds on every screen
+j=need(j,"let tt;function toast","""function filt(){const n=V.off();root.querySelectorAll('[data-fl]').forEach(b=>{b.hidden=false;b.classList.toggle('on',n>0);const m=b.querySelector('em');m.hidden=!n;m.textContent=n});const x=$('fln');x.hidden=!n;if(n)x.innerHTML=`<span>מוצג רק: ${V.said()}</span><button data-clr>להציג הכל</button>`}\nlet tt;function toast""")
+j=need(j,"function draw(keep){","function draw(keep){filt();V.P.calendar.per=()=>S.p&&PH.matches?S.p:S.f?'d':S.z;V.P.calendar.n=S.n;")
+j=need(j," if(b=f('[data-z]'))"," if(f('[data-fl]'))return PN.open('f');if(f('[data-clr]')){V.clr();V.strip();return draw()}\n if(b=f('[data-z]'))")
 # the shared filter: a hall, type, hour or size that is off disappears from every calendar view
-j=j.replace('day(n)','V.day(n)').replace('of(n,r)','of(n,r).filter(V.ok)').replace('V.day(n).push(e)','day(n).push(e)')
+j=j.replace('day(n)','V.day(n)').replace('listV(){$(\'v\').innerHTML=BRIEF.html(S.n,day(S.n))}','listV(){$(\'v\').innerHTML=BRIEF.html(S.n,V.day(S.n))}').replace('of(n,r)','of(n,r).filter(V.ok)').replace('V.day(n).push(e)','day(n).push(e)')
 j=need(j,"RM.map((m,r)=>[m,r,usable(n,r)])","RM.map((m,r)=>[m,r,usable(n,r)]).filter(x=>V.F.r.has(x[1]))")
 j=need(j,"day(+b.dataset.n).find","day(+b.dataset.n).find")
 j=j.rstrip();assert j.endswith('draw();');j+="\nTIP.on(root,'[data-e]',b=>day(+b.dataset.n).find(v=>v.id==b.dataset.e));\nreturn ()=>draw(1);\n"

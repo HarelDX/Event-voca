@@ -66,7 +66,8 @@ const DISH={first:['סלמון צרוב','קרפצ׳יו סלק','חציל בט�
 // everything the screens change lives here, so a tap on one screen is seen on the others
 const DB={cm:{},job:[{id:'j1',k:'fix',r:102,t:'מיקרופון',at:20}],jn:1,join:{},late:{},debt:[{id:'d1',nm:'כנס אופק',w:'יתרה על כנס מ-1 בדצמבר',v:4800,till:11},{id:'d2',nm:'יום הולדת ברק',w:'חדר קריוקי, 12 בדצמבר',v:620,till:18},{id:'d3',nm:'חברת דגן',w:'ערב חברה, 17 בדצמבר',v:2900,till:30}],sh:{},co:{},walk:0,notes:{},done:{},paid:{},rule:[1,1,1,1,1,1,0],
  staff:{},clean:{},chg:null,rc:20418,
- single:[{id:1,r:7,tb:4,d:'פרגית בגריל',why:'הוחזרה, הייתה קרה',st:'new'},{id:2,r:0,tb:12,d:'ניוקי ערמונים',why:'ללא גלוטן',st:'new'},{id:3,r:5,tb:9,d:'דג ים בתנור',why:'הגיעו מאוחר',st:'ready'},{id:4,r:5,tb:9,d:'אנטריקוט',why:'מדיום',st:'ready'},{id:5,r:5,tb:9,d:'ניוקי ערמונים',why:'ללא גלוטן',st:'new'}],
+ single:[{id:1,r:7,tb:4,d:'פרגית בגריל',why:'הוחזרה, הייתה קרה',st:'new',t:20.08},{id:2,r:0,tb:12,d:'ניוקי ערמונים',why:'ללא גלוטן',st:'new',t:20.18},{id:3,r:5,tb:9,d:'דג ים בתנור',why:'הגיעו מאוחר',st:'ready',t:19.75},{id:4,r:5,tb:9,d:'אנטריקוט',why:'מדיום',st:'ready',t:19.75},{id:5,r:5,tb:9,d:'ניוקי ערמונים',why:'ללא גלוטן',st:'new',t:20.25},
+  {id:6,r:-1,tb:9,d:'2 המבורגר',why:'הזמנה מהמלצר',st:'new',t:20},{id:7,r:-1,tb:9,d:'צ׳יפס',why:'הזמנה מהמלצר',st:'ready',t:20},{id:8,r:-1,tb:7,d:'סלט עלים ירוקים',why:'הזמנה מהמלצר',st:'ready',t:19.85},{id:9,r:-1,tb:7,d:'2 פיצה',why:'הזמנה מהמלצר',st:'ready',t:19.85},{id:10,r:-1,tb:7,d:'2 צ׳יפס',why:'בלי בוטנים',st:'new',t:19.85},{id:11,r:-1,tb:7,d:'מגש פירות',why:'הזמנה מהמלצר',st:'new',t:20.25}],
  bar:[{id:1,r:0,tb:3,d:['2 ג׳ין טוניק','קולה']},{id:2,r:5,tb:7,d:['יין לבן','2 סודה']},{id:3,r:1,tb:21,d:['4 שוטים']},{id:4,r:7,tb:2,d:['וויסקי','מיץ תפוזים']}],
  stock:[['וודקה',18,40],['ג׳ין',7,30],['וויסקי',22,36],['יין אדום',64,120],['יין לבן',19,90],['בירה מהחבית',5,12],['סודה וקולה',210,400],['קרח, שקים',14,40]],
  guests:[['דנה ואבי כהן',4,12,'yes','וואטסאפ',4],['משפחת אזולאי',2,7,'wait','לא ענו',0],['יוסי ברק',2,0,'wait','לא ענו',0],['רינת לוי',1,15,'no','קישור',0],['משפחת חדד',5,3,'yes','הודעה',0],['עומר שושן',2,9,'yes','טלפון',2],['סבתא רחל',2,1,'yes','טלפון',2],['גיל ומאיה פרץ',2,18,'yes','וואטסאפ',0],['משפחת ביטון',6,0,'yes','וואטסאפ',0],['נטע אורן',1,22,'yes','קישור',0,'צליאק, ללא גלוטן'],['אורי ודפנה שלו',2,22,'yes','וואטסאפ',2],['משפחת מזרחי',4,5,'yes','וואטסאפ',0],['תמר גבאי',2,0,'yes','קישור',0,'טבעונית'],['ליאור עמר',2,31,'yes','הודעה',0],['שי ונועה דהן',3,14,'yes','וואטסאפ',3],['החברים מהצבא',8,28,'yes','קישור',0]].map((g,i)=>({i,n:g[0],q:g[1],t:g[2],st:g[3],via:g[4],in:g[5],al:g[6]||''})),
@@ -139,3 +140,21 @@ const ALG=/אלרג|צליאק|גלוטן|אגוז|בוטנ|לקטוז|טבעו�
 (()=>{const T=day(NOW.n),q=(s,r,...t)=>{const e=T.find(v=>v.s==s&&RM[v.r][0]==r);if(e)DB.notes[e.id]=t};
  q(9,'גפן','מקרן ומיקרופון נייד מוכנים ב-8:45');q(12.5,'תמר','אלרגיה לאגוזים: 2 ילדים, שולחן 4');q(13,'ורד','עוגה מגיעה מבחוץ, לשמור בקירור');
  q(18.5,'תאנה','סבתא בכיסא גלגלים, שולחן ליד הכניסה');q(19.5,'תמר','אלרגיה לשומשום: החתן','להגיש ראשונות רק אחרי החופה');q(19.5,'ורד','חשבון אחד לחברה, בלי תשלום במקום')})();
+// the sales team, and who closed every event. A new event belongs to whoever opened it; a manager may change it
+const SEL=[['רוני','rose'],['עמית','sky'],['יובל','lemon'],['אלה','mint']];
+const BY={v:0,m:{},
+ // the same event always gives the same person: a plain mix of its day, hall and hour
+ h(e,k){let x=(e.n+500)*131+(e.o?.r??e.r)*31+Math.round((e.o?.s??e.s)*4)*7+k*1013;x=Math.imul(x^x>>>15,2246822519);x=Math.imul(x^x>>>13,3266489917);return((x^x>>>16)>>>0)/4294967296},
+ i:e=>BY.m[e.id]??e.by??Math.min(3,Math.floor(BY.h(e,1)**1.15*4)),
+ // a client in the pipeline keeps the same person when the event is opened
+ l:l=>l.by??[1,0,2,0,3][LDS.L.indexOf(l)%5],
+ n:e=>SEL[BY.i(e)][0],
+ me:()=>0,
+ // the day the deal was closed: before today, and before the event
+ d:e=>e.at??(e.n>NOW.n?NOW.n-Math.floor(BY.h(e,2)*200):e.n-20-Math.floor(BY.h(e,2)*180)),
+ a:(i,t)=>`<span class="bya"><i style="background:var(--${SEL[i][1]});color:var(--${SEL[i][1]}I)" aria-hidden="true">${SEL[i][0][0]}</i>${t?`<span>${t===1?'':t+' '}${SEL[i][0]}</span>`:''}</span>`,
+ line:i=>`סגירה: ${SEL[i][0]}`,
+ // the same choice for an event and for a client in the pipeline
+ lead(l,done){const L=[...SEL.keys()];V.sheet(`<span class="tg">מי מטפל</span><h2>${esc(l.n)}</h2><div class="pkl" style="margin-top:.8rem">${L.map(i=>`<button data-s="i" data-v="${i}" aria-pressed="${BY.l(l)==i}" style="display:flex;align-items:center;gap:.7rem">${BY.a(i)}<b>${SEL[i][0]}</b></button>`).join('')}</div><div class="ft"><button class="b" data-s="x">סגירה</button></div>`,'',{x(){},i(i){const o=l.by;l.by=+i;done?.();V.toast(`${l.n}: ${SEL[i][0]} בטיפול`,()=>l.by=o)}})},
+ pick(h,on,f){V.sheet(`<h2 style="margin-top:0">של מי ${h}?</h2><div class="pkl">${SEL.map((s,i)=>`<button data-s="i" data-v="${i}" aria-pressed="${on==i}" style="display:flex;align-items:center;gap:.7rem">${BY.a(i)}<b>${s[0]}</b></button>`).join('')}</div>`,'',{i(i){f(+i)}})},
+ set(e,done){V.sheet(`<span class="tg">מי סגר</span><h2>${esc(e.nm=='אופציה'?'שמור ללקוח':e.nm)}</h2><p>התגמול על האירוע עובר למי שבוחרים.</p><div class="pkl" style="margin-top:.8rem">${SEL.map((s,i)=>`<button data-s="i" data-v="${i}" aria-pressed="${BY.i(e)==i}" style="display:flex;align-items:center;gap:.7rem">${BY.a(i)}<b>${s[0]}</b></button>`).join('')}</div><div class="ft"><button class="b" data-s="x">סגירה</button></div>`,CL[e.r],{x(){},i(i){const o=BY.m[e.id];if(BY.i(e)==i)return;BY.m[e.id]=+i;BY.v++;done?.();V.toast(`מי סגר: ${SEL[i][0]}`,()=>{if(o==null)delete BY.m[e.id];else BY.m[e.id]=o;BY.v++})}})}};
