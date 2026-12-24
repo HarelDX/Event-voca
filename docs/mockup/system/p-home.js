@@ -39,7 +39,7 @@ function brief(r,am){const L=AD(),G=L.reduce((s,e)=>s+e.g,0),P=groups(L)[0],lv=L
   if(am&&w)add('rem',`${w} אורחים לא ענו`,'','תזכורת',{wa:1});go=['לפתוח את הכניסה','hostess']}
  if(r=='wait'){const k=[5,6,7,8,9,10,11,12].reduce((s,t)=>s+seat(t),0),x=nextCourse(H),R=DB.single.filter(s=>s.r==0&&s.st=='ready');F=[[RM[H.r][0],'אולם','waiter'],['5–12','שולחנות','waiter'],[n(k),'אורחים','waiter'],am?[hh(H.s-1),'מתחילים','waiter']:x?[hh(x.t),x.c,'waiter']:['✓','הכל יצא','waiter']];
   R.forEach(s=>add('r'+s.id,`${s.d} מוכן לאיסוף`,`שולחן ${s.tb}`,'',{go:'waiter'}));const s=DB.single.find(s=>s.r==0&&s.st=='new');if(s&&!am)add('n'+s.id,`${s.d}, שולחן ${s.tb}`,`${s.why}, בהכנה`,'',{go:'waiter'});go=['להתחיל לעבוד','waiter']}
- if(r=='cook'){const f=L.flatMap(e=>tl(e).filter(t=>t[2]).map(t=>[t[0],e,t[1]])).sort((a,b)=>a[0]-b[0])[0],Z=prep(),Q=C.filter(x=>x.s.st=='fire'),O=DB.single.filter(s=>s.st=='new'),z=C.find(x=>x.s.st=='wait');
+ if(r=='cook'){const f=L.flatMap(e=>tl(e).filter(t=>t[2]).map(t=>[t[0],e,t[1]])).sort((a,b)=>a[0]-b[0])[0],Z=prep(),Q=CHK.all().filter(c=>c.big&&c.L.some(l=>l.r<l.q)),O=DB.single.filter(s=>s.st=='new'),z=C.find(x=>x.s.st=='wait');
   F=am?[[n(Z.reduce((s,z)=>s+z[1],0)),'מנות עיקריות','q:prep'],[hh(f[0]),`ראשון, ${RM[f[1].r][0]}`,'kitchen']]:[[n(Q.length),'אולמות בהכנה','kitchen'],[n(O.length),'מנות בודדות','kitchen'],...(z?[[hh(z.t),'הבא בתור','kitchen']]:[])];
   if(am)Z.slice(0,3).forEach((z,i)=>add('z'+i,z[0],`${n(z[1])} מנות`,'',{ask:'prep'}));
   else O.forEach(s=>add('o'+s.id,`${s.d}, ${WH(s)}`,s.why,'מוכן',{do(){s.st='ready';V.toast('עבר לצ׳קר, והמלצר קיבל הודעה',()=>s.st='new')}}));

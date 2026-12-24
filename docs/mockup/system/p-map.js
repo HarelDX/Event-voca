@@ -9,11 +9,18 @@ const click=(id,q)=>[...V.P[id].root.querySelectorAll(q)].find(b=>b.offsetWidth)
 ['pcalc','מחשבון רווח','profit',()=>PL.at('x')],
 ['split','לפצל תשלום','cashier',()=>{const t=DB.tabs.find(t=>!t.kb&&t.L.length)||DB.tabs[0];Object.assign(V.P.cashier.S,{tab:t?.id||null,dt:null,lt:0,ls:0,a:1});V.show('cashier',1);SPLIT(owes(V.P.cashier.S));document.querySelector('#sheet [data-v="it"]')?.click()}],
 ['mycon','החוזה אצל הלקוח','client',()=>{V.asClient({});V.P.client.S.m='ct';V.show('client',1)}],
+['slip','חשבון מודפס','tabs',()=>{const t=DB.tabs.find(t=>t.r==-1&&t.L.length)||DB.tabs[0];Object.assign(V.P.tabs.S,{id:t.id,v:'o'});V.show('tabs',1);SLIP(t)}],
+['pinv','חשבוניות','profit',()=>PL.at('i')],
+['ivs','לצלם חשבונית','profit',()=>{PL.at('i');INV.form(INV.demo(0),'scan')}],
+['kpt','מטבח, חלק מוכן','kitchen',()=>{V.show('kitchen',1);const c=CHK.all().find(c=>c.big&&c.L.some(l=>l.r<l.q));if(c)NUMP(c,c.L.findIndex(l=>l.r<l.q))}],
 ['find','חיפוש בכל המערכת','contacts',()=>{V.show('contacts',1);FIND.open('כהן')}],
 ['stg','עריכת הפייפליין','leads',()=>{V.show('leads',1);LDS.stages()}],
 ['evpk','חבילות ומוצרים','products',()=>{V.P.products.S.k='pk';V.show('products',1)}],
-['scan','סריקה בכניסה','hostess',()=>{V.show('hostess',1);SCAN.cam()}],
-['late','תשלומים באיחור','cashier',()=>{V.P.cashier.S.lt=1;V.show('cashier',1)}],
+['scan','סריקה באירוע','hostess',()=>{Object.assign(V.P.hostess.S,{k:'e',d:null,q:''});V.show('hostess',1);SCAN.cam()}],
+['shent','כניסה להופעה','hostess',()=>{Object.assign(V.P.hostess.S,{k:'s',d:null,q:''});V.show('hostess',1)}],
+['tmon','טיפים ושעות, חודש','tips',()=>{Object.assign(V.P.tips.S,{v:'h',r:'m',d:'t'});V.show('tips',1)}],
+['tfix','תיקון מהדוח החודשי','tips',()=>{Object.assign(V.P.tips.S,{v:'h',r:'m',d:'t'});V.show('tips',1);const r=HRS(0,NOW.n).find(r=>r.nm=='רועי'),z=Object.values(r.d).at(-3);CLK(z.x,z.D,()=>WORKER('רועי'))}],
+['stkp','משיכה מהמחסן','stock',()=>{const S=V.P.stock.S;Object.assign(S,{m:'out',w:'',q:'',C:{}});[['וודקה',4],['סודה וקולה',24]].forEach(([n,k])=>S.C[STK.L.find(x=>x.n==n).id]=k);V.show('stock',1);STK.take(S,'בר')}],
 ['packs','חבילות','tabs',()=>{V.P.tabs.S.v='p';V.show('tabs',1)}],
 ['hours','חדרים לפי שעה','rooms',()=>{V.P.rooms.S.v='h';V.show('rooms',1)}],
 ...[['ka','חוזה קריוקי'],['li','חוזה לקבוצה'],['ar','חוזה לאמן']].map(([k,t])=>['c'+k,t,'contract',()=>{V.P.contract.S.k=k;V.show('contract',1)}]),
@@ -24,7 +31,7 @@ const click=(id,q)=>[...V.P[id].root.querySelectorAll(q)].find(b=>b.offsetWidth)
 ['new','פותחים חדש','home',()=>{V.show('home',1);NEW.open()}],
 ['set','סינון והגדרות','calendar',()=>{V.show('calendar',1);PN.open()}]];
 // opening a screen from the gallery starts it from its usual state
-const OPEN=id=>{const x=INS.find(x=>x[0]==id);if(x)return x[3]();if(id=='menu')V.asC=0;if(id=='client')return V.asClient({});if(id=='cashier')Object.assign(V.P.cashier.S,{lt:0,ls:1});if(id=='reward')Object.assign(V.P.reward.S,{o:0,i:null});if(id=='profit')return PL.at('s');if(id=='products')Object.assign(V.P.products.S,{k:'bar',q:''});if(id=='tabs')V.P.tabs.S.v='l';if(id=='waiter')Object.assign(V.P.waiter.S,{at:null,v:'l',g:'',q:''});if(id=='floor')Object.assign(V.P.floor.S,{k:HERO,sel:-1});if(id=='rooms')V.P.rooms.S.v='n';if(id=='contract')V.P.contract.S.k='ev';V.show(id,1);if(id=='calendar')click('calendar','[data-z="d"],[data-p="d"]')};
+const OPEN=id=>{const x=INS.find(x=>x[0]==id);if(x)return x[3]();if(id=='menu')V.asC=0;if(id=='client')return V.asClient({});if(id=='cashier')Object.assign(V.P.cashier.S,{lt:0,ls:1});if(id=='reward')Object.assign(V.P.reward.S,{o:0,i:null});if(id=='profit')return PL.at('s');if(id=='products')Object.assign(V.P.products.S,{k:'bar',q:''});if(id=='tabs')V.P.tabs.S.v='l';if(id=='waiter')Object.assign(V.P.waiter.S,{at:null,v:'l',g:'',q:''});if(id=='floor')Object.assign(V.P.floor.S,{k:HERO,sel:-1});if(id=='hostess')Object.assign(V.P.hostess.S,{k:'e',d:null,q:''});if(id=='stock')Object.assign(V.P.stock.S,{m:'out',w:'',q:'',C:{}});if(id=='tips')Object.assign(V.P.tips.S,{v:'t',d:'y'});if(id=='rooms')V.P.rooms.S.v='n';if(id=='contract')V.P.contract.S.k='ev';V.show(id,1);if(id=='calendar')click('calendar','[data-z="d"],[data-p="d"]')};
 // every screen, grouped by who uses it, each followed by what opens inside it
 const PAGES=()=>{const L=V.L.filter(i=>i!='map').flatMap(i=>[[i,V.P[i].t,V.P[i].w],...INS.filter(x=>x[2]==i).map(x=>[x[0],x[1],V.P[i].w])]);return[...new Set(L.map(x=>x[2]))].flatMap(w=>L.filter(x=>x[2]==w))};
 // one picture sheet per device and theme, six in a row, in this order

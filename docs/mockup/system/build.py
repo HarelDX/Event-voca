@@ -53,11 +53,14 @@ d=need(d,"const buf=c=>c>=300?[1.25,.75]:c>=150?[1,.5]:c>=60?[.5,.5]:[.25,.25];"
 (H/'ico.js').write_text((M/'app/ico.js').read_text())
 j=js(j[:a]+j[z:])
 i=j.index(" if(b=f('[data-e]'))");k=j.index('\n',i)
-j=j[:i]+" if(b=f('[data-e]'))return V.event(day(+b.dataset.n).find(v=>v.id==b.dataset.e));"+j[k:]
+j=j[:i]+" if(b=f('[data-e]'))return QUICK(day(+b.dataset.n).find(v=>v.id==b.dataset.e));"+j[k:]
 i=j.index(" if(b=f('[data-f]'))");k=j.index('}}});',i)
 j=j[:i]+" if(b=f('[data-f]'))V.slot(+b.dataset.n,+b.dataset.f,[+b.dataset.a,+b.dataset.b])});"+j[k+5:]
 j=need(j,"const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-dt(0))/864e5);","const TD=NOW.n;")
 j=need(j,"S={z:'w'","S={z:'d'")
+# who closed the deal: a small letter on every card of the day where there is room, and in words for a screen reader
+j=need(j,'<bdi>${hh(e.e)}</bdi></${tag}>','<i class="wc" style="background:var(--${SEL[BY.i(e)][1]});color:var(--${SEL[BY.i(e)][1]}I)" title="סגירה: ${BY.n(e)}" aria-hidden="true">${BY.n(e)[0]}</i><bdi>${hh(e.e)}</bdi></${tag}>')
+j=need(j,'עד ${hh(e.e)}"`','עד ${hh(e.e)}, סגירה: ${BY.n(e)}"`')
 # the filter button belongs to the whole system: the same choice holds on every screen
 j=need(j,"let tt;function toast","""function filt(){const n=V.off();root.querySelectorAll('[data-fl]').forEach(b=>{b.hidden=false;b.classList.toggle('on',n>0);const m=b.querySelector('em');m.hidden=!n;m.textContent=n});const x=$('fln');x.hidden=!n;if(n)x.innerHTML=`<span>מוצג רק: ${V.said()}</span><button data-clr>להציג הכל</button>`}\nlet tt;function toast""")
 j=need(j,"function draw(keep){","function draw(keep){filt();V.P.calendar.per=()=>S.p&&PH.matches?S.p:S.f?'d':S.z;V.P.calendar.n=S.n;")
@@ -69,8 +72,9 @@ j=need(j,"day(+b.dataset.n).find","day(+b.dataset.n).find")
 j=j.rstrip();assert j.endswith('draw();');j+="\nTIP.on(root,'[data-e]',b=>day(+b.dataset.n).find(v=>v.id==b.dataset.e));\nreturn ()=>draw(1);\n"
 c=css(need(c,'minmax(164px,1fr)','minmax(118px,1fr)'))+""".ph{padding:.3rem .75rem .4rem}.pt button{width:44px;height:44px}.pt b{font-size:1.45rem}.ps{margin-top:.25rem}.ps b{font-size:1.3rem}.ps button{padding:.2rem 0}.ph{padding-top:.2rem}.pb{padding:.2rem .5rem}.pb button{min-height:2.75rem;font-size:.98rem}.pb svg{width:1.2rem;height:1.2rem}header .brand{display:none}"""
 c=re.sub(r'\.ph\{padding:\.3rem.*$',lambda m:'@media(max-width:700px){'+m.group(0).replace('header .brand{display:none}','')+'}header .brand{display:none}.ps button{min-height:44px}@media(max-height:520px){header button{min-height:44px!important;min-width:44px}}',c,flags=re.S)
+c+='.t .wc{display:none}@media(min-width:1100px){.fd .t{grid-template-columns:auto minmax(0,1fr) auto auto}.fd .t .wc{display:grid;place-items:center;font-style:normal;font-weight:700;font-size:.9rem;line-height:1;width:1.35rem;height:1.35rem;border-radius:50%}}'
 h=s[s.index('<header>'):s.index('<script>')]
-out('calendar',"t:'יומן',w:'מכירות ולקוחות',g:0,d:'כל האולמות לפי שעה. לחיצה פותחת כרטיס אירוע'",c,h,j)
+out('calendar',"t:'יומן',w:'מכירות ולקוחות',g:0,d:'כל האולמות לפי שעה. לחיצה מראה מי סגר ופרטי האירוע, ומשם לכרטיס הלקוח'",c,h,j)
 # leads is written by hand in p-leads.js
 # ---- menu
 s,c,j=cut('app/menu.html');j=js(j)
