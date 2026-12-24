@@ -36,7 +36,7 @@ h1{font:800 26px/1.1 Rubik;letter-spacing:-.01em;margin:0}
 .ce{border-bottom:1px solid var(--line);border-inline-start:1px solid var(--line);padding:5px;display:flex;flex-direction:column;gap:5px;scroll-snap-align:start}
 .e{background:color-mix(in srgb,var(--c) 20%,#fff);border-radius:13px;padding:8px 11px;text-align:start;width:100%;line-height:1.28}
 .e:hover{box-shadow:0 0 0 2px var(--c)}.e bdi,.f bdi{font-variant-numeric:tabular-nums;white-space:nowrap}
-.e bdi{font-weight:800;font-size:17px;color:color-mix(in srgb,var(--c) 82%,#000);display:block;text-align:right}.e b{display:block;font-weight:600;font-size:16px}
+.e b{display:block;font-weight:800;font-size:16px;color:color-mix(in srgb,var(--c) 82%,#000)}.e bdi{font-weight:600;font-size:15px;display:block;text-align:right}
 .e.opt{background:#fff;border:2px solid var(--c)}
 .f{border:2px dashed color-mix(in srgb,var(--c) 45%,#fff);border-radius:13px;min-height:44px;padding:5px 9px;width:100%;font-size:15px;font-weight:500;color:var(--mut);text-align:start}
 .f:hover{background:color-mix(in srgb,var(--c) 7%,#fff)}
@@ -46,7 +46,7 @@ h1{font:800 26px/1.1 Rubik;letter-spacing:-.01em;margin:0}
 .hw .rh{border-bottom:2px solid var(--line);padding:12px 4px;text-align:center;font:800 23px/1 Rubik;font-variant-numeric:tabular-nums}
 .hw .ce{border-bottom:2px solid var(--line)}
 .k{width:100%;border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--c) 14%,#fff);text-align:start;padding:0 0 6px;font-size:15px;line-height:1.3}
-.k strong{display:block;background:var(--c);color:#fff;font-size:18px;font-weight:800;padding:5px 10px;margin-bottom:4px}.k .til{font-weight:700;font-variant-numeric:tabular-nums}.k span{padding:0 10px}.k span{display:block}
+.k strong{display:block;background:var(--c);color:#fff;font-size:18px;font-weight:800;padding:5px 10px;margin-bottom:4px}.k .til{font-weight:700;font-variant-numeric:tabular-nums}.k .hl{display:block;padding:0 10px}
 .k:hover{box-shadow:0 0 0 2px var(--c)}
 .k.fre{background:#fff;border:2px dashed var(--c);padding:4px 0}.k.fre strong{background:none;color:var(--c);padding:0 8px;margin:0;font-size:17px}.k.fre .til{padding:0 8px;font-weight:500}
 
@@ -71,10 +71,10 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .fd{padding:.15rem .5rem .35rem .4rem;display:grid;grid-template-columns:3.35rem minmax(0,1fr);column-gap:.35rem}
 .fd h2{margin:0;font:700 1.12rem/1 Rubik;font-variant-numeric:tabular-nums;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:.15rem;min-height:calc(var(--h) + 3px)}.fd h2 small{white-space:nowrap;letter-spacing:-.03em;font:500 max(12px,.82rem)/1 Rubik;color:var(--mut)}
 .fd>div{border-top:1px solid var(--line);padding:1px 0;display:grid;grid-template-columns:repeat(var(--k,3),minmax(0,1fr));gap:2px 3px;grid-auto-rows:var(--h)}
-.t{background:var(--c);color:#fff;border-radius:min(.9rem,calc(var(--h)*.28));padding:0 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--h)*.03);white-space:nowrap;overflow:hidden;line-height:1;text-align:center}
-.t strong{font-size:var(--fn);font-weight:700}.t bdi{font-size:var(--ft);font-weight:500;font-variant-numeric:tabular-nums}.t span{display:none}
+.t{background:var(--c);color:#fff;border-radius:min(.9rem,calc(var(--h)*.28));padding:0 .22rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--h)*.03);white-space:nowrap;overflow:hidden;line-height:1;text-align:center}
+.t strong{font-size:var(--fn);font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.15}.t span{font-size:var(--ft);font-weight:500;max-width:100%;overflow:hidden}.t bdi{font-variant-numeric:tabular-nums}
 .t.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
-.k5 h2 .one{display:none}
+
 /* free halls: one line per hall with the hours it is really empty */
 .fv{display:grid;gap:.4rem;padding:.5rem .6rem}
 .fr{display:grid;grid-template-columns:5.7rem minmax(0,1fr);background:color-mix(in srgb,var(--c) 11%,#fff);border-radius:1rem;overflow:hidden;min-height:3.3rem}
@@ -82,7 +82,7 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .fr div{display:flex;flex-wrap:wrap;gap:.3rem;padding:.25rem .4rem;align-items:center}
 .fr button{background:#fff;color:color-mix(in srgb,var(--c) 85%,#000);border-radius:99px;min-height:2.75rem;padding:0 .6rem;font-weight:700;font-size:1.06rem;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fr button:hover{box-shadow:0 0 0 2px var(--c)}
 .fv p{margin:.3rem .2rem;color:var(--mut);font-size:1.05rem}
-@media(min-width:701px){.fd{grid-template-columns:104px minmax(0,1fr);column-gap:12px;padding:6px max(16px,2vw)}.fd h2{font-size:24px;font-weight:800}.fd h2 small{font-size:14px}.fd>div{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px}.xl .t span{display:block;font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;padding:0 6px}
+@media(min-width:701px){.fd{grid-template-columns:104px minmax(0,1fr);column-gap:12px;padding:6px max(16px,2vw)}.fd h2{font-size:24px;font-weight:800}.fd h2 small{font-size:14px}.fd>div{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:4px}
 .fv{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;padding:16px max(16px,2vw)}.fv p{grid-column:1/-1}.fr{min-height:84px}}
 
 @media(min-width:701px) and (max-width:1150px){header{gap:8px 12px}header .brand{font-size:19px}h1{font-size:22px}.seg button{padding:0 13px;font-size:16px}
@@ -104,8 +104,8 @@ header,footer{display:none}
 .ls{padding:.6rem .75rem 1.5rem}
 .hr{display:grid;grid-template-columns:4.1rem minmax(0,1fr);gap:.6rem;padding:.55rem 0;border-top:1px solid var(--line)}.hr h2{margin:0;font:800 1.36rem/1 Rubik;position:sticky;top:.7rem;align-self:start;padding-top:.8rem;font-variant-numeric:tabular-nums}
 .hr div{display:grid;gap:.5rem}
-.q{background:var(--c);color:#fff;border-radius:1.25rem;padding:.7rem 1rem;width:100%;text-align:start;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.1rem 1rem;line-height:1.12}
-.q strong{font-size:1.8rem;font-weight:800;letter-spacing:-.01em}.q .til{grid-column:1;grid-row:2;font-size:1.4rem;font-weight:600;font-variant-numeric:tabular-nums}.q .til+span{grid-column:2;grid-row:1/3;font-size:1.15rem;line-height:1.25}
+.q{background:var(--c);color:#fff;border-radius:1.25rem;padding:.7rem 1rem;width:100%;text-align:start;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:.1rem 1rem;line-height:1.12}
+.q strong{font-size:1.8rem;font-weight:800;letter-spacing:-.01em}.q .hl{grid-column:1;grid-row:2;font-size:1.25rem;font-weight:500}.q .til{font-variant-numeric:tabular-nums}.q .ex{grid-column:2;grid-row:1/3;justify-self:end;text-align:end;font-size:1.05rem;line-height:1.3}
 .em{font-size:1.3rem;text-align:center;padding:3rem 0}
 .pb{grid-template-columns:repeat(4,1fr)}
 /* week: a band per day, hall names flow in hour order; the size that fits the screen is found by measuring */
@@ -144,6 +144,8 @@ const DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי
 const dt=n=>new Date(2026,11,1+n);
 const wd=n=>dt(n).getDay();
 const hh=t=>{const m=Math.round(t*60)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+// the client as people say it: the family or company, without the kind of event
+const cust=e=>e.nm.replace(/^(חתונה|בר מצווה|בת מצווה|ברית|אירוסין|יום הולדת( \d+)?|ערב חברה|ערב(?= (חברת|צוות)))\s+/,'');
 const num=n=>n.toLocaleString('he-IL');
 const rnd=(a,b,c)=>{let s=(Math.abs(a)*7919+b*104729+c*1299709+17)%2147483647;for(let i=0;i<4;i++)s=s*48271%2147483647;return s/2147483647};
 const PK=[ // Thursday 24.12, the day everything turns over: room, start, end, type, name, guests
@@ -152,7 +154,7 @@ const PK=[ // Thursday 24.12, the day everything turns over: room, start, end, t
 [4,12,15.5,'bar','בר מצווה פרץ',200],[4,19.5,24.5,'wed','חתונה ביטון',210],[5,8.5,11,'brit','ברית אברהם',90],[5,12.5,15.5,'bday','יום הולדת 70 עמר',140],[5,18.5,23,'eng','אירוסין גבאי',170],
 [6,10,13,'conf','יום עיון מורים',150],[6,19,23.5,'bat','בת מצווה סויסה',160],[7,9,11.5,'brit','ברית לוי',80],[7,13,16,'bday','יום הולדת אוחיון',100],[7,18,22,'eng','אירוסין כהן',110],
 [8,8.5,10.5,'brit','ברית דהן',60],[8,12,14.5,'bday','יום הולדת 60 פרץ',80],[8,19.5,23,'corp','ערב צוות אורן',90],[9,9.5,12.5,'conf','הדרכת עובדים',60],[9,13.25,16.5,'bat','בת מצווה עמר',80],[9,18.5,22.5,'bday','יום הולדת 40 לוי',70],
-[10,9,11,'corp','ישיבת הנהלה',24],[10,12,14,'corp','טעימות תפריט',30],[10,16,18.5,'wed','התארגנות חתן',20],[10,19.5,22,'corp','סדנת יין',36],[11,10,12,'corp','פגישת ספקים',14],[11,15.5,18.75,'wed','התארגנות כלה',12],[11,19.5,21.5,'corp','ארוחת דירקטוריון',26],
+[10,9,11,'corp','ישיבת הנהלה',24],[10,12,14,'corp','טעימות תפריט',30],[10,16,18.5,'wed','התארגנות חתן',20],[10,19.5,22,'corp','סדנת יין',36],[11,10,12,'corp','פגישת ספקים',14],[11,15.5,18.75,'wed','התארגנות כלה',12],[11,19.5,21.5,'corp','ארוחת הנהלה',26],
 [12,9,10,'corp','פגישת זוג',4],[12,11,12,'corp','פגישת זוג',4],[12,14,16.5,'wed','איפור כלה',8],[12,17.5,21,'corp','חדר VIP',16]];
 const EV={};
 function day(n){if(EV[n])return EV[n];const L=[];let id=0;const add=(r,s,e,ty,nm,g)=>L.push({id:n+'_'+id++,r,s,e,ty,nm,g});
@@ -181,11 +183,11 @@ $('logo').innerHTML='<div class="brand" aria-label="Event Voca"><span class="mk"
 const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-dt(0))/864e5);
 const PH=matchMedia('(max-width:700px)');
 const S={z:'w',o:'h',f:false,n:23,p:'d'};
-// the row already says when it starts, so a card carries one time only, the end, with no dash or word
+// the row already says when it starts, so a card carries one time only, the end, next to the hall
 const til=t=>`<span class="til"><bdi>${hh(t)}</bdi></span>`;
-const kv=(e,n,st='')=>`<button class="k ${e.e-e.s<1.5?'sh':''}" style="--c:${CL[e.r]};${st}" data-e="${e.id}" data-n="${n}" aria-label="${RM[e.r][0]}, ${hh(e.s)} עד ${hh(e.e)}, ${e.nm}"><strong>${RM[e.r][0]}</strong>${til(e.e)}<span>${e.nm}</span></button>`;
+const kv=(e,n,st='')=>`<button class="k ${e.e-e.s<1.5?'sh':''}" style="--c:${CL[e.r]};${st}" data-e="${e.id}" data-n="${n}" aria-label="${RM[e.r][0]}, ${hh(e.s)} עד ${hh(e.e)}, ${e.nm}"><strong>${cust(e)}</strong><span class="hl">${RM[e.r][0]} ${til(e.e)}</span></button>`;
 const rng=(a,b)=>`<bdi>${hh(a)}–${hh(b)}</bdi>`;
-const ev=(e,n,st='')=>`<button class="e ${e.opt?'opt':''}" style="${st}" data-e="${e.id}" data-n="${n}">${rng(e.s,e.e)}<b>${e.nm}</b>${e.g?`${e.g} איש`:''}</button>`;
+const ev=(e,n,st='')=>`<button class="e ${e.opt?'opt':''}" style="${st}" data-e="${e.id}" data-n="${n}"><b>${cust(e)}</b>${rng(e.s,e.e)}${e.g?`${e.g} איש`:''}</button>`;
 const fr=(g,r,n,st='')=>`<button class="f" style="${st}" data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}">פנוי ${rng(...g)}</button>`;
 const colHead=D=>D.map(n=>`<div class="hd" data-col="${n}"><button data-d="${n}" class="${n==TD?'now':''}">${n==TD?'היום':DN[wd(n)]}<b>${dt(n).getDate()}</b></button></div>`).join('');
 function week(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);
@@ -198,16 +200,18 @@ function dayV(){const n=S.n,d=dt(n),[o,c]=hrs(n),A=Math.floor(o),P=54,y=t=>(t-A)
  if(S.o=='h')return dayP();
  $('v').innerHTML=`<div class="g dy"><div class="cn"></div>${RM.map((m,r)=>`<div class="hd" style="--c:${CL[r]}"><div><b>${m[0]}</b>עד ${m[1]}</div></div>`).join('')}<div class="ax" style="height:${H}px">${T.map(t=>`<span style="top:${y(t)}px">${hh(t)}</span>`).join('')}</div>${RM.map((m,r)=>{const [su,cl]=buf(m[1]),L=of(n,r),b=(s,e)=>`top:${y(s)}px;height:${(e-s)*P-3}px`;
   return `<div class="co" style="--c:${CL[r]};--h:${P}px;background-position:0 8px">${usable(n,r).map(g=>fr(g,r,n,b(...g))).join('')}${L.map((e,i)=>{const p=L[i-1],x=L[i+1],s=Math.max(A,p?p.e+cl:A,e.s-su),z=Math.min(c,x?x.s:c,e.e+cl);return `${s<e.s?`<div class="bf" title="הכנה" style="${b(s,e.s)}"></div>`:''}${ev(e,n,b(e.s,e.e))}${z>e.e?`<div class="bf" title="פינוי" style="${b(e.e,z)}"></div>`:''}`}).join('')}</div>`}).join('')}</div>`}
-function listV(){const n=S.n,I=[...day(n).map(e=>[e.s,e.r,`<button class="q" style="--c:${CL[e.r]}" data-e="${e.id}" data-n="${n}"><strong>${RM[e.r][0]}</strong>${til(e.e)}<span>${e.nm}${e.g?`, ${e.g} איש`:''}</span></button>`])].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+function listV(){const n=S.n,I=[...day(n).map(e=>[e.s,e.r,`<button class="q" style="--c:${CL[e.r]}" data-e="${e.id}" data-n="${n}"><strong>${cust(e)}</strong><span class="hl">${RM[e.r][0]} ${til(e.e)}</span><span class="ex">${[e.nm!=cust(e)&&LB[e.ty],e.g&&e.g+' איש'].filter(Boolean).join('<br>')}</span></button>`])].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
  $('v').innerHTML=`<div class="ls">${[...new Set(I.map(i=>i[0]))].map(h=>`<section class="hr"><h2>${hh(h)}</h2><div>${I.filter(i=>i[0]==h).map(i=>i[2]).join('')}</div></section>`).join('')||'<p class="em">אין אירועים ביום הזה</p>'}</div>`}
 // one screen: draw, measure, and take the largest size that needs no scrolling
 const rem=()=>parseFloat(getComputedStyle(document.documentElement).fontSize);
 function fit(el,max,min,set){const v=$('v');let h=Math.round(max);for(;h>min;h--){set(h);if(el.offsetHeight<=v.clientHeight)break}set(Math.max(h,Math.ceil(min)))}
 function dayP(){const n=S.n,I=[...day(n)].sort((a,b)=>a.s-b.s||a.r-b.r),H=[...new Set(I.map(e=>e.s))],P=PH.matches;
- $('v').innerHTML=H.length?`<div class="fd">${H.map(h=>{const L=I.filter(e=>e.s==h);return `<h2>${hh(h)}${L.length>3?`<small class="${L.length>5?'':'one'}">${L.length} אולמות</small>`:''}</h2><div>${L.map(e=>`<button class="t ${e.opt?'fre':''}" style="--c:${CL[e.r]}" data-n="${n}" data-e="${e.id}" aria-label="${RM[e.r][0]}, ${hh(e.s)} עד ${hh(e.e)}, ${e.nm}"><strong>${RM[e.r][0]}</strong><bdi>${hh(e.e)}</bdi><span>${e.nm}</span></button>`).join('')}</div>`}).join('')}</div>`:'<p class="em">אין אירועים ביום הזה</p>';
+ $('v').innerHTML=H.length?`<div class="fd">${H.map(h=>{const L=I.filter(e=>e.s==h);return `<h2>${hh(h)}${L.length>3?`<small class="${L.length>5?'':'one'}">${L.length} אולמות</small>`:''}</h2><div${L.length>6?' data-big':''}>${L.map(e=>`<button class="t ${e.opt?'fre':''}" style="--c:${CL[e.r]}" data-n="${n}" data-e="${e.id}" aria-label="${RM[e.r][0]}, ${hh(e.s)} עד ${hh(e.e)}, ${e.nm}"><strong>${cust(e)}</strong><span>${RM[e.r][0]} <bdi>${hh(e.e)}</bdi></span></button>`).join('')}</div>`}).join('')}</div>`:'<p class="em">אין אירועים ביום הזה</p>';
  const f=document.querySelector('.fd');if(!f)return;const R=rem(),set=k=>h=>{f.style.cssText=`--k:${k};--h:${h}px;--fn:${Math.max(.9*R,Math.min(h*.44,(k>4?1.12:k>3?1.25:1.5)*R))}px;--ft:${Math.max(12,Math.min(h*.36,(k>4?1.02:1.3)*R))}px`;f.className='fd'+(h>=4*R?' xl':'')+(k==5?' k5':'')};
- // fewest halls per line that still leaves comfortable cards; a packed day goes up to five
- if(!P)return fit(f,5.2*R,1.95*R,set(3));for(const k of [3,4,5]){fit(f,4.4*R,k<5?2.7*R:Math.max(1.68*R,26),set(k));if(f.offsetHeight<=$('v').clientHeight)break}}
+ // three per line, so the client's name fits; only a day that overflows puts its busiest hour four per line
+ if(!P)fit(f,5.2*R,Math.max(1.95*R,31),set(3));else {const lo=Math.max(2.2*R,31);fit(f,4.4*R,lo,set(3));if(f.offsetHeight>$('v').clientHeight&&innerWidth>=375){f.querySelectorAll('[data-big]').forEach(x=>x.style.setProperty('--k',4));fit(f,4.4*R,lo,set(3))}}
+ // a long name gets a slightly smaller size instead of being cut
+ const N=[...f.querySelectorAll('.t strong,.t span')];for(let i=0;i<6;i++){const o=N.filter(x=>x.scrollWidth>x.clientWidth);if(!o.length)break;o.map(x=>[x,parseFloat(getComputedStyle(x).fontSize)]).forEach(([x,z])=>x.style.fontSize=Math.max(12,z*.94)+'px')}}
 function freeV(){const n=S.n,d=dt(n),F=RM.map((m,r)=>[m,r,usable(n,r)]),A=F.filter(x=>x[2].length),B=F.filter(x=>!x[2].length);$('h').textContent=`פנוי ב${DN[d.getDay()]}, ${d.getDate()} ב${MN[d.getMonth()]}`;
  $('v').innerHTML=`<div class="fv">${A.map(([m,r,G])=>`<div class="fr" style="--c:${CL[r]}"><span class="nm"><b>${m[0]}</b>עד ${m[1]}</span><div>${G.map(g=>`<button data-f="${r}" data-n="${n}" data-a="${g[0]}" data-b="${g[1]}" aria-label="${m[0]} פנוי, ${hh(g[0])} עד ${hh(g[1])}">${rng(...g)}</button>`).join('')}</div></div>`).join('')||'<p>היום מלא. אין אולם עם מספיק זמן לעוד אירוע.</p>'}${A.length&&B.length?`<p>אין מספיק זמן היום: ${B.map(x=>x[0][0]).join(', ')}</p>`:''}</div>`}
 function weekP(){const a=S.n-wd(S.n),D=[0,1,2,3,4,5,6].map(i=>a+i),x=dt(a),y=dt(a+6);

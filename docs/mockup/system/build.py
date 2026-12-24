@@ -55,7 +55,6 @@ j=j[:i]+" if(b=f('[data-e]'))return V.event(day(+b.dataset.n).find(v=>v.id==b.da
 i=j.index(" if(b=f('[data-f]'))");k=j.index('}}});',i)
 j=j[:i]+" if(b=f('[data-f]'))V.slot(+b.dataset.n,+b.dataset.f,[+b.dataset.a,+b.dataset.b])});"+j[k+5:]
 j=need(j,"const q=new Date(),TD=Math.round((new Date(q.getFullYear(),q.getMonth(),q.getDate())-dt(0))/864e5);","const TD=NOW.n;")
-j=need(j,'Math.max(1.68*R,26)','Math.max(2.2*R,31)')
 j=need(j,"S={z:'w'","S={z:'d'")
 # the shared filter: a hall, type, hour or size that is off disappears from every calendar view
 j=j.replace('day(n)','V.day(n)').replace('of(n,r)','of(n,r).filter(V.ok)').replace('V.day(n).push(e)','day(n).push(e)')
