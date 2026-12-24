@@ -65,19 +65,7 @@ c=css(need(c,'minmax(164px,1fr)','minmax(118px,1fr)'))+""".ph{padding:.3rem .75r
 c=re.sub(r'\.ph\{padding:\.3rem.*$',lambda m:'@media(max-width:700px){'+m.group(0).replace('header .brand{display:none}','')+'}header .brand{display:none}.ps button{min-height:44px}@media(max-height:520px){header button{min-height:44px!important;min-width:44px}}',c,flags=re.S)
 h=s[s.index('<header>'):s.index('<script>')]
 out('calendar',"t:'יומן',w:'מכירות ולקוחות',g:0,d:'כל האולמות לפי שעה. לחיצה פותחת כרטיס אירוע'",c,h,j)
-# ---- leads
-s,c,j=cut('app/index.html');j=js(j)
-P={"g:380,w:'מאי 2027',v:142000":143488,"g:300,w:'יוני 2027',v:114000":113280,"g:450,w:'ספטמבר 2027',v:171000":169920,"g:220,w:'מרץ 2027',v:68000":75284,"g:150,w:'ינואר 2027',v:39000":28320,"g:80,w:'ינואר 2027',v:16000":17936,"g:180,w:'אפריל 2027',v:52000":61596,"g:400,w:'אוקטובר 2027',v:158000":151040}
-for o,n in P.items(): j=need(j,o,re.sub(r'v:\d+',f'v:{n}',o))
-j=need(j,'document.body.append(e)','root.append(e)')
-j=need(j,'<a href="calendar.html">יומן</a><a href="menu.html">תפריט</a>','<button data-nav="calendar">יומן</button><button data-nav="offer">הצעה</button>')
-j=need(j,"scrollTo({top:0,behavior:'smooth'})","root.querySelector('.w').scrollTo({top:0,behavior:'smooth'})").rstrip()
-j+='\nreturn ()=>{};\n'
-c=need(css(c),'.w{max-width:1100px;margin:auto;','.w{height:100%;overflow:hidden auto;')
-c+='.w>*{max-width:900px;margin-inline:auto}'
-h=s[s.index('<main>'):s.index('<script src')].replace('</main>','</main>').replace('<p class="nb">השמות והמספרים לדוגמה. הכפתורים כאן מדגימים את התהליך ולא מחייגים או שולחים באמת.</p></div>','</div>')
-c=c.replace('background:#ffffffb8','background:var(--card)')
-out('leads',"t:'לקוחות',w:'מכירות ולקוחות',g:0,d:'לקוח אחד בכל פעם, והפעולה הבאה שלו'",c,'<div class="w">'+h,j)
+# leads is written by hand in p-leads.js
 # ---- menu
 s,c,j=cut('app/menu.html');j=js(j)
 j=need(j,'S.done=true;','S.done=true;V.mdone(tot().all);')

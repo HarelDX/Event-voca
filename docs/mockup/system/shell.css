@@ -96,6 +96,8 @@ body.mn #pager,body.nopg:not(.en) #pager,body.fs #pager{display:none}
 @media(max-width:1099px){body:not(.nopg):not(.hd){--pgh:calc(44px + .7rem)}body>#pager{border-top:1px solid var(--line);padding:.35rem .6rem;transition:margin-bottom .24s ease;z-index:5}.hd>#pager{margin-bottom:calc(-44px - .75rem)}}
 dialog>#pager{position:sticky;bottom:0;border-top:1px solid var(--line);padding:.6rem 1.1rem}#sheet>#pager{margin:1.2rem -1.5rem -1.5rem;bottom:-1.5rem}
 @media(max-width:1099px){#toast{bottom:calc(var(--pgh) + 5.6rem)!important}}
+/* where the main buttons are at the bottom, the undo message comes from the top */
+@media(max-width:1099px){:root.tt #toast{inset:4.4rem 0 auto!important;bottom:auto!important}#toast{pointer-events:none}#toast button{pointer-events:auto}}
 /* phones: calmer rows. a chip looks 36px high and still takes a 44px finger */
 @media(max-width:1099px){#nav{height:max(3.7rem,50px)}.hd #nav{margin-top:calc(-1*max(3.7rem,50px))}#bzb,#fb,#nb,#bzb .rg{width:44px;height:44px}#fb,#nb{border:3px solid transparent;background-clip:padding-box!important}.mn #strip{inset:max(3.7rem,50px) 0 0;z-index:8}}
 dialog:focus{outline:none}

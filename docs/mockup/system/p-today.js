@@ -4,7 +4,8 @@ ICO.broom='<path d="M26.500 4L17 15" stroke="var(--k)" stroke-width="2.400"/><pa
 // A job is something that waits for someone: cleaning, a repair, or a manager who was called
 const JK={clean:['לנקות','הניקיון קיבל משימה','broom'],fix:['נשבר','המנהל והתחזוקה קיבלו הודעה','fix'],boss:['קריאה למנהל','המנהל קיבל הודעה','ppl']};
 const JOB=(k,r,t,o={})=>{const j={id:'j'+(++DB.jn),k,r,t,at:NOW.t,...o};DB.job.push(j);V.toast(`${RN(r)}: ${JK[k][1]}`,()=>DB.job=DB.job.filter(x=>x!=j));return j};
-const JDONE=j=>{const i=DB.job.indexOf(j);if(i<0)return;DB.job.splice(i,1);V.toast(`${RN(j.r)}: ${j.k=='clean'?'נקי ומוכן':'טופל'}`,()=>DB.job.splice(i,0,j))};
+DB.cln={};
+const JDONE=j=>{const i=DB.job.indexOf(j),o=DB.cln[j.r];if(i<0)return;DB.job.splice(i,1);if(j.k=='clean')DB.cln[j.r]=NOW.t;V.toast(`${RN(j.r)}: ${j.k=='clean'?'נקי ומוכן':'טופל'}`,()=>{DB.job.splice(i,0,j);DB.cln[j.r]=o})};
 const jobs=r=>DB.job.filter(j=>j.r==r),shut=r=>jobs(r).find(j=>j.k=='clean'&&j.end||j.stop);
 const BROKE={ka:['מיקרופון','מסך','רמקול','שלט'],ev:['הגברה','מקרן','כיסא','שולחן'],al:['כוס או צלחת','תאורה','מזגן','שירותים']};
 const FIX=r=>{const S={w:null,s:0},L=[...BROKE[r>=100?'ka':'ev'],...BROKE.al],dr=()=>{V.sheet(`<span class="tg">${RN(r)}</span><h2>מה נשבר?</h2><div class="wr">${L.map(x=>`<button data-s="w" data-v="${x}" aria-pressed="${S.w==x}">${x}</button>`).join('')}</div><input id="fx" class="b" placeholder="משהו אחר, או עוד פרט" aria-label="משהו אחר, או עוד פרט" value="${esc(S.n||'')}"><h3>אפשר להמשיך להשתמש במקום?</h3><div class="wr"><button data-s="u" data-v="0" aria-pressed="${!S.s}">כן</button><button data-s="u" data-v="1" aria-pressed="${!!S.s}">לא, לסגור עד שמתקנים</button></div><div class="ft"><button class="b p" data-s="ok">לדווח</button><button class="b" data-s="x">ביטול</button></div>`,RC(r),{
