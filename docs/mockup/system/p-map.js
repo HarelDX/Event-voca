@@ -3,6 +3,10 @@
 const click=(id,q)=>[...V.P[id].root.querySelectorAll(q)].find(b=>b.offsetWidth)?.click(),INS=[
 ['week','יומן, שבוע','calendar',()=>{V.show('calendar',1);click('calendar','[data-z="w"],[data-p="w"]')}],
 ['split','לפצל תשלום','cashier',()=>{const t=DB.tabs.find(t=>!t.kb&&t.L.length)||DB.tabs[0];Object.assign(V.P.cashier.S,{tab:t?.id||null,dt:null,lt:0,ls:0,a:1});V.show('cashier',1);SPLIT(owes(V.P.cashier.S));document.querySelector('#sheet [data-v="it"]')?.click()}],
+['mycon','החוזה אצל הלקוח','client',()=>{V.asClient({});V.P.client.S.m='ct';V.show('client',1)}],
+['find','חיפוש בכל המערכת','contacts',()=>{V.show('contacts',1);FIND.open('כהן')}],
+['stg','עריכת הפייפליין','leads',()=>{V.show('leads',1);LDS.stages()}],
+['evpk','חבילות ומוצרים','products',()=>{V.P.products.S.k='pk';V.show('products',1)}],
 ['scan','סריקה בכניסה','hostess',()=>{V.show('hostess',1);SCAN.cam()}],
 ['late','תשלומים באיחור','cashier',()=>{V.P.cashier.S.lt=1;V.show('cashier',1)}],
 ['packs','חבילות','tabs',()=>{V.P.tabs.S.v='p';V.show('tabs',1)}],

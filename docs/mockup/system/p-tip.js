@@ -8,7 +8,7 @@ ${row('שעות',`<bdi>${hh(e.s)}–${hh(e.e)}</bdi><small>הכנה מ-${hh(e.s-
 ${e.opt?'':row('אורחים',priv(e)?`${num(r.yes)} מגיעים${r.wait?`<small>${num(r.wait)} לא ענו, ${num(r.no)} לא מגיעים</small>`:''}`:`${num(e.g)} רשומים`)}
 ${e.opt?'':row('לקוח',`${esc(k.n)}<small><bdi>${k.ph}</bdi></small>`)}
 ${e.opt?'':row('תשלום',m.left?`נשאר ${nis(m.left)}<small>שולם ${nis(m.pd)} מתוך ${nis(m.T)}</small><span class="pb"><i style="width:${m.pd/m.T*100}%;background:${c}"></i></span>`:`<span style="color:var(--ok)">הכל שולם</span><small>${nis(m.T)}</small>`)}
-${row('חבילה',packOf(e))}
+${e.opt?'':row('חבילה',`${PKV(e).n}${PKV(e).x.length?', ועוד '+PKV(e).x.map(esc).join(', '):''}<small>${PKV(e).i}</small>`)}
 ${row('הדבר הבא',nx?nx.t:'הכל מסודר')}
 ${row('הערות',nt)}</dl><footer>לחיצה פותחת את הכרטיס המלא</footer>`},
  show(b,e){if(!b.isConnected||!e)return;const el=TIP.el??=document.body.appendChild(Object.assign(document.createElement('div'),{id:'tip',role:'tooltip'}));TIP.b=b;el.innerHTML=TIP.html(e);el.hidden=false;
