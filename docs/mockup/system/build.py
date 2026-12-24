@@ -60,7 +60,7 @@ j=need(j,"S={z:'w'","S={z:'d'")
 j=j.replace('day(n)','V.day(n)').replace('of(n,r)','of(n,r).filter(V.ok)').replace('V.day(n).push(e)','day(n).push(e)')
 j=need(j,"RM.map((m,r)=>[m,r,usable(n,r)])","RM.map((m,r)=>[m,r,usable(n,r)]).filter(x=>V.F.r.has(x[1]))")
 j=need(j,"day(+b.dataset.n).find","day(+b.dataset.n).find")
-j=j.rstrip();assert j.endswith('draw();');j+='\nreturn ()=>draw(1);\n'
+j=j.rstrip();assert j.endswith('draw();');j+="\nTIP.on(root,'[data-e]',b=>day(+b.dataset.n).find(v=>v.id==b.dataset.e));\nreturn ()=>draw(1);\n"
 c=css(need(c,'minmax(164px,1fr)','minmax(118px,1fr)'))+""".ph{padding:.3rem .75rem .4rem}.pt button{width:44px;height:44px}.pt b{font-size:1.45rem}.ps{margin-top:.25rem}.ps b{font-size:1.3rem}.ps button{padding:.2rem 0}.ph{padding-top:.2rem}.pb{padding:.2rem .5rem}.pb button{min-height:2.75rem;font-size:.98rem}.pb svg{width:1.2rem;height:1.2rem}header .brand{display:none}"""
 c=re.sub(r'\.ph\{padding:\.3rem.*$',lambda m:'@media(max-width:700px){'+m.group(0).replace('header .brand{display:none}','')+'}header .brand{display:none}.ps button{min-height:44px}@media(max-height:520px){header button{min-height:44px!important;min-width:44px}}',c,flags=re.S)
 h=s[s.index('<header>'):s.index('<script>')]
