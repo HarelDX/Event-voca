@@ -73,9 +73,9 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .wb .dn{text-align:center;color:var(--mut);font-size:.92rem;line-height:1.05;border-radius:.8rem;padding:.3rem 0;align-self:start;position:sticky;top:.2rem}.wb .dn b{display:block;font:800 1.5rem/1.1 Rubik;color:var(--ink)}.wb button.dn{min-height:44px}.wb button.dn:hover{background:var(--surf)}
 .wb .now .dn b{background:var(--ink);color:#fff;border-radius:.6rem;padding:.1rem 0}
 .fd{padding:.2rem .6rem .8rem}
-.ln{display:grid;grid-template-columns:3.4rem minmax(0,1fr);align-items:start;border-top:1px solid var(--line);padding:2px 0}.ln em{font:800 1.08rem/var(--h) Rubik;font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ln{display:grid;grid-template-columns:4rem minmax(0,1fr);align-items:start;border-top:1px solid var(--line);padding:2px 0}.ln em{font:800 1.08rem/1.05 Rubik;font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink);min-height:var(--h);display:grid;align-content:center;white-space:nowrap}.ln em small{font:500 max(11px,.82rem)/1.1 Rubik;color:var(--mut)}
 .ln>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
-.fl .ln{grid-template-columns:3rem minmax(0,1fr);border:0;padding:1px 0}.fl .ln em{font-size:max(12.5px,.95rem)}.fl p{margin:0;color:var(--mut)}
+.fl .ln{grid-template-columns:4rem minmax(0,1fr);border:0;padding:1px 0}.fl .ln em{font-size:max(12.5px,.95rem)}.fl p{margin:0;color:var(--mut)}
 .t{background:var(--c);color:#fff;border-radius:min(.7rem,calc(var(--h)*.28));min-height:var(--h);padding:0 .5rem 0 .45rem;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.4rem;white-space:nowrap;overflow:hidden;line-height:1.15;text-align:start;font-style:normal;font-size:var(--fn);width:100%}
 .t b{font-weight:800}.t span{overflow:hidden;font-weight:400}.t bdi{font-weight:600;font-variant-numeric:tabular-nums}.t.lg{grid-column:1/-1}button.t:hover{box-shadow:0 0 0 2px var(--bg,#fff),0 0 0 4px var(--c)}
 .t.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
@@ -88,7 +88,7 @@ dialog .bt{display:grid;gap:8px;margin-top:18px}dialog button{min-height:56px;bo
 .mr{color:var(--mut);font-weight:600;font-size:.92rem;padding:0 .3rem}.ml.fre{background:#fff;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
 .ml{display:flex;gap:.3rem;background:var(--c);color:#fff;border-radius:.4rem;padding:.05rem .35rem;font-size:.92rem;line-height:1.4;white-space:nowrap;overflow:hidden}.ml b{font-weight:700}.ml bdi,.ml b{flex:none}@media(max-width:1000px){.ml bdi{display:none}}.ml u{text-decoration:none;overflow:hidden;text-overflow:ellipsis}
 .pm .mg{grid-auto-rows:minmax(3.5rem,auto);flex:none;gap:3px}.pm .md{padding:.2rem .15rem .3rem;border-radius:.7rem;align-items:center;gap:2px}.pm .mh{flex-direction:column;gap:0}.pm .mh b{font-size:1.12rem;line-height:1.35}.pm .mh i{font-size:.86rem;line-height:1.1}.mb{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:2.6rem}.mb i{width:.36rem;height:.36rem;border-radius:50%}.pm .md[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--pri)}.mq{font:700 1.2rem Rubik;margin:.8rem .1rem .3rem}.pm .fd{padding:.1rem 0 .8rem}
-header .arr button{min-width:44px;min-height:44px}.flb{min-height:44px;border-radius:6.1875rem;padding:0 1.125rem;font-weight:600;background:var(--surf);display:inline-flex;align-items:center;gap:.45rem}.flb svg{width:1.3rem;height:1.3rem}.flb em{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;min-width:1.45em;text-align:center;font-weight:700;padding:0 .3em}.pt .flb{flex:none;position:relative;padding:0;justify-content:center;width:2.9rem;height:2.9rem;border-radius:50%}.pt .flb em{position:absolute;top:-.3rem;inset-inline-start:-.3rem;font-size:.9rem;line-height:1.45}.flb.on{box-shadow:inset 0 0 0 2px var(--pri)}
+header .arr button{min-width:44px;min-height:44px}.flb{min-height:44px;border-radius:6.1875rem;padding:0 1.125rem;font-weight:600;background:var(--surf);display:inline-flex;align-items:center;gap:.45rem}.flb svg{width:1.3rem;height:1.3rem}.flb em{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;min-width:1.45em;text-align:center;font-weight:700;padding:0 .3em}.pt .flb{flex:none;position:relative;padding:0;justify-content:center;width:3.1rem;height:3.1rem;border-radius:50%}.pt .flb em{position:absolute;top:-.3rem;inset-inline-start:-.3rem;font-size:.9rem;line-height:1.45}.flb.on{box-shadow:inset 0 0 0 2px var(--pri)}
 .fln{display:flex;align-items:center;gap:.6rem;padding:.3rem max(1rem,2vw);background:var(--soft,#e3f1fd);font-weight:600;flex:none}.fln span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fln button{min-height:44px;padding:0 .8rem;font-weight:700;color:var(--pri)}
 /* free halls: one line per hall with the hours it is really empty */
 .fv{display:grid;gap:.4rem;padding:.5rem .6rem}
@@ -110,7 +110,7 @@ header .arr button{min-width:44px;min-height:44px}.flb{min-height:44px;border-ra
 header,footer{display:none}
 .ph{display:block;flex:none;padding:.5rem .75rem .55rem}
 .pt{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.pt b{font:800 1.6rem/1.1 Rubik;letter-spacing:-.01em;text-align:center}
-.pt button{width:2.9rem;height:2.9rem;border-radius:50%;background:var(--surf);font-size:1.2rem;flex:none}
+.pt button{width:3.1rem;height:3.1rem;border-radius:50%;background:var(--surf);font-size:1.2rem;flex:none}
 .ps{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.25rem;margin-top:.5rem}
 .ps button{border-radius:1rem;padding:.3rem 0 .35rem;font-size:.95rem;font-weight:500;color:var(--mut);line-height:1.1}.ps b{display:block;font:800 1.45rem/1.15 Rubik;color:var(--ink)}
 .ps .now{box-shadow:inset 0 0 0 2px #b9c7d5}.ps [aria-pressed=true]{background:var(--ink);color:#fff}.ps [aria-pressed=true] b{color:inherit}
@@ -216,7 +216,7 @@ function fit(el,max,min,set){const v=$('v');let h=Math.round(max);for(;h>min;h--
 // a card reads: hall, client, end time. The hour it starts stands once, in a fixed column at the side
 const chip=(e,n,tag='button')=>`<${tag} class="t ${e.opt?'fre':''}" style="--c:${CL[e.r]}" ${tag=='button'?`data-n="${n}" data-e="${e.id}" aria-label="${RM[e.r][0]}, ${cust(e)}, ${hh(e.s)} עד ${hh(e.e)}"`:''}><b>${RM[e.r][0]}</b><span>${cust(e)}</span><bdi>${hh(e.e)}</bdi></${tag}>`;
 const byHour=L=>[...new Set(L.map(e=>e.s))].sort((a,b)=>a-b).map(h=>[h,L.filter(e=>e.s==h).sort((a,b)=>a.r-b.r)]);
-const lines=(n,tag)=>byHour(day(n)).map(([h,L])=>`<div class="ln"><em>${hh(h)}</em><div>${L.map(e=>chip(e,n,tag)).join('')}</div></div>`).join('');
+const lines=(n,tag)=>byHour(day(n)).map(([h,L])=>`<div class="ln"><em>${hh(h)}<small>${L.length==1?'אירוע אחד':L.length+' אירועים'}</small></em><div>${L.map(e=>chip(e,n,tag)).join('')}</div></div>`).join('');
 // a long name gets a slightly smaller size instead of being cut
 const snug=el=>{const N=[...el.querySelectorAll('.t span')];for(let i=0;i<4;i++){const o=N.filter(x=>x.scrollWidth>x.clientWidth);if(!o.length)return;o.map(x=>[x,parseFloat(getComputedStyle(x).fontSize)]).forEach(([x,z])=>x.style.fontSize=Math.max(11.5,z*.94)+'px')}N.filter(x=>x.scrollWidth>x.clientWidth).forEach(x=>x.parentNode.classList.add('lg'))};
 const size=(el,k)=>h=>{el.style.setProperty('--h',h+'px');el.style.setProperty('--fn',Math.max(12,Math.min(h*k,1.2*rem()))+'px');el.style.setProperty('--ft',Math.max(12,Math.min(h*k*.86,1.02*rem()))+'px')};
