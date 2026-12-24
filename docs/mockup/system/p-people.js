@@ -27,7 +27,7 @@ const FIND={R:[],k:0,
   if(can('event')){const E=[];for(let n=NOW.n;n<NOW.n+60;n++)for(const e of day(n))if(!e.opt)E.push({t:e.nm,s:`אולם ${RM[e.r][0]}, ${n==NOW.n?'היום':dayName(n)}, ${hh(e.s)}, ${BY.line(BY.i(e))}`,k:contact(e).n+' '+LB[e.ty],f(){V.event(e)}});add('אירועים','event','rose',E,6)}
   if(can('tabs'))add('חשבונות פתוחים','tabs','lilac',DB.tabs.map(t=>({t:t.nm,s:WH(t),k:'שולחן '+t.tb,r:nis(bill(t).left),f(){Object.assign(V.P.tabs.S,{id:t.id,v:'o'});V.show('tabs',1)}})));
   if(can('guests')||can('hostess')){const e=evById(HERO);add('אורחים','guests','peach',DB.guests.map(g=>({t:g.n,s:`${e.nm}${g.t?', שולחן '+g.t:''}`,f(){V.cur=e;const p=can('guests')?'guests':'hostess';if('q' in V.P[p].S)V.P[p].S.q=g.n;V.show(p,1)}})),6)}
-  if(can('products'))add('מוצרים ומחירים','products','lemon',[...PRC.rows().map(r=>({t:r.n,s:r.d,r:nis(r.p),f(){V.show('products',1);PRC.edit(r)}})),...PKG.map((p,i)=>({t:'חבילת '+p[0],s:p[2].join(', '),r:nis(PQ.wed+p[1]),f(){V.P.products.S.k='pk';V.show('products',1);PRC.pk(i)}}))],6);
+  if(can('products'))add('מוצרים ומחירים','products','lemon',[...PRC.rows().map(r=>({t:r.n,s:r.d,r:nis(r.p),f(){V.show('products',1);PRC.edit(r)}})),...PKG.map((p,i)=>({t:'חבילת '+p[0],s:p[2].join(', '),r:nis(PQ.wed+p[1]),f(){V.show('packages',1);PRC.pk(i)}}))],6);
   if(can('rooms'))add('חדרי קריוקי','rooms','aqua',RMK().map(x=>({t:'חדר '+x.k.n,s:x.now?`${x.now.nm}, עד ${hh(x.now.e)}`:'פנוי עכשיו',f(){V.show('rooms',1);ksheet(x)}})),4);
   return G},
  draw(q){const d=document.getElementById('find'),b=d.querySelector('.bd'),ic=i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${NI[i]}"/></svg>`,G=q.trim()?FIND.go(q):[];FIND.R=G.flatMap(g=>g[3]);FIND.k=0;let n=0;
